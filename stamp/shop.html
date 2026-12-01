@@ -161,6 +161,7 @@ input,select{width:100%;padding:16px;border:2px solid #cbbfb2;border-radius:14px
     </div>
     <div class="card"><h3>🏆 お店ランキング</h3><div id="orShops"></div></div>
     <div class="card"><h3>📅 日ごとのスタンプ</h3><div class="bars" id="orDaily"></div></div>
+    <div class="card"><h3>🤝 コミュニティ・ゲスト・紹介</h3><div class="kpis" id="orRefK"></div><div style="margin-top:10px;font-weight:900">紹介した人ランキング</div><div id="orRef"></div></div>
     <div class="card"><h3>🙋 たくさん回った人</h3><div id="orRank"></div></div>
     <a class="btn ghost" href="../simple/admin.html" style="font-size:18px">くわしい主催者ページへ</a>
   </section>
@@ -303,7 +304,13 @@ async function loadOrg(){
   const days=(d.daily||[]).slice(-30);$('orDaily').innerHTML=bars(days.map(x=>x.stamps),days.map(x=>String(x.date).slice(5).replace('-','/')),7);
   $('orRank').innerHTML=(d.ranking||[]).slice(0,10).map(r=>`<div class="row"><div>${r.rank}. ${esc(r.nickname)}<small>ID ${esc(r.entry_id||'—')}・景品${r.clears}回</small></div><b>${r.stamps}個</b></div>`).join('')||'<div class="muted">まだありません</div>';
 }
-$('goOrg').onclick=()=>{view('org');loadOrg()};
+$('goOrg').onclick=()=>{view('org');loadOrg();loadRef()};
+async function loadRef(){
+  try{const d=await rpc('mogu_admin_referrals',{p_admin_pin:login.pin});
+    $('orRefK').innerHTML=kpi(d.members,'コミュニティの方','pk')+kpi(d.guests,'ゲストの方')+kpi(d.referred,'紹介で来たゲスト','pk');
+    $('orRef').innerHTML=(d.ranking||[]).length?d.ranking.map((r,i)=>`<div class="row"><div>${i+1}. ${esc(r.name)}<small>紹介した人のスタンプ ${r.stamps}個</small></div><b>${r.people}人</b></div>`).join(''):'<div class="muted">まだありません</div>';
+  }catch(e){console.error(e);$('orRef').innerHTML='<div class="muted">読み込めませんでした</div>'}
+}
 $('orScope').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;orScope=b.dataset.s;$('orScope').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));loadOrg()};
 </script>
 </body>

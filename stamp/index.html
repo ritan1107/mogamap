@@ -84,6 +84,28 @@ summary{cursor:pointer;font-weight:900;color:var(--teal);font-size:18px;padding:
 .frame{position:relative;width:72vw;max-width:320px;aspect-ratio:1;border-radius:28px;border:5px solid #fff;box-shadow:0 0 0 100vmax #0009}
 .scan-msg{position:relative;color:#fff;font-size:22px;font-weight:900;margin-top:24px;text-align:center;padding:0 20px}
 .scanner .btn{position:relative;width:auto;padding:16px 40px;margin-top:24px;background:#fff;color:var(--ink)}
+.kind{text-align:left;display:block;padding:18px 20px;font-size:23px;border-radius:22px}
+.kind span{font-size:34px;margin-right:8px;vertical-align:middle}
+.kind small{display:block;font-size:16px;font-weight:700;opacity:.95;margin-top:2px}
+.kind.guest{background:var(--pink)}
+.back{border:0;background:none;color:var(--teal);font-weight:900;font-size:18px;padding:0 0 6px;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.btn.sub{margin:0;padding:16px 6px;font-size:19px;border-radius:22px;border:3px solid #fff;box-shadow:0 6px 14px rgba(160,110,70,.15)}
+.btn.sub span{display:block;font-size:38px;line-height:1.15}
+.btn.book{background:linear-gradient(160deg,#5fb3b3,#2f7480)}
+.btn.marche{background:linear-gradient(160deg,#ffc56b,#f08a3c)}
+.techo{position:fixed;inset:0;z-index:70;background:rgba(60,40,30,.55);display:none;overflow:auto;padding:14px}
+.techo.on{display:block}
+.tbook{max-width:500px;margin:0 auto;background:#fffdf7;border-radius:12px 26px 26px 12px;border-left:14px solid #d9577f;padding:18px 16px 22px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.tcover{text-align:center;border-bottom:2px dashed #f0cfc0;padding-bottom:12px}
+.tcover small{color:var(--pink);font-weight:900;letter-spacing:.2em;font-size:14px}
+.tcover b{display:block;font-size:30px;color:var(--teal)}
+.tsum{text-align:center;font-weight:900;margin:12px 0;font-size:19px}
+.tsum b{color:var(--pink);font-size:26px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tgrid div{aspect-ratio:1;border-radius:50%;border:3px dashed #ddd0c2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.3;color:#a39383;padding:8px;background:#fff;font-weight:700}
+.tgrid div.on{border:4px double #d9466f;color:#d9466f;background:#fff0f4;transform:rotate(-7deg);font-weight:900}
+.tgrid div.on:nth-child(even){transform:rotate(6deg)}
 .loading{text-align:center;color:var(--muted);padding:30px 0}
 @media (prefers-reduced-motion:reduce){.dots i.on,.pop{animation:none}.confetti{display:none}}
 </style>
@@ -96,20 +118,41 @@ summary{cursor:pointer;font-weight:900;color:var(--teal);font-size:18px;padding:
 
   <!-- はじめての方：名前だけ -->
   <section id="join" class="hidden">
-    <div class="card">
+    <div class="card" id="pickBox">
       <div style="font-size:24px;font-weight:900">はじめまして！</div>
-      <div id="joinWhy" class="muted" style="font-size:18px">お名前を入れると、スタンプがたまり始めます。</div>
-      <label for="joinName" id="joinLabel">お名前（ニックネームでOK）</label>
-      <input id="joinName" autocomplete="nickname" placeholder="例：もぐ子">
-      <button class="btn pink" id="joinBtn">はじめる</button>
-      <div class="msg" id="joinMsg"></div>
+      <div id="joinWhy" class="muted" style="font-size:18px">あてはまる方を押してください。</div>
+      <button class="btn kind" data-kind="member"><span>🤝</span>コミュニティの方<small>コミュニティID（UW.ID）を持っている</small></button>
+      <button class="btn kind guest" data-kind="guest"><span>🙋</span>ゲストの方<small>はじめて・だれかに紹介された</small></button>
     </div>
+
+    <div class="card hidden" id="memberBox">
+      <button class="back" data-pick>‹ えらびなおす</button>
+      <div style="font-size:22px;font-weight:900">🤝 コミュニティの方</div>
+      <label for="mUw">コミュニティID（UW.ID）</label><input id="mUw" autocomplete="username" placeholder="例：UW-12345">
+      <label for="mPin">あいことば（4けたの数字）</label><input id="mPin" inputmode="numeric" maxlength="4" autocomplete="off" type="password" placeholder="はじめての方は、ここで決めます">
+      <label for="mName">お名前（はじめての方だけ・ニックネームOK）</label><input id="mName" autocomplete="nickname" placeholder="例：もぐ子">
+      <button class="btn pink" id="mGo">はじめる</button>
+      <div class="msg" id="mMsg"></div>
+      <button class="btn ghost hidden" id="mNew" style="font-size:18px">このスマホで新しく始める</button>
+    </div>
+
+    <div class="card hidden" id="guestBox">
+      <button class="back" data-pick>‹ えらびなおす</button>
+      <div style="font-size:22px;font-weight:900">🙋 ゲストの方</div>
+      <label for="gName" id="joinLabel">あなたのお名前（ニックネームOK）</label><input id="gName" autocomplete="nickname" placeholder="例：もぐ子">
+      <label for="gRef">紹介してくれた人のお名前（いれば）</label><input id="gRef" autocomplete="off" placeholder="例：りーたん">
+      <label for="gPin">あいことば（4けたの数字）</label><input id="gPin" inputmode="numeric" maxlength="4" autocomplete="off" type="password" placeholder="例：1234">
+      <div class="muted">スマホを変えたときに、スタンプを戻すのに使います。</div>
+      <button class="btn pink" id="gGo">はじめる</button>
+      <div class="msg" id="gMsg"></div>
+    </div>
+
     <details class="card" style="padding:6px 20px">
-      <summary>前のスマホで使っていた方</summary>
-      <div class="muted">参加者IDと、4けたの「あいことば」を入れてください。</div>
-      <label for="rId">参加者ID</label><input id="rId" inputmode="numeric" autocomplete="off">
+      <summary>前に登録した方（ゲストの参加者IDで入る）</summary>
+      <div class="muted">ゲストの方は、登録したときの参加者ID（5けた）とあいことばを入れてください。コミュニティの方は上の「コミュニティの方」から入れます。</div>
+      <label for="rId">参加者ID（5けた）</label><input id="rId" inputmode="numeric" maxlength="5" autocomplete="off">
       <label for="rPin">あいことば（4けた）</label><input id="rPin" inputmode="numeric" maxlength="4" autocomplete="off" type="password">
-      <button class="btn ghost" id="rBtn">もとに戻す</button>
+      <button class="btn ghost" id="rBtn">入る</button>
       <div class="msg" id="rMsg"></div>
     </details>
   </section>
@@ -134,6 +177,12 @@ summary{cursor:pointer;font-weight:900;color:var(--teal);font-size:18px;padding:
         <div class="total" id="total"></div>
       </div>
     </div>
+
+    <div class="two">
+      <button class="btn sub book" id="bookBtn"><span>📖</span>スタンプ手帳</button>
+      <a class="btn sub marche" href="../marche/"><span>🎪</span>ネットマルシェで遊ぶ</a>
+    </div>
+    <div class="muted" style="text-align:center;margin-top:6px">ネットマルシェで押したスタンプも、ここに同じようにたまります</div>
 
     <div class="card">
       <h3>🗺️ つぎは、ここへ！</h3>
@@ -166,14 +215,25 @@ summary{cursor:pointer;font-weight:900;color:var(--teal);font-size:18px;padding:
 
     <details class="card" style="padding:6px 20px" id="safeBox">
       <summary>スマホを変えるとき・もしもの時</summary>
-      <div class="muted">あなたの参加者ID</div>
+      <div class="muted" id="myIdLabel">あなたの参加者ID</div>
       <div class="id" id="myId">-----</div>
-      <div class="muted" style="margin-top:8px">4けたの「あいことば」を決めておくと、新しいスマホでもスタンプを戻せます。<b>IDとあいことばはメモしておいてください。</b></div>
-      <label for="sPin">あいことば（4けたの数字）</label><input id="sPin" inputmode="numeric" maxlength="4" autocomplete="off">
+      <div class="muted" style="margin-top:8px">4けたの「あいことば」を決めておくと、新しいスマホでも<b id="myHow">このIDとあいことば</b>でスタンプを戻せます。<b>メモしておいてください。</b></div>
+      <label for="sPin">あいことば（4けたの数字・決め直しもOK）</label><input id="sPin" inputmode="numeric" maxlength="4" autocomplete="off">
       <button class="btn ghost" id="sBtn">あいことばを決める</button>
       <div class="msg" id="sMsg"></div>
     </details>
   </section>
+</div>
+
+<!-- スタンプ手帳 -->
+<div class="techo" id="techo">
+  <div class="tbook">
+    <div class="tcover"><small>MOGU MAP</small><b>スタンプ手帳</b><div id="tWho"></div></div>
+    <div class="tsum" id="tSum"></div>
+    <div class="tgrid" id="tGrid"></div>
+    <a class="btn ghost" href="../simple/book/guest.html" style="font-size:18px">📘 あそびかたガイド（もぐめぐりBOOK）</a>
+    <button class="btn" id="tClose">とじる</button>
+  </div>
 </div>
 
 <!-- 結果（大きく表示） -->
@@ -239,7 +299,7 @@ function result(ok,title,shop,note){
   $('rTitle').textContent=title;$('rShop').textContent=shop||'';$('rNote').innerHTML=note||'';
   if(ok&&navigator.vibrate)navigator.vibrate([80,60,80]);
 }
-$('rClose').onclick=()=>{$('result').classList.remove('on');render();window.scrollTo({top:0,behavior:'smooth'})};
+$('rClose').onclick=()=>{if(welcome){const w=welcome;welcome=null;showWelcome(w);return}$('result').classList.remove('on');render();window.scrollTo({top:0,behavior:'smooth'})};
 function confetti(){const c=document.createElement('div');c.className='confetti';const col=['#ff7aa2','#ffd84d','#6ab8ff','#7ed6a5','#ffb347','#c39bff'];
   c.innerHTML=Array.from({length:40},(_,k)=>`<i style="left:${Math.random()*100}%;background:${col[k%6]};animation-duration:${2.5+Math.random()*2.5}s;animation-delay:${Math.random()*.8}s"></i>`).join('');
   document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}
@@ -268,9 +328,19 @@ function render(){
   $('logCard').classList.toggle('hidden',!rounds.length);
   $('log').innerHTML=rounds.map((r,k)=>{const c=clears.find(x=>x.clear_no===k+1);
     return `<div class="rlog"><b>${kanji(k+1)}</b>　${r.length===PER_CLEAR?(c?.reward_given?'✅ 景品うけとり済み':'🎁 景品がもらえます'):`${r.length}/${PER_CLEAR}個`}<div>${r.map(id=>'・'+esc(nameOf(id))).join('<br>')}</div></div>`}).reverse().join('');
-  $('myId').textContent=p.entryId||'-----';
+  const mem=!!p.uwId;$('myIdLabel').textContent=mem?'あなたのコミュニティID':'あなたの参加者ID';$('myId').textContent=(mem?p.uwId:p.entryId)||'-----';
+  $('myHow').textContent=mem?'コミュニティIDとあいことば':'参加者IDとあいことば';
 }
 $('todoMore').onclick=()=>{showAllTodo=!showAllTodo;render()};
+function openTecho(){
+  const p=me()||{},got=shops.filter(s=>stampIds.has(s.id)).length;
+  $('tWho').textContent=`${p.nickname||''} さん　${p.uwId?'コミュニティID '+p.uwId:'参加者ID '+(p.entryId||'-----')}`;
+  $('tSum').innerHTML=`<b>${got}</b> / ${shops.length} 店　・　景品 <b>${clears.length}</b> 回`;
+  const sorted=shops.slice().sort((a,b)=>(order.indexOf(a.id)+1||999)-(order.indexOf(b.id)+1||999));
+  $('tGrid').innerHTML=sorted.map(s=>stampIds.has(s.id)?`<div class="on">✓<br>${esc(s.name.slice(0,12))}</div>`:`<div>${esc(s.name.slice(0,12))}</div>`).join('')||'<div>参加店はまだありません</div>';
+  $('techo').classList.add('on');
+}
+$('bookBtn').onclick=openTecho;$('tClose').onclick=()=>$('techo').classList.remove('on');
 /* ---------- データ ---------- */
 async function loadShops(){
   try{const rows=await api('/rest/v1/shop_public?select=id,name&is_published=eq.true&stamp_rally_enabled=eq.true&order=name.asc');shops=Array.isArray(rows)?rows:[]}catch(e){console.warn(e);shops=[]}
@@ -299,7 +369,7 @@ async function afterStamp(shopName,already){
 }
 async function stamp(x){
   const p=me();
-  if(!p){pending=x;$('joinWhy').textContent='お名前を入れると、そのままスタンプが押されます。';show('join');setTimeout(()=>$('joinName').focus(),300);return}
+  if(!p){pending=x;$('joinWhy').textContent='あてはまる方を押してください。登録すると、そのままスタンプが押されます。';pick(null);show('join');return}
   try{
     if(x.rt){
       const r=(await rpc('mogu_redeem_remote_ticket',{...auth(p),p_ticket:x.rt}))?.[0];
@@ -322,33 +392,67 @@ async function stamp(x){
   }catch(e){console.error(e);result(false,'スタンプを押せませんでした','',esc(niceErr(e,'電波のよい所で、もう一度ためしてください')))}
 }
 
-/* ---------- はじめての方 ---------- */
-$('joinBtn').onclick=async()=>{
-  const name=$('joinName').value.trim();if(!name)return $('joinMsg').textContent='お名前を入れてください';
-  $('joinBtn').disabled=true;$('joinMsg').textContent='登録中…';
+/* ---------- はじめての方（コミュニティ／ゲスト） ---------- */
+function pick(k){$('pickBox').classList.toggle('hidden',!!k);$('memberBox').classList.toggle('hidden',k!=='member');$('guestBox').classList.toggle('hidden',k!=='guest');
+  const f=k==='member'?$('mUw'):k==='guest'?$('gName'):null;if(f)setTimeout(()=>f.focus(),200)}
+document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>pick(b.dataset.kind));
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(null));
+async function entered(np,isNew){
+  saveMe(np);show('main');await loadProgress();
+  if(pending){const x=pending;pending=null;if(isNew)welcome=np;stamp(x);return}
+  if(isNew)showWelcome(np);
+}
+let welcome=null;
+function showWelcome(np){result(true,'登録できました！','',`あなたの参加者ID<br><b style="font-size:40px;letter-spacing:.1em">${esc(np.entryId||'')}</b><br><span style="font-size:18px">${np.uwId?'つぎからは「コミュニティID＋あいことば」で入れます':'IDとあいことばを<b>メモ</b>しておいてね'}</span>`);}
+async function createNew(name,uw,pin,ref){
+  const x=(await rpc('start_rally_with_uwid',{p_nickname:name,p_uw_id:uw||null}))?.[0];if(!x)throw new Error('登録できませんでした');
+  const np={id:x.id||x.participant_id,token:x.participant_token,nickname:x.nickname||name,entryId:x.participant_entry_id||'',uwId:x.uw_id||uw||'',kind:uw?'member':'guest',style:'onsite'};
+  try{const r=await rpc('mogu_set_login_pin',{...auth(np),p_pin:pin});if(r?.[0]?.entry_id)np.entryId=r[0].entry_id}catch(e){console.warn(e)}
+  try{await rpc('mogu_set_join_style',{...auth(np),p_style:'onsite'})}catch{}
+  if(ref){try{await rpc('mogu_set_referrer',{...auth(np),p_name:ref})}catch(e){console.warn(e)}}
+  return np;
+}
+const pinOk=v=>/^\d{4}$/.test(v);
+$('mGo').onclick=async()=>{
+  const uw=$('mUw').value.trim(),pin=$('mPin').value.trim(),name=$('mName').value.trim(),m=$('mMsg');$('mNew').classList.add('hidden');
+  if(!uw)return m.textContent='コミュニティIDを入れてください';if(!pinOk(pin))return m.textContent='あいことばは4けたの数字にしてください';
+  $('mGo').disabled=true;m.textContent='確認中…';
   try{
-    const x=(await rpc('start_rally_with_uwid',{p_nickname:name,p_uw_id:null}))?.[0];if(!x)throw new Error();
-    const np={id:x.id||x.participant_id,token:x.participant_token,nickname:x.nickname||name,entryId:x.participant_entry_id||'',style:'onsite'};
-    saveMe(np);try{await rpc('mogu_set_join_style',{...auth(np),p_style:'onsite'})}catch{}
-    $('joinMsg').textContent='';show('main');await loadProgress();
-    if(pending){const x2=pending;pending=null;stamp(x2)}
-  }catch(e){console.error(e);$('joinMsg').textContent='登録できませんでした。もう一度押してください'}
-  finally{$('joinBtn').disabled=false}
+    const x=(await rpc('mogu_login_uw',{p_uw_id:uw,p_pin:pin}))?.[0];
+    if(x?.ok){m.textContent='';return entered({id:x.participant_id,token:x.participant_token,nickname:x.nickname||name,entryId:x.entry_id,uwId:x.uw_id||uw,kind:'member',style:'onsite'},false)}
+    if(x?.message==='no_pin'){m.innerHTML='このコミュニティIDは登録済みですが、あいことばがまだ決まっていません。<br>前に使ったスマホでこのページを開き、下の「もしもの時」からあいことばを決めると、このスマホでも入れます。';$('mNew').classList.remove('hidden');return}
+    if(x?.message!=='not_registered')return m.textContent=x?.message||'入れませんでした';
+    if(!name){m.textContent='はじめての方ですね。お名前を入れて、もう一度「はじめる」を押してください';$('mName').focus();return}
+    m.textContent='登録中…';const np=await createNew(name,uw,pin);m.textContent='';entered(np,true);
+  }catch(e){console.error(e);m.textContent=errText(e).includes('UW.ID')?'コミュニティIDの形を確認してください':'うまくいきませんでした。もう一度押してください'}
+  finally{$('mGo').disabled=false}
+};
+$('mNew').onclick=async()=>{
+  const uw=$('mUw').value.trim(),pin=$('mPin').value.trim(),name=$('mName').value.trim(),m=$('mMsg');
+  if(!name){m.textContent='お名前を入れてから押してください';$('mName').focus();return}
+  if(!confirm('前のスマホのスタンプとは別になります。新しく始めますか？'))return;
+  try{const np=await createNew(name,uw,pin);m.textContent='';$('mNew').classList.add('hidden');entered(np,true)}catch(e){console.error(e);m.textContent='登録できませんでした'}
+};
+$('gGo').onclick=async()=>{
+  const name=$('gName').value.trim(),ref=$('gRef').value.trim(),pin=$('gPin').value.trim(),m=$('gMsg');
+  if(!name)return m.textContent='お名前を入れてください';if(!pinOk(pin))return m.textContent='あいことばは4けたの数字にしてください';
+  $('gGo').disabled=true;m.textContent='登録中…';
+  try{const np=await createNew(name,'',pin,ref);m.textContent='';entered(np,true)}
+  catch(e){console.error(e);m.textContent='登録できませんでした。もう一度押してください'}
+  finally{$('gGo').disabled=false}
 };
 $('rBtn').onclick=async()=>{
-  const id=$('rId').value.trim(),pin=$('rPin').value.trim();if(!id||!/^\d{4}$/.test(pin))return $('rMsg').textContent='IDと4けたのあいことばを入れてください';
+  const id=$('rId').value.trim(),pin=$('rPin').value.trim();if(!id||!pinOk(pin))return $('rMsg').textContent='IDと4けたのあいことばを入れてください';
   $('rMsg').textContent='確認中…';
   try{const x=(await rpc('mogu_login',{p_entry_id:id,p_pin:pin}))?.[0];
     if(!x?.ok)return $('rMsg').textContent=x?.message||'IDかあいことばがちがいます';
-    saveMe({id:x.participant_id,token:x.participant_token,nickname:x.nickname||'',entryId:x.entry_id,style:'onsite'});
-    $('rMsg').textContent='';show('main');await loadProgress();
-    if(pending){const x2=pending;pending=null;stamp(x2)}
-  }catch(e){console.error(e);$('rMsg').textContent='戻せませんでした'}
+    $('rMsg').textContent='';entered({id:x.participant_id,token:x.participant_token,nickname:x.nickname||'',entryId:x.entry_id,kind:'guest',style:'onsite'},false);
+  }catch(e){console.error(e);$('rMsg').textContent='入れませんでした'}
 };
 $('sBtn').onclick=async()=>{
   const p=me(),pin=$('sPin').value.trim();if(!/^\d{4}$/.test(pin))return $('sMsg').textContent='4けたの数字にしてください';
   try{const r=await rpc('mogu_set_login_pin',{...auth(p),p_pin:pin});const id=r?.[0]?.entry_id;if(id){p.entryId=id;saveMe(p);render()}
-    $('sPin').value='';$('sMsg').textContent=`決めました！ ID「${p.entryId}」とあいことばをメモしてください`;
+    $('sPin').value='';$('sMsg').textContent=`決めました！ ${p.uwId?'コミュニティID「'+p.uwId:'参加者ID「'+p.entryId}」とあいことばをメモしてください`;
   }catch(e){console.error(e);$('sMsg').textContent='決められませんでした'}
 };
 $('mBtn').onclick=()=>{const shop=$('mShop').value,code=$('mCode').value.trim();if(!shop)return alert('お店を選んでください');if(!/^\d{4}$/.test(code))return alert('4けたの番号を入れてください');$('mCode').value='';stamp({shop,code})};
@@ -383,7 +487,6 @@ $('scanBtn').onclick=startScan;$('scanClose').onclick=stopScan;
 (async()=>{
   const x=parseUrl(location.href);
   if(location.search)history.replaceState(null,'',location.pathname);
-  try{const s=(await api('/rest/v1/rally_settings?select=participant_name_label&id=eq.true'))?.[0];if(s?.participant_name_label)$('joinLabel').textContent=s.participant_name_label}catch{}
   await loadShops();
   if(me()){show('main');await loadProgress()}else show('join');
   if(x)stamp(x);

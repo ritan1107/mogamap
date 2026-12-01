@@ -886,7 +886,7 @@ let entryRole=null;
 function openEntry(first){entryRole=null;
   openModal(`<h2>🍚 もぐマップ マルシェへようこそ</h2>${S.ref?`<div class="refbox">🤝 <b>${esc(S.ref.n)}</b> さんの紹介で来ました</div>`:''}<div class="muted">どなたとして入りますか？</div>
   <div class="roles">${Object.entries(ROLE).map(([k,v])=>`<button class="role ${k}" data-act="role" data-r="${k}"><span>${v[0]}</span><b>${v[1]}</b><small>${k==='shop'?'出店しているお店・加盟店の方（PINで入ります）':k==='comm'?'UW.ID をお持ちの方（お買い物・スタンプラリー・応援ポイント）':'登録なしでOK。見学とおしゃべりができます（お買い物はコミュニティ登録のあと）'}</small></button>`).join('')}</div>
-  ${LIVE?(part()?`<div class="tip" style="margin-top:10px">📮 もぐマップのスタンプラリーとつながっています（参加者ID ${esc(part().entryId||'')}）</div>`:`<details class="codein"><summary>📮 登録済みの方（もぐマップ・マルシェ）</summary><div class="muted" style="margin-top:4px">参加者ID（5桁）とあいことば（4桁）で入ると、キャラもスタンプ帳もそのまま使えます。</div><div class="amt" style="margin-top:6px"><input id="lg_id" inputmode="numeric" maxlength="5" placeholder="参加者ID" style="font-size:16px!important;text-align:left"><input id="lg_pin" type="password" inputmode="numeric" maxlength="4" placeholder="あいことば" style="font-size:16px!important;text-align:left"><button class="btn small" data-act="plogin">つなぐ</button></div><div class="err" id="lg_err"></div></details>`):''}
+  ${LIVE?(part()?`<div class="tip" style="margin-top:10px">📮 もぐマップのスタンプラリーとつながっています（参加者ID ${esc(part().entryId||'')}）</div>`:`<details class="codein"><summary>📮 登録済みの方（もぐマップ・マルシェ）</summary><div class="muted" style="margin-top:4px">コミュニティID（UW.ID）または参加者ID（5桁）と、あいことば（4桁）で入ると、キャラもスタンプ帳もそのまま使えます。</div><div class="amt" style="margin-top:6px"><input id="lg_id" maxlength="30" placeholder="コミュニティID／参加者ID" style="font-size:16px!important;text-align:left"><input id="lg_pin" type="password" inputmode="numeric" maxlength="4" placeholder="あいことば" style="font-size:16px!important;text-align:left"><button class="btn small" data-act="plogin">つなぐ</button></div><div class="err" id="lg_err"></div></details>`):''}
   <details class="codein"><summary>🔑 キャラの保存コードを持っている方</summary><div class="amt" style="margin-top:6px"><input id="en_code" placeholder="MOGU-…" style="font-size:15px!important;font-weight:700;text-align:left"><button class="btn small" data-act="usecode">使う</button></div><div class="err" id="code_err"></div></details>
   <div id="entryForm"></div>${first?'':'<div class="acts"><button class="btn sub" data-act="close">やめる</button></div>'}`,first)}
 function entryForm(r){entryRole=r;document.querySelectorAll('.role').forEach(b=>b.classList.toggle('on',b.dataset.r===r));const f=$('#entryForm');const p=lsGet(PKEY);
@@ -895,7 +895,7 @@ function entryForm(r){entryRole=r;document.querySelectorAll('.role').forEach(b=>
     <label class="fl">お店の人のなまえ（キャラの名札）<input id="en_name" maxlength="10" value="${esc(S.role==='shop'?S.name:'')}" placeholder="例：ゆかりママ"></label>`;
   if(r==='comm')f.innerHTML=`<label class="fl">ニックネーム<input id="en_name" maxlength="10" value="${esc(S.name&&S.name!=='ゲスト'?S.name:(p&&p.nickname)||'')}" placeholder="例：りーたん"></label>
     <label class="fl">UW.ID<input id="en_uw" maxlength="30" autocomplete="off" value="${esc(S.uw||(p&&p.uwId)||'')}" placeholder="例：UW-12345"></label><div class="muted">もぐマップのスタンプラリーで使うUW.IDと同じです。</div>${LIVE&&!part()?`<label class="fl">あいことば（4桁の数字・別の端末で入るときに使います）<input id="en_pin4" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="例：1234"></label><div class="tip">📮 もぐマップで登録済みの方は、上の「登録済みの方」から入ってね（もう一度登録しなくてOK）</div>`:''}`;
-  if(r==='guest')f.innerHTML=`<label class="fl">ニックネーム（なくてもOK）<input id="en_name" maxlength="10" value="${esc(S.name&&S.name!=='ゲスト'?S.name:'')}" placeholder="例：さっぽろ太郎"></label><div class="muted">名札に「ゲスト」と表示されます。キャラはこの端末に保存されます。</div>`;
+  if(r==='guest')f.innerHTML=`<label class="fl">ニックネーム（なくてもOK）<input id="en_name" maxlength="10" value="${esc(S.name&&S.name!=='ゲスト'?S.name:'')}" placeholder="例：さっぽろ太郎"></label><label class="fl">紹介してくれた人のお名前（いれば）<input id="en_ref" maxlength="20" value="${esc(S.refName||(S.ref&&S.ref.n)||'')}" placeholder="例：りーたん"></label><div class="muted">名札に「ゲスト」と表示されます。キャラはこの端末に保存されます。</div>`;
   f.innerHTML+=`<div class="err" id="en_err"></div>${LIVE||r==='guest'?'':'<div class="muted">※ 体験版のため、PIN・UW.IDの確認はしていません。公開版ではもぐマップで確認します。</div>'}<div class="acts"><button class="btn" data-act="entergo">${S.avatar?'入る':'次へ：アバターを作る →'}</button></div>`}
 async function enterGo(btn){const r=entryRole,err=t=>{$('#en_err').textContent=t};const nm=(($('#en_name')||{}).value||'').trim();
   btn.disabled=true;try{
@@ -904,11 +904,17 @@ async function enterGo(btn){const r=entryRole,err=t=>{$('#en_err').textContent=t
     S.role='shop';S.shopId=id;S.name=nm||'お店の人';S.uw=''}
   if(r==='comm'){const uw=$('#en_uw').value.trim();if(!nm)return err('ニックネームを入れてください');if(!uw)return err('UW.IDを入れてください');
     if(LIVE){const p=part();if(p){if(p.uwId!==uw){p.uwId=uw;lsSet(PKEY,p)}}else{const pin=(($('#en_pin4')||{}).value||'').trim();if(!/^\d{4}$/.test(pin))return err('あいことば（4桁の数字）を決めてください');
+      const ex=(await rpc('mogu_login_uw',{p_uw_id:uw,p_pin:pin}).catch(()=>null)||[])[0];
+      if(ex&&ex.ok){lsSet(PKEY,{id:ex.participant_id,token:ex.participant_token,nickname:ex.nickname||nm,entryId:ex.entry_id,uwId:ex.uw_id||uw,style:'onsite'});await loadRally(true)}
+      else if(ex&&ex.message==='no_pin'&&!confirm('このUW.IDは登録済みですが、あいことばがまだです。前のスマホのスタンプとは別に、新しく始めますか？\n（前のスマホで、もぐマップの「もしもの時」からあいことばを決めると、つなげられます）'))return err('前に使ったスマホで、あいことばを決めてから入ってください');
+      else if(ex&&!ex.ok&&ex.message!=='not_registered'&&ex.message!=='no_pin')return err(ex.message);
+      else{
       const rows=await rpc('start_rally_with_uwid',{p_nickname:nm,p_uw_id:uw}),x=rows&&rows[0];if(!x)return err('UW.IDを確認できませんでした');
       const np={id:x.id||x.participant_id,token:x.participant_token,nickname:x.nickname||nm,entryId:x.participant_entry_id||'',uwId:x.uw_id||uw,style:'onsite'};lsSet(PKEY,np);
-      try{const q=await rpc('mogu_set_login_pin',{p_participant_id:np.id,p_participant_token:np.token,p_pin:pin});if(q&&q[0]&&q[0].entry_id){np.entryId=q[0].entry_id;lsSet(PKEY,np)}S.showId=true}catch(e){console.warn(e)}}}
+      try{const q=await rpc('mogu_set_login_pin',{p_participant_id:np.id,p_participant_token:np.token,p_pin:pin});if(q&&q[0]&&q[0].entry_id){np.entryId=q[0].entry_id;lsSet(PKEY,np)}S.showId=true}catch(e){console.warn(e)}}}}
     S.role='comm';S.uw=uw;S.name=nm;S.shopId=''}
-  if(r==='guest'){S.role='guest';S.name=nm||S.name||'ゲスト';S.uw='';S.shopId=''}
+  if(r==='guest'){S.role='guest';S.name=nm||S.name||'ゲスト';S.uw='';S.shopId='';S.refName=(($('#en_ref')||{}).value||'').trim();
+    const gp=LIVE&&part();if(gp&&S.refName)rpc('mogu_set_referrer',Object.assign(pAuth(gp),{p_name:S.refName})).catch(()=>{})}
   save();renderBooths();setMeLabel();if(LIVE){await profReload();checkMail(true)}
   if(!S.avatar)openAvatar(true);else{if(!me)startMe();if(S.showId){S.showId=false;save();openIdCard()}else closeModal();toast(`${ROLE[S.role][0]} ${ROLE[S.role][1]}として入りました`)}
   }catch(e){err(String(e.message||e).includes('UW')?'UW.IDを確認してください':'うまくいきませんでした。もう一度お試しください')}finally{btn.disabled=false}}
@@ -922,7 +928,8 @@ const isReal=id=>{const s=shopById(id);return!!(s&&s.real&&s.id!=='ritan')};
 async function ensureParticipant(){let p=part();if(p)return p;
   const rows=await rpc('start_rally_with_uwid',{p_nickname:String(S.name||'ゲスト').slice(0,20),p_uw_id:S.role==='comm'&&S.uw?S.uw:null}),x=rows&&rows[0];
   if(!x)throw new Error('参加登録できませんでした');
-  p={id:x.id||x.participant_id,token:x.participant_token,nickname:x.nickname||S.name,entryId:x.participant_entry_id||'',uwId:x.uw_id||null,style:'onsite'};lsSet(PKEY,p);return p}
+  p={id:x.id||x.participant_id,token:x.participant_token,nickname:x.nickname||S.name,entryId:x.participant_entry_id||'',uwId:x.uw_id||null,style:'onsite'};lsSet(PKEY,p);
+  const rn=S.refName||(S.ref&&S.ref.n);if(rn&&!x.uw_id)rpc('mogu_set_referrer',Object.assign(pAuth(p),{p_name:rn})).catch(()=>{});return p}
 async function loadRally(quiet){const p=part();if(!LIVE||!p)return;
   try{const [pr,ids]=await Promise.all([rpc('get_rally_progress',pAuth(p)),rpc('get_participant_stamp_ids',pAuth(p))]);
     const before=new Set(RL.stampIds),next=new Set((ids||[]).map(x=>x.shop_id));RL.progress=(pr&&pr[0])||null;
@@ -977,9 +984,12 @@ function renderTicker(){const el=$('#ticker');if(!el)return;const items=tickerIt
 async function loadPosts(){if(!LIVE)return[];if(RL.posts)return RL.posts;try{const r=await rpc('mogu_list_posts',{});RL.posts=Array.isArray(r)?r:[]}catch(e){RL.posts=[]}return RL.posts}
 /* ---- もぐマップ参加者IDでログイン ---- */
 async function loginParticipant(btn){const id=($('#lg_id').value||'').trim(),pin=($('#lg_pin').value||'').trim(),st=$('#lg_err');
-  if(!/^\d{5}$/.test(id)||!/^\d{4}$/.test(pin))return st.textContent='参加者ID（5桁）と4桁のあいことばを入れてください';btn.disabled=true;
-  try{const x=(await rpc('mogu_login',{p_entry_id:id,p_pin:pin}))[0];if(!x||!x.ok){st.textContent=(x&&x.message)||'ログインできませんでした';return}
-    lsSet(PKEY,{id:x.participant_id,token:x.participant_token,nickname:x.nickname||'',entryId:x.entry_id||id});if(!S.name&&x.nickname)S.name=x.nickname;save();
+  if(!id||!/^\d{4}$/.test(pin))return st.textContent='IDと4桁のあいことばを入れてください';btn.disabled=true;
+  try{let x=null,u=null;try{u=(await rpc('mogu_login_uw',{p_uw_id:id,p_pin:pin}))[0]}catch(e){}
+    if(u&&u.ok)x=u;else if(/^\d{5}$/.test(id)&&(!u||u.message==='not_registered'||u.message==='no_pin'))x=(await rpc('mogu_login',{p_entry_id:id,p_pin:pin}))[0];
+    else{st.textContent=u&&u.message==='no_pin'?'このIDはあいことばが未設定です。前に使ったスマホで決めてください':(u&&u.message&&u.message!=='not_registered'?u.message:'IDかあいことばがちがいます');return}
+    if(!x||!x.ok){st.textContent=(x&&x.message)||'ログインできませんでした';return}
+    lsSet(PKEY,{id:x.participant_id,token:x.participant_token,nickname:x.nickname||'',entryId:x.entry_id||id,uwId:x.uw_id||null});if(x.uw_id){S.uw=x.uw_id}if(!S.name&&x.nickname)S.name=x.nickname;save();
     st.textContent='';toast(`おかえりなさい、${x.nickname||''}さん。もぐマップのスタンプ帳とつながりました`);await loadRally(true);await loadSubs();await profReload();if(S.role&&S.avatar){if(!me)startMe();setMeLabel();renderBooths();closeModal()}else openEntry(!S.role)}
   catch(e){st.textContent='ログインできませんでした'}finally{btn.disabled=false}}
 
