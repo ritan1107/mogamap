@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://lgidhjxowpueglduphzp.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#397f87">
+<meta property="og:title" content="もぐマップ スタンプ">
+<meta property="og:description" content="お店のQRを読むだけ。スタンプがたまります。">
+<meta property="og:image" content="https://ritan1107.github.io/mogamap/simple/img/share.jpg">
+<link rel="icon" type="image/png" href="../simple/icons/favicon-48.png">
+<link rel="apple-touch-icon" href="../simple/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="スタンプ">
+<title>もぐマップ スタンプ</title>
+<style>
+:root{--teal:#2f7480;--pink:#d9577f;--ink:#222;--muted:#666;--line:#e3d8cc;--ok:#2e9b6a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:#fff8ef;color:var(--ink);font-size:20px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:18px 18px 60px}
+h1{font-size:24px;margin:4px 0 14px;color:var(--teal);text-align:center}
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px;margin-bottom:16px}
+.hidden{display:none!important}
+.btn{display:block;width:100%;border:0;border-radius:18px;padding:18px;font-weight:900;font-size:22px;cursor:pointer;background:var(--teal);color:#fff;text-align:center;text-decoration:none;margin-top:14px}
+.btn.pink{background:var(--pink)}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
+.btn:disabled{opacity:.5}
+.scan{padding:30px 10px;font-size:28px;border-radius:26px;box-shadow:0 8px 0 #1f5560;margin-top:6px}
+.scan:active{transform:translateY(4px);box-shadow:0 4px 0 #1f5560}
+.scan span{display:block;font-size:64px;line-height:1.1}
+label{display:block;font-weight:900;margin:14px 0 6px}
+input,select{width:100%;padding:16px;border:2px solid #cbbfb2;border-radius:14px;background:#fff;font-size:22px}
+input:focus,select:focus{outline:3px solid #7cc4c8;border-color:var(--teal)}
+.big-num{text-align:center;font-size:20px;font-weight:900}
+.big-num b{font-size:56px;color:var(--pink);line-height:1.1}
+.dots{display:flex;justify-content:center;gap:14px;margin:10px 0 4px}
+.dots i{width:44px;height:44px;border-radius:50%;border:3px dashed #cbbfb2;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:26px}
+.dots i.on{border:3px solid var(--pink);background:#ffe6ee}
+.next{text-align:center;font-weight:800;margin-top:6px}
+.how{font-size:18px;color:#444}
+.how>div{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.how span{font-size:30px;line-height:1}
+.list div{padding:12px 4px;border-bottom:1px solid #eee;font-size:19px}
+.list div:last-child{border:0}
+.gift{background:#fff3c9;border:3px solid #f0c341;text-align:center}
+.gift b{font-size:24px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:900;color:var(--teal);font-size:18px;padding:10px 0}
+.muted{color:var(--muted);font-size:16px}
+.msg{min-height:1.5em;margin-top:10px;font-weight:800;color:var(--pink);font-size:18px}
+.id{font-size:28px;font-weight:900;letter-spacing:.1em;color:var(--teal)}
+/* 結果の画面（大きく） */
+.full{position:fixed;inset:0;z-index:80;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.full.on{display:flex}
+.full .ic{font-size:110px;line-height:1}
+.full h2{font-size:30px;margin:10px 0 4px}
+.full p{font-size:22px;margin:6px 0}
+.full .btn{max-width:380px}
+.full.ok h2{color:var(--ok)}
+.full.ng h2{color:var(--pink)}
+.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+/* カメラ */
+.scanner{position:fixed;inset:0;background:#000;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center}
+.scanner.on{display:flex}
+.scanner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame{position:relative;width:72vw;max-width:320px;aspect-ratio:1;border-radius:28px;border:5px solid #fff;box-shadow:0 0 0 100vmax #0009}
+.scan-msg{position:relative;color:#fff;font-size:22px;font-weight:900;margin-top:24px;text-align:center;padding:0 20px}
+.scanner .btn{position:relative;width:auto;padding:16px 40px;margin-top:24px;background:#fff;color:var(--ink)}
+.loading{text-align:center;color:var(--muted);padding:30px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎯 もぐマップ スタンプ</h1>
+
+  <div class="loading" id="loading">読み込み中…</div>
+
+  <!-- はじめての方：名前だけ -->
+  <section id="join" class="hidden">
+    <div class="card">
+      <div style="font-size:24px;font-weight:900">はじめまして！</div>
+      <div id="joinWhy" class="muted" style="font-size:18px">お名前を入れると、スタンプがたまり始めます。</div>
+      <label for="joinName" id="joinLabel">お名前（ニックネームでOK）</label>
+      <input id="joinName" autocomplete="nickname" placeholder="例：もぐ子">
+      <button class="btn pink" id="joinBtn">はじめる</button>
+      <div class="msg" id="joinMsg"></div>
+    </div>
+    <details class="card" style="padding:6px 20px">
+      <summary>前のスマホで使っていた方</summary>
+      <div class="muted">参加者IDと、4けたの「あいことば」を入れてください。</div>
+      <label for="rId">参加者ID</label><input id="rId" inputmode="numeric" autocomplete="off">
+      <label for="rPin">あいことば（4けた）</label><input id="rPin" inputmode="numeric" maxlength="4" autocomplete="off" type="password">
+      <button class="btn ghost" id="rBtn">もとに戻す</button>
+      <div class="msg" id="rMsg"></div>
+    </details>
+  </section>
+
+  <!-- メイン -->
+  <section id="main" class="hidden">
+    <div class="card gift hidden" id="giftCard">
+      <div style="font-size:54px">🎁</div>
+      <b>景品がもらえます！</b>
+      <p style="margin:6px 0">この画面をスタッフに見せてください。</p>
+      <div id="giftWho" style="font-size:20px"></div>
+    </div>
+    <button class="btn scan" id="scanBtn"><span>📷</span>QRコードを読む</button>
+
+    <div class="card how">
+      <div><span>①</span><div>お店でお会計</div></div>
+      <div><span>②</span><div>上の <b>「QRコードを読む」</b> を押して、お店のQRをうつす</div></div>
+      <div><span>③</span><div>「スタンプが押されました」と出たら完了！</div></div>
+      <div class="muted" style="display:block;margin-top:12px">📱 お店にタッチ用のマークがあるときは、スマホの上の方をかざすだけでもOKです。</div>
+    </div>
+
+
+    <div class="card">
+      <div class="big-num" id="me"></div>
+      <div class="big-num">いまのスタンプ <b id="num">0</b> 個</div>
+      <div class="dots" id="dots"></div>
+      <div class="next" id="next"></div>
+    </div>
+
+    <div class="card">
+      <div style="font-weight:900;margin-bottom:4px">✅ 押したお店</div>
+      <div class="list" id="list"><div class="muted">まだありません</div></div>
+    </div>
+
+    <details class="card" style="padding:6px 20px" id="manualBox">
+      <summary>QRが読めないとき（番号で押す）</summary>
+      <div class="muted">お店の方に「スタンプ番号（4けた）」を聞いてください。</div>
+      <label for="mShop">お店</label><select id="mShop"></select>
+      <label for="mCode">スタンプ番号（4けた）</label><input id="mCode" inputmode="numeric" maxlength="4" autocomplete="off">
+      <button class="btn" id="mBtn">スタンプを押す</button>
+    </details>
+
+    <details class="card" style="padding:6px 20px" id="safeBox">
+      <summary>スマホを変えるとき・もしもの時</summary>
+      <div class="muted">あなたの参加者ID</div>
+      <div class="id" id="myId">-----</div>
+      <div class="muted" style="margin-top:8px">4けたの「あいことば」を決めておくと、新しいスマホでもスタンプを戻せます。<b>IDとあいことばはメモしておいてください。</b></div>
+      <label for="sPin">あいことば（4けたの数字）</label><input id="sPin" inputmode="numeric" maxlength="4" autocomplete="off">
+      <button class="btn ghost" id="sBtn">あいことばを決める</button>
+      <div class="msg" id="sMsg"></div>
+    </details>
+  </section>
+</div>
+
+<!-- 結果（大きく表示） -->
+<div class="full" id="result">
+  <div class="ic pop" id="rIc">✅</div>
+  <h2 id="rTitle">スタンプが押されました！</h2>
+  <p id="rShop"></p>
+  <p id="rNote"></p>
+  <button class="btn" id="rClose">OK</button>
+</div>
+
+<!-- カメラ -->
+<div class="scanner" id="scanner">
+  <video id="video" playsinline muted></video>
+  <div class="frame"></div>
+  <div class="scan-msg" id="scanMsg">お店のQRコードを<br>白いわくの中にうつしてください</div>
+  <button class="btn" id="scanClose">やめる</button>
+</div>
+
+<script>
+/* もぐマップ スタンプ（スタンプだけのシンプル版）
+   元のシンプル版（../simple/）と同じデータベース・同じ保存場所を使うので、スタンプは共通です。
+   開くだけでスタンプが押されるURL：
+     ?nfc=お店ID&c=4けた番号 … NFCタグ・印刷QR（固定）
+     ?lq=…                 … レジの30秒ごとに変わるQR
+     ?rt=…                 … 遠くのお客さんに送るURL（1人1回） */
+const API='https://lgidhjxowpueglduphzp.supabase.co';
+const KEY='sb_publishable_beqwleruXXNe93qNA6UNzg_K9fSd5ft';
+const PKEY='moga_rally_participant_v1';
+const PER_CLEAR=3;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+async function api(path,opt={}){
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const r=await fetch(API+path,{...opt,signal:ctl.signal,headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'}});
+    const text=await r.text();if(!r.ok)throw new Error(text||r.statusText);return text?JSON.parse(text):null;
+  }finally{clearTimeout(t)}
+}
+const rpc=(name,body)=>api('/rest/v1/rpc/'+name,{method:'POST',body:JSON.stringify(body||{})});
+const errText=e=>String(e?.message||e||'');
+function me(){try{return JSON.parse(localStorage.getItem(PKEY)||'null')}catch{return null}}
+function saveMe(v){try{localStorage.setItem(PKEY,JSON.stringify(v))}catch{}}
+const auth=p=>({p_participant_id:p.id,p_participant_token:p.token});
+
+let shops=[],stampIds=new Set(),count=0,clears=[],pending=null;
+
+/* ---------- 開いたURLを読む（番号はアドレス欄に残さない） ---------- */
+function parseUrl(text){
+  try{const u=new URL(text,location.href),q=u.searchParams;
+    if(q.get('rt'))return{rt:q.get('rt')};
+    if(q.get('lq'))return{lq:q.get('lq')};
+    if(q.get('nfc'))return{shop:q.get('nfc'),code:q.get('c')||''};
+  }catch{}
+  return null;
+}
+
+/* ---------- 画面 ---------- */
+function show(id){['loading','join','main'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function result(ok,title,shop,note){
+  const el=$('result');el.className='full on '+(ok?'ok':'ng');
+  $('rIc').textContent=ok?'✅':'⚠️';$('rIc').classList.remove('pop');void $('rIc').offsetWidth;$('rIc').classList.add('pop');
+  $('rTitle').textContent=title;$('rShop').textContent=shop||'';$('rNote').innerHTML=note||'';
+  if(ok&&navigator.vibrate)navigator.vibrate([80,60,80]);
+}
+$('rClose').onclick=()=>{$('result').classList.remove('on');render()};
+
+function render(){
+  const p=me();if(!p)return;
+  $('me').textContent=(p.nickname||'')+' さん';
+  $('num').textContent=count;
+  const inRound=count%PER_CLEAR,unclaimed=clears.filter(c=>!c.reward_given);
+  $('dots').innerHTML=Array.from({length:PER_CLEAR},(_,i)=>`<i class="${i<inRound?'on':''}">${i<inRound?'⭐':''}</i>`).join('');
+  $('next').textContent=`あと ${PER_CLEAR-inRound} 個で 景品🎁`;
+  $('giftCard').classList.toggle('hidden',!unclaimed.length);
+  $('giftWho').innerHTML=`<b>${esc(p.nickname||'')}</b> さん／参加者ID <b>${esc(p.entryId||'-----')}</b>`;
+  const names=shops.filter(s=>stampIds.has(s.id)).map(s=>s.name);
+  $('list').innerHTML=names.length?names.map(n=>`<div>✅ ${esc(n)}</div>`).join(''):'<div class="muted">まだありません</div>';
+  $('myId').textContent=p.entryId||'-----';
+}
+
+/* ---------- データ ---------- */
+async function loadShops(){
+  try{const rows=await api('/rest/v1/shop_public?select=id,name&is_published=eq.true&stamp_rally_enabled=eq.true&order=name.asc');shops=Array.isArray(rows)?rows:[]}catch(e){console.warn(e);shops=[]}
+  $('mShop').innerHTML='<option value="">お店を選んでください</option>'+shops.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+}
+async function loadProgress(){
+  const p=me();if(!p)return;
+  try{
+    const [pr,ids]=await Promise.all([rpc('get_rally_progress',auth(p)),rpc('get_participant_stamp_ids',auth(p))]);
+    stampIds=new Set((ids||[]).map(x=>x.shop_id));count=pr?.[0]?.stamp_count??stampIds.size;
+    if(!p.entryId){try{const er=await rpc('get_participant_entry_id',auth(p));if(er?.[0]?.participant_entry_id){p.entryId=er[0].participant_entry_id;saveMe(p)}}catch{}}
+  }catch(e){console.error(e)}
+  try{const rows=await rpc('mogu_record_clears',{...auth(p),p_per_clear:PER_CLEAR});clears=(rows||[]).map(r=>({clear_no:r.clear_no,reward_given:!!r.reward_given}))}
+  catch(e){console.warn(e);clears=[]}
+  render();
+}
+
+/* ---------- スタンプを押す（3通り共通） ---------- */
+function niceErr(e,fallback){const m=errText(e);if(m.includes('期間')||m.includes('終了'))return 'スタンプラリーの期間外です';if(m.includes('スタンプラリー'))return m.replace(/^.*?(スタンプラリー)/,'$1').slice(0,60);return fallback}
+async function afterStamp(shopName,already){
+  const before=clears.length;await loadProgress();
+  if(already)return result(false,'このお店は もう押してあります',shopName,`いまのスタンプ ${count} 個`);
+  const newClear=clears.length>before;
+  result(true,'スタンプが押されました！',shopName,newClear?'🎁 <b>景品がもらえます！</b><br>このあと出る画面をスタッフに見せてください':`いまのスタンプ <b>${count}</b> 個`);
+}
+async function stamp(x){
+  const p=me();
+  if(!p){pending=x;$('joinWhy').textContent='お名前を入れると、そのままスタンプが押されます。';show('join');setTimeout(()=>$('joinName').focus(),300);return}
+  try{
+    if(x.rt){
+      const r=(await rpc('mogu_redeem_remote_ticket',{...auth(p),p_ticket:x.rt}))?.[0];
+      if(!r?.ok)return result(false,'このURLは使えません','',esc(r?.message||'期限が切れたか、もう使われています'));
+      return afterStamp(r.shop_name||'',!!r.already);
+    }
+    if(x.lq){
+      const r=await rpc('mogu_claim_live_qr',{...auth(p),p_token:x.lq});
+      if(!r?.ok)return result(false,'もう一度 読んでください','',esc(r?.message||'QRの時間が切れました。お店の画面のQRをもう一度うつしてください'));
+      return afterStamp(r.shop_name||'',!!r.already);
+    }
+    if(x.shop){
+      const name=shops.find(s=>s.id===x.shop)?.name||'';
+      if(!/^\d{3,4}$/.test(x.code||'')){$('mShop').value=x.shop;$('manualBox').open=true;$('mCode').focus();return}
+      if(stampIds.has(x.shop))return result(false,'このお店は もう押してあります',name,`いまのスタンプ ${count} 個`);
+      const r=(await rpc('claim_participant_stamp',{...auth(p),p_shop_id:x.shop,p_shop_pin:x.code}))?.[0];
+      if(!r?.success)return result(false,'番号がちがうようです',name,'お店の方に確認してください');
+      return afterStamp(name,false);
+    }
+  }catch(e){console.error(e);result(false,'スタンプを押せませんでした','',esc(niceErr(e,'電波のよい所で、もう一度ためしてください')))}
+}
+
+/* ---------- はじめての方 ---------- */
+$('joinBtn').onclick=async()=>{
+  const name=$('joinName').value.trim();if(!name)return $('joinMsg').textContent='お名前を入れてください';
+  $('joinBtn').disabled=true;$('joinMsg').textContent='登録中…';
+  try{
+    const x=(await rpc('start_rally_with_uwid',{p_nickname:name,p_uw_id:null}))?.[0];if(!x)throw new Error();
+    const np={id:x.id||x.participant_id,token:x.participant_token,nickname:x.nickname||name,entryId:x.participant_entry_id||'',style:'onsite'};
+    saveMe(np);try{await rpc('mogu_set_join_style',{...auth(np),p_style:'onsite'})}catch{}
+    $('joinMsg').textContent='';show('main');await loadProgress();
+    if(pending){const x2=pending;pending=null;stamp(x2)}
+  }catch(e){console.error(e);$('joinMsg').textContent='登録できませんでした。もう一度押してください'}
+  finally{$('joinBtn').disabled=false}
+};
+$('rBtn').onclick=async()=>{
+  const id=$('rId').value.trim(),pin=$('rPin').value.trim();if(!id||!/^\d{4}$/.test(pin))return $('rMsg').textContent='IDと4けたのあいことばを入れてください';
+  $('rMsg').textContent='確認中…';
+  try{const x=(await rpc('mogu_login',{p_entry_id:id,p_pin:pin}))?.[0];
+    if(!x?.ok)return $('rMsg').textContent=x?.message||'IDかあいことばがちがいます';
+    saveMe({id:x.participant_id,token:x.participant_token,nickname:x.nickname||'',entryId:x.entry_id,style:'onsite'});
+    $('rMsg').textContent='';show('main');await loadProgress();
+    if(pending){const x2=pending;pending=null;stamp(x2)}
+  }catch(e){console.error(e);$('rMsg').textContent='戻せませんでした'}
+};
+$('sBtn').onclick=async()=>{
+  const p=me(),pin=$('sPin').value.trim();if(!/^\d{4}$/.test(pin))return $('sMsg').textContent='4けたの数字にしてください';
+  try{const r=await rpc('mogu_set_login_pin',{...auth(p),p_pin:pin});const id=r?.[0]?.entry_id;if(id){p.entryId=id;saveMe(p);render()}
+    $('sPin').value='';$('sMsg').textContent=`決めました！ ID「${p.entryId}」とあいことばをメモしてください`;
+  }catch(e){console.error(e);$('sMsg').textContent='決められませんでした'}
+};
+$('mBtn').onclick=()=>{const shop=$('mShop').value,code=$('mCode').value.trim();if(!shop)return alert('お店を選んでください');if(!/^\d{4}$/.test(code))return alert('4けたの番号を入れてください');$('mCode').value='';stamp({shop,code})};
+
+/* ---------- カメラでQRを読む ---------- */
+let stream=null,loop=0;
+function loadJsQR(){return window.jsQR?Promise.resolve():new Promise((ok,ng)=>{const s=document.createElement('script');s.src='../simple/lib/jsqr.js?v=1';s.onload=ok;s.onerror=ng;document.head.appendChild(s)})}
+async function startScan(){
+  if(!navigator.mediaDevices?.getUserMedia)return result(false,'カメラが使えません','','いつものカメラアプリでQRをうつしても押せます');
+  $('scanMsg').innerHTML='お店のQRコードを<br>白いわくの中にうつしてください';$('scanner').classList.add('on');
+  try{
+    await loadJsQR();
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    const v=$('video');v.srcObject=stream;await v.play();
+    const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+    const tick=()=>{
+      if(!stream)return;
+      if(v.readyState>=2&&v.videoWidth){
+        const k=Math.min(1,640/Math.max(v.videoWidth,v.videoHeight));c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);
+        ctx.drawImage(v,0,0,c.width,c.height);
+        const d=ctx.getImageData(0,0,c.width,c.height),hit=jsQR(d.data,d.width,d.height,{inversionAttempts:'dontInvert'});
+        if(hit?.data){const x=parseUrl(hit.data);if(x){stopScan();stamp(x);return}$('scanMsg').textContent='もぐマップのQRではないようです';}
+      }
+      loop=requestAnimationFrame(tick);
+    };tick();
+  }catch(e){console.error(e);stopScan();result(false,'カメラが起動できません','',String(e?.name)==='NotAllowedError'?'カメラの使用を「許可」してから、もう一度押してください':'いつものカメラアプリでQRをうつしても押せます')}
+}
+function stopScan(){cancelAnimationFrame(loop);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('video').srcObject=null;$('scanner').classList.remove('on')}
+$('scanBtn').onclick=startScan;$('scanClose').onclick=stopScan;
+
+/* ---------- はじまり ---------- */
+(async()=>{
+  const x=parseUrl(location.href);
+  if(location.search)history.replaceState(null,'',location.pathname);
+  try{const s=(await api('/rest/v1/rally_settings?select=participant_name_label&id=eq.true'))?.[0];if(s?.participant_name_label)$('joinLabel').textContent=s.participant_name_label}catch{}
+  await loadShops();
+  if(me()){show('main');await loadProgress()}else show('join');
+  if(x)stamp(x);
+  // 通信量を抑えるため、定期的には読み込まず、アプリに戻ってきた時だけ最新にする
+  let last=Date.now();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&me()&&Date.now()-last>60000){last=Date.now();loadProgress()}});
+})();
+</script>
+</body>
+</html>
