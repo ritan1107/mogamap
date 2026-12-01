@@ -12,7 +12,24 @@
 <style>
 :root{--teal:#2f7480;--pink:#d9577f;--ink:#222;--muted:#666;--line:#e3d8cc}
 *{box-sizing:border-box}html,body{margin:0}
-body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:#fff3f6;color:var(--ink);font-size:20px;line-height:1.6}
+body{font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;background:#fff3f6;color:var(--ink);font-size:20px;line-height:1.6;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(255,243,246,.82),rgba(255,250,242,.9)),url("img/bg.jpg") center/cover no-repeat}
+.card{box-shadow:0 6px 16px rgba(160,110,70,.10)}
+h3{margin:0 0 8px;font-size:21px;color:var(--teal)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:#f4faf9;border-radius:16px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:34px;line-height:1.2;color:var(--teal)}
+.kpi.pk b{color:var(--pink)}.kpi.pk{background:#fff0f4}
+.kpi small{font-size:15px;color:var(--muted);font-weight:700}
+.hint{background:#fff8dd;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:17px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:10px}
+.bars div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;color:var(--muted);height:100%}
+.bars i{display:block;width:100%;background:#9fd3d6;border-radius:5px 5px 0 0;min-height:2px}
+.bars div.top i{background:var(--pink)}
+.bars b{font-size:12px;color:var(--ink)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1.5px dashed #eee;font-size:18px}
+.row:last-child{border:0}.row>b{white-space:nowrap}.bars span{white-space:nowrap;font-size:11px}.row small{display:block;color:var(--muted);font-size:14px}
+.chips{display:flex;gap:8px;margin-top:4px}.chips button{flex:1;border:2px solid var(--teal);background:#fff;color:var(--teal);border-radius:99px;padding:8px;font-weight:900;font-size:16px;cursor:pointer}.chips button.on{background:var(--teal);color:#fff}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:520px;margin:0 auto;padding:18px 18px 60px}
 h1{font-size:24px;margin:4px 0 14px;color:var(--pink);text-align:center}
@@ -64,6 +81,8 @@ input,select{width:100%;padding:16px;border:2px solid #cbbfb2;border-radius:14px
     <button class="btn pink menu" id="goLive"><span>📱</span><div>レジでQRを出す<small>お会計のときに、お客さんに見せる（いちばん簡単）</small></div></button>
     <button class="btn menu" id="goFixed"><span>🏷️</span><div>印刷・NFCタグ用<small>レジ横に貼る紙のQR／タッチするシール</small></div></button>
     <button class="btn menu" style="background:#06a35a" id="goRemote"><span>📨</span><div>遠くのお客さんに送る<small>通販など。URLを開くだけでスタンプ（1人1回）</small></div></button>
+    <button class="btn menu" style="background:#e39a2d" id="goStats"><span>📊</span><div>お店のデータを見る<small>何人来た？いつ多い？ほかにどこへ行った？</small></div></button>
+    <button class="btn menu hidden" style="background:#7a5bc7" id="goOrg"><span>👑</span><div>全体のデータ（主催者）<small>参加人数・お店ランキング・景品の数</small></div></button>
     <button class="btn ghost" id="logout" style="margin-top:30px;font-size:18px">ログアウト</button>
     <a class="btn ghost" href="../simple/shop.html" style="font-size:18px">メッセージ・設定など（いつものお店アプリ）</a>
   </section>
@@ -111,6 +130,40 @@ input,select{width:100%;padding:16px;border:2px solid #cbbfb2;border-radius:14px
       </div>
     </div>
   </section>
+
+  <!-- お店のデータ -->
+  <section id="stats" class="hidden">
+    <button class="back" data-back>‹ もどる</button>
+    <div class="card">
+      <h3>📊 <span id="stName"></span> のデータ</h3>
+      <div class="chips" id="stScope"><button class="on" data-s="all">ぜんぶの期間</button><button data-s="period">開催期間だけ</button></div>
+      <div class="muted" id="stAt" style="margin-top:6px"></div>
+      <div class="kpis" style="margin-top:12px" id="stKpi"></div>
+      <div id="stHint"></div>
+    </div>
+    <div class="card"><h3>👣 お客さんの流れ</h3><div id="stFlow"></div></div>
+    <div class="card"><h3>📅 この30日</h3><div class="bars" id="stDaily"></div></div>
+    <div class="card"><h3>🗓️ 多い曜日</h3><div class="bars" id="stWeek" style="height:100px"></div></div>
+    <div class="card"><h3>⏰ 多い時間</h3><div class="bars" id="stHour" style="height:100px"></div></div>
+    <div class="card"><h3>🤝 ここのお客さんが、ほかに行ったお店</h3><div class="muted">紹介しあったり、コラボのヒントに</div><div id="stAlso"></div></div>
+    <div class="card"><h3>🧾 さいきん押した人</h3><div id="stRecent"></div></div>
+    <button class="btn ghost" id="stReload">最新にする</button>
+  </section>
+
+  <!-- 全体（主催者） -->
+  <section id="org" class="hidden">
+    <button class="back" data-back>‹ もどる</button>
+    <div class="card">
+      <h3>👑 全体のデータ</h3>
+      <div class="chips" id="orScope"><button class="on" data-s="all">ぜんぶの期間</button><button data-s="period">開催期間だけ</button></div>
+      <div class="muted" id="orAt" style="margin-top:6px"></div>
+      <div class="kpis" style="margin-top:12px" id="orKpi"></div>
+    </div>
+    <div class="card"><h3>🏆 お店ランキング</h3><div id="orShops"></div></div>
+    <div class="card"><h3>📅 日ごとのスタンプ</h3><div class="bars" id="orDaily"></div></div>
+    <div class="card"><h3>🙋 たくさん回った人</h3><div id="orRank"></div></div>
+    <a class="btn ghost" href="../simple/admin.html" style="font-size:18px">くわしい主催者ページへ</a>
+  </section>
 </div>
 
 <!-- 大きいQR -->
@@ -139,7 +192,7 @@ const ext='&openExternalBrowser=1';
 const qrSvg=t=>{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:8,margin:2,scalable:true})};
 let login=null,shops=[];
 
-function view(id){['login','menu','fixed','remote'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function view(id){['login','menu','fixed','remote','stats','org'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 document.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>view('menu'));
 
 (async()=>{
@@ -158,7 +211,7 @@ $('lBtn').onclick=async()=>{
   }catch(e){console.error(e);$('lMsg').textContent='ログインできませんでした'}
 };
 $('logout').onclick=()=>{if(!confirm('ログアウトしますか？'))return;try{localStorage.removeItem(LKEY)}catch{}location.reload()};
-function enter(){$('shopName').textContent=login.name||shops.find(s=>s.id===login.shopId)?.name||'';$('bigName').textContent=$('pName').textContent=$('shopName').textContent;view('menu')}
+function enter(){$('goOrg').classList.toggle('hidden',!login.organizer);$('shopName').textContent=login.name||shops.find(s=>s.id===login.shopId)?.name||'';$('bigName').textContent=$('pName').textContent=$('shopName').textContent;view('menu')}
 
 /* ---------- レジ：30秒ごとに変わるQR ---------- */
 let liveTimer=0,left=0,wake=null;
@@ -206,6 +259,52 @@ $('rMake').onclick=async()=>{
   }catch(e){console.error(e);const m=errText(e);$('rMsg').textContent=m.includes('通販メニュー')?'通販メニューが「無し」なので作れません（いつものお店アプリの設定で「有り」にできます）':m.includes('PIN')?'PINが変わったようです。ログインし直してください':'作れませんでした'}
   finally{$('rMake').disabled=false}
 };
+
+/* ---------- データ（見るだけ） ---------- */
+const WD=['日','月','火','水','木','金','土'];
+const jt=v=>v?new Date(v).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—';
+const kpi=(v,l,c)=>`<div class="kpi ${c||''}"><b>${v??0}</b><small>${l}</small></div>`;
+function bars(arr,labels,every){const m=Math.max(1,...arr),top=arr.indexOf(Math.max(...arr));return arr.map((n,i)=>`<div class="${n&&i===top?'top':''}"><b>${n||''}</b><i style="height:${n/m*80}%"></i><span>${i%(every||1)===0?labels[i]:'&nbsp;'}</span></div>`).join('')}
+let stScope='all',orScope='all';
+async function loadStats(){
+  $('stName').textContent=$('shopName').textContent;$('stAt').textContent='読み込み中…';
+  let d;try{d=await rpc('mogu_shop_stats',{p_shop_id:login.shopId,p_pin:login.pin,p_scope:stScope})}
+  catch(e){console.error(e);$('stAt').textContent=errText(e).includes('PIN')?'PINが変わったようです。ログインし直してください':'読み込めませんでした（準備中かもしれません）';return}
+  const t=d.totals||{};
+  $('stAt').textContent=jt(d.generated_at)+' 時点';
+  $('stKpi').innerHTML=kpi(t.today,'今日','pk')+kpi(t.week,'この7日')+kpi(t.stamps,'ぜんぶ','pk')+kpi(`${t.rank}<small style="font-size:15px"> 位</small>`,`${t.rally_shops}店の中で`)
+    +kpi(t.onsite,'お店で（対面）')+kpi(t.remote,'通販・遠く');
+  const w=d.weekday||[],h=d.hours||[],bw=w.indexOf(Math.max(...w)),bh=h.indexOf(Math.max(...h));
+  const tips=[];
+  if(t.stamps){tips.push(`いちばん多いのは <b>${WD[bw]}曜日</b>・<b>${bh}時台</b>。この時間のSNS発信やPOPが効果的です。`);
+    tips.push(t.stamps>=(t.avg_shop||0)?`1店あたりの平均（${t.avg_shop}人）より多く来ています👏`:`1店あたりの平均は ${t.avg_shop}人。レジでQRを見せる声かけで伸ばせます。`)}
+  else tips.push('まだスタンプはありません。お会計のときに「スタンプやってます」と声をかけてみてください。');
+  $('stHint').innerHTML=`<div class="hint">💡 ${tips.join('<br>💡 ')}</div>`;
+  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  $('stFlow').innerHTML=`<div class="row"><div>このお店から<b>参加がスタート</b>した人<small>新しいお客さんを連れてきた数</small></div><b>${t.first_here}人</b></div>
+    <div class="row"><div>ここの後、<b>ほかのお店にも行った</b>人<small>まち歩きにつながった数（${pct(t.went_on,t.stamps)}）</small></div><b>${t.went_on}人</b></div>
+    <div class="row"><div>このお店で<b>3つそろって景品</b><small>ゴールのお店になった数</small></div><b>${t.gift_here}人</b></div>`;
+  const days=d.daily||[];$('stDaily').innerHTML=bars(days.map(x=>x.n),days.map(x=>String(x.date).slice(5).replace('-','/')),7);
+  $('stWeek').innerHTML=bars(w,WD);$('stHour').innerHTML=bars(h,h.map((_,i)=>i),3);
+  $('stAlso').innerHTML=(d.also||[]).length?d.also.map((x,i)=>`<div class="row"><div>${i+1}. ${esc(x.name)}</div><b>${x.people}人</b></div>`).join(''):'<div class="muted" style="margin-top:8px">まだありません</div>';
+  const GM={onsite:'お店で',remote_request:'遠く',purchase_proof:'通販'};
+  $('stRecent').innerHTML=(d.recent||[]).length?d.recent.map(x=>`<div class="row"><div>${esc(x.nickname)}<small>${jt(x.at)}・${GM[x.gm]||'その他'}・その人の${x.nth}個目</small></div>${x.nth%3===0?'🎁':''}</div>`).join(''):'<div class="muted">まだありません</div>';
+}
+$('goStats').onclick=()=>{view('stats');loadStats()};$('stReload').onclick=loadStats;
+$('stScope').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;stScope=b.dataset.s;$('stScope').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));loadStats()};
+async function loadOrg(){
+  $('orAt').textContent='読み込み中…';
+  let d;try{d=await rpc('mogu_admin_stats',{p_admin_pin:login.pin,p_scope:orScope})}catch(e){console.error(e);$('orAt').textContent='読み込めませんでした';return}
+  const t=d.totals||{};$('orAt').textContent=jt(d.generated_at)+' 時点';
+  $('orKpi').innerHTML=kpi(t.participants,'参加した人','pk')+kpi(t.active,'スタンプを押した人')+kpi(t.stamps,'スタンプ合計','pk')+kpi(`${t.onsite}/${t.remote}`,'対面 / 通販・遠く')
+    +kpi(t.clears,'景品の数（3つで1回）','pk')+kpi(t.rewards_given,'景品を渡した数')+kpi(t.clear_people,'景品をもらえた人')+kpi(t.avg_stamps??0,'1人の平均スタンプ');
+  const sh=d.shops||[],m=Math.max(1,...sh.map(x=>x.stamps));
+  $('orShops').innerHTML=sh.map((x,i)=>`<div class="row"><div>${i+1}. ${esc(x.name)}<small>来た人 ${x.people}人・最後 ${jt(x.last_at)}</small><div style="height:8px;background:#eee;border-radius:9px;margin-top:4px"><div style="height:8px;width:${x.stamps/m*100}%;background:var(--pink);border-radius:9px"></div></div></div><b>${x.stamps}</b></div>`).join('')||'<div class="muted">まだありません</div>';
+  const days=(d.daily||[]).slice(-30);$('orDaily').innerHTML=bars(days.map(x=>x.stamps),days.map(x=>String(x.date).slice(5).replace('-','/')),7);
+  $('orRank').innerHTML=(d.ranking||[]).slice(0,10).map(r=>`<div class="row"><div>${r.rank}. ${esc(r.nickname)}<small>ID ${esc(r.entry_id||'—')}・景品${r.clears}回</small></div><b>${r.stamps}個</b></div>`).join('')||'<div class="muted">まだありません</div>';
+}
+$('goOrg').onclick=()=>{view('org');loadOrg()};
+$('orScope').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;orScope=b.dataset.s;$('orScope').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));loadOrg()};
 </script>
 </body>
 </html>
