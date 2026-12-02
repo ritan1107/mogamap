@@ -862,3 +862,37 @@ body.pp-lock{overflow:hidden}
 .pp-doc .pp-cta{text-align:center;margin-top:2em}
 .pp-doc .pp-sign{text-align:right;margin-top:1.6em;font-size:.92rem;opacity:.8}
 a.pp-open{color:inherit}
+
+/* ===== 手描き動画の料金表 ===== */
+.vprice{display:grid;gap:16px}
+.vp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.vp{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 18px 14px;display:grid;gap:8px;min-width:0}
+.vp-len{margin:0;font-weight:700;color:var(--olive);letter-spacing:.06em;font-size:.95em}
+.vp-price{margin:0;font-family:var(--f-en);font-size:1.9em;line-height:1.1;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.vp-price small{font-family:inherit;font-size:.42em;margin-left:2px;color:var(--ink-2)}
+.vp-est{font-size:.68em}
+.vp-use{margin:0;font-size:.9em;line-height:1.8}
+.vp-first{margin:0;font-size:.86em;line-height:1.75;background:var(--paper-2);border-radius:10px;padding:10px 12px}
+.vp-first b{display:block;font-size:.85em;color:var(--olive);margin-bottom:2px}
+.vp-more>summary,.vp-opt>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;color:var(--olive);font-size:.9em;padding:8px 2px}
+.vp-more>summary::-webkit-details-marker,.vp-opt>summary::-webkit-details-marker{display:none}
+.vp-more>summary::after,.vp-opt>summary::after{content:"＋";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper-2);font-size:.9em;flex:none}
+.vp-more[open]>summary::after,.vp-opt[open]>summary::after{content:"－"}
+.vp-more[open]>summary span{font-size:0}
+.vp-more[open]>summary span::after{content:"閉じる";font-size:.9rem}
+.vp-body h4{margin:10px 0 4px;font-size:.88em;color:var(--ink)}
+.vp-body ul{margin:0;padding-left:1.2em;font-size:.86em;line-height:1.75}
+.vp-body li{margin:2px 0}
+.vp-next{margin:0;font-size:.86em;line-height:1.75}
+.vp-opt{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:6px 18px}
+.vp-opt[open]{padding-bottom:16px}
+.vp-optlist{list-style:none!important;padding:0!important;display:grid;gap:8px}
+.vp-optlist li{display:grid;gap:0}
+.vp-optlist b{font-size:.95em}
+.vp-optlist span{color:var(--ink-2)}
+.vp-notes{margin-top:12px!important;color:var(--ink-2)}
+.vp-note{margin:0;font-size:.84em;line-height:1.8;color:var(--ink-2)}
+.vp-cta{display:grid;justify-items:center;gap:12px;text-align:center;background:var(--paper-2);border-radius:14px;padding:20px 16px}
+.vp-cta p{margin:0;max-width:30em;line-height:1.85;font-size:.95em}
+@media (max-width:860px){.vp-grid{grid-template-columns:1fr}}
+.vp-price{font-weight:600}

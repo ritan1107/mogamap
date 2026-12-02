@@ -273,28 +273,105 @@ const CONFIG = {
       ],
       taxNote: "表示はすべて税込です。"
     },
+    /* 手描き動画の料金表（len=長さ／price=金額／unit=単位、空欄なら見積もり表示／use=用途／can=この料金でできること／ask=お願いすること（1つ目は最初に表示）／next=次の一歩の例） */
     movie: {
-      title: "手描き動画（ホワイトボードアニメーション）",
-      lead: "3分以内の動画の料金です。ご予算と目的に合わせて、3つのプランから選べます。",
-      plans: [
-        { tag:"梅", name:"コスト重視", price:"80,000", from:false, method:"既存ツール（テンプレート素材）",
-          points:["費用をできるだけおさえたい方に","既存のキャラクターや素材を組み合わせて、スピーディーに制作"], recommend:false },
-        { tag:"竹", name:"おすすめ", price:"130,000", from:false, method:"完全手描きイラスト × AIアニメーション",
-          points:["完全オリジナルのイラストで、ほかと被らない動画に","絵コンテの段階なら、修正は何度でも","手描きの温かみと、AIの効率を掛け合わせた一番人気のプラン"], recommend:true },
-        { tag:"松", name:"完全フルオーダー", price:"220,000", from:true, method:"完全手描き（フルコマ撮り／フル動画）",
-          points:["1コマずつすべて手作業で動かす、本格仕様","ブランディングや大きなプロモーションに"], recommend:false }
+      "title": "手描き動画の料金",
+      "lead": "動画の長さと、伝えたい内容に合わせて選べます。",
+      "plans": [
+        {
+          "len": "60秒まで",
+          "price": "60,000",
+          "unit": "円（税別）",
+          "use": "商品一つ、サービス一つ、またはよくある質問一つを伝える短い動画です。",
+          "can": [
+            "伝えたいことを一つに絞った構成づくり",
+            "絵コンテの作成",
+            "手描きイラストのアニメーション（60秒まで）",
+            "縦または横、どちらか1形式での納品"
+          ],
+          "ask": [
+            "誰に、何を一つ伝えたいかを教えてください。決まっていなければ、一緒に整理します。",
+            "商品ページ、写真、ロゴなど、すでにある資料をお送りください。",
+            "できあがった絵コンテをご確認ください。"
+          ],
+          "next": "「商品ページを見る」「予約ボタンを押す」など、目的に合うものを一つ選びます。"
+        },
+        {
+          "len": "3分の目安",
+          "price": "110,000",
+          "unit": "円（税別）",
+          "use": "自己紹介、サービスの流れ、会社の紹介など、選ばれる理由を具体的な場面とともに伝える動画です。",
+          "can": [
+            "お話をもとにした台本案の作成",
+            "絵コンテの作成",
+            "具体的な場面で伝える手描きアニメーション（3分の目安）",
+            "縦または横、どちらか1形式での納品"
+          ],
+          "ask": [
+            "仕事を始めたきっかけ、普段大切にしていること、お客様によく聞かれることなどをお聞かせください。",
+            "掲載したいページと、最終確認を担当する方を教えてください。",
+            "台本案と絵コンテをご確認ください。複数人で確認する場合は、ご意見をまとめてお知らせください。"
+          ],
+          "next": "「初回相談を申し込む」「サービス詳細を見る」「公式LINEで問い合わせる」など。"
+        },
+        {
+          "len": "10分前後",
+          "price": "個別見積もり",
+          "unit": "",
+          "use": "仕事を始めた理由や転機、会社の歩み、大切な人に贈るメッセージなどを、複数のエピソードで届ける動画です。",
+          "can": [
+            "取材（心に残っている出来事や、伝えたい相手のお話をうかがいます）",
+            "構成案・台本案・絵コンテの作成",
+            "複数のエピソードをつなぐ手描きアニメーション（10分前後）",
+            "納品の形式や本数は、内容に合わせてご相談"
+          ],
+          "ask": [
+            "取材で、心に残っている出来事や伝えたい相手についてお聞かせください。",
+            "使いたい写真などがあれば、使用できるものをお送りください。",
+            "公開する場合は、登場する方や写真・資料の公開許可をご確認ください。",
+            "構成案、台本案、絵コンテの順にご確認ください。"
+          ],
+          "next": "事業紹介なら「相談する」「活動を応援する」。ギフト動画なら「相手に気持ちを受け取ってもらう」ことが目的なので、申込ボタンなどへの誘導は不要です。"
+        }
       ],
-      reasonsTitle: "竹プランが選ばれる3つの理由",
-      reasons: [
-        { title:"手描きなのに、手に取りやすい価格", text:"完全オリジナルの手描きイラストに、AIによるアニメーションを組み合わせることで、手描きの温かみはそのままに、制作費をおさえています。" },
-        { title:"絵コンテの修正は、何度でも", text:"動画づくりで一番心配な「できあがったら、イメージと違った」を防ぐために、絵コンテの段階では納得いくまで練り直せます。" },
-        { title:"必要なものだけ選べるオプション制", text:"ナレーション音声・BGM・文字起こしはオプションです。「音声は自分で用意する」「BGMはいらない」場合は、その分の費用はかかりません。" }
+      "options": [
+        {
+          "k": "ナレーション",
+          "v": "声を入れたいとき。音声の持ち込みや手配について相談できます。"
+        },
+        {
+          "k": "BGM・効果音",
+          "v": "動画の雰囲気や、場面の切り替わりに音をつけたいとき。"
+        },
+        {
+          "k": "字幕",
+          "v": "音を出せない場所でも、話の内容が伝わるようにしたいとき。"
+        },
+        {
+          "k": "文字起こし",
+          "v": "取材や収録した音声を文章でも使いたいとき。"
+        },
+        {
+          "k": "縦・横の追加書き出し",
+          "v": "ホームページ用とSNS用の両方が必要なとき。"
+        },
+        {
+          "k": "SNS用の短い切り出し",
+          "v": "本編の一場面を、SNSで紹介したいとき。"
+        },
+        {
+          "k": "掲載作業",
+          "v": "ホームページへの埋め込みなど、作業も頼みたいとき。"
+        }
       ],
-      revisionsTitle: "制作スタート後の修正について",
-      revisions: [
-        { k:"文字の変更・AI音声の微調整（軽微な修正）", v:"1回 3,000円" },
-        { k:"イラストの描き直しを伴う変更（大幅な修正）", v:"1回 15,000円" }
-      ]
+      "optNotes": [
+        "オプションはすべて個別見積もりです。",
+        "基本料金での納品は、縦または横の1形式です。",
+        "追加費用は、内容と金額をお客様にお伝えしてから作業に入ります。"
+      ],
+      "note": "個人・法人ともに、基本料金は同じです。動画の長さ、取材の範囲、納品形式や本数に応じてお見積もりします。ホームページとSNSの両方で使いたい場合も、最初のご相談でお聞かせください。",
+      "consult": "最初は、伝えたい相手と、伝えたいことを一言だけ。台本や資料がそろっていなくても、そのお話から一緒に考えます。",
+      "button": "LINEで相談する"
     },
     notes: [
       "料金はめやすです。内容・ボリューム・納期によって変わります。",
@@ -532,22 +609,28 @@ function render(){
   </div></details>
 
   <div class="movie-price">
-    <details class="acc"><summary><span class="acc-t"><b>手描き動画の料金</b><small>ホワイトボードアニメーション・3分以内・${C.price.movie.plans.length}つのプラン　<em>${esc(C.price.movie.plans[0].price)}円〜</em></small></span><i class="acc-ic" aria-hidden="true"></i></summary><div class="acc-body">
+    <details class="acc" open><summary><span class="acc-t"><b>${esc(C.price.movie.title)}</b><small>60秒まで・3分の目安・10分前後　<em>${esc(C.price.movie.plans[0].price)}円〜（税別）</em></small></span><i class="acc-ic" aria-hidden="true"></i></summary><div class="acc-body">
     <p class="acc-lead">${esc(C.price.movie.lead)}</p>
-    <div class="plans">${C.price.movie.plans.map(pl => `
-      <div class="plan${pl.recommend ? " rec" : ""}">
-        ${pl.recommend ? `<div class="rec-badge">いちばん人気</div>` : ""}
-        <div class="pl-tag"><span>${esc(pl.tag)}</span>${esc(pl.name)}</div>
-        <div class="pl-price"><b>${esc(pl.price)}</b><span>円${pl.from ? "〜" : ""}</span><small>3分以内</small></div>
-        <div class="pl-method">${esc(pl.method)}</div>
-        <ul>${pl.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      </div>`).join("")}</div>
-    <div class="why">
-      <h4>${esc(C.price.movie.reasonsTitle)}</h4>
-      <div class="why-grid">${C.price.movie.reasons.map((r,i) => `<div class="why-item"><span class="why-no">${i+1}</span><b>${esc(r.title)}</b><p>${esc(r.text)}</p></div>`).join("")}</div>
+    <div class="vprice">
+      <div class="vp-grid">${C.price.movie.plans.map(p => `
+        <article class="vp">
+          <p class="vp-len">${esc(p.len)}</p>
+          <p class="vp-price">${p.unit ? `${esc(p.price)}<small>${esc(p.unit)}</small>` : `<span class="vp-est">${esc(p.price)}</span>`}</p>
+          <p class="vp-use">${esc(p.use)}</p>
+          <p class="vp-first"><b>最初にお願いすること</b>${esc(p.ask[0])}</p>
+          <details class="vp-more"><summary><span>くわしく見る</span></summary><div class="vp-body">
+            <h4>この料金でできること</h4><ul class="vp-ok">${p.can.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+            <h4>お客様にお願いすること</h4><ul class="vp-ask">${p.ask.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+            <h4>動画を見た人の次の一歩（例）</h4><p class="vp-next">${esc(p.next)}</p>
+          </div></details>
+        </article>`).join("")}</div>
+      <details class="vp-opt"><summary><span>必要に応じて選べるオプション</span></summary><div class="vp-body">
+        <ul class="vp-optlist">${C.price.movie.options.map(o => `<li><b>${esc(o.k)}</b><span>${esc(o.v)}</span></li>`).join("")}</ul>
+        <ul class="vp-notes">${C.price.movie.optNotes.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      </div></details>
+      <p class="vp-note">${esc(C.price.movie.note)}</p>
+      <div class="vp-cta"><p>${esc(C.price.movie.consult)}</p>${link(B.lineUrl, C.price.movie.button)}</div>
     </div>
-    <div class="revs"><h4>${esc(C.price.movie.revisionsTitle)}</h4>
-      <dl>${C.price.movie.revisions.map(r => `<div><dt>${esc(r.k)}</dt><dd>${esc(r.v)}</dd></div>`).join("")}</dl></div>
     </div></details>
   </div>
 
