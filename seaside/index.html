@@ -551,6 +551,14 @@ footer .cp{margin-top:18px;font-family:var(--en);font-size:15px;color:#9aa6a1}
 .xmas footer{background-image:radial-gradient(#ffffff22 1.5px,transparent 2px);background-size:26px 26px}
 @media(max-width:760px){.xrib{font-size:12.5px;padding:7px 14px}.xmas .dn{display:none}}
 @media(prefers-reduced-motion:reduce){.xsnow{display:none}}
+.xm-btn{position:relative;width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#fff;padding:7px;cursor:pointer;flex:none;margin-left:8px;transition:transform .2s}
+.xm-btn svg{width:100%;height:100%;display:block}
+.xm-btn .mute{position:absolute;left:50%;top:50%;width:46px;height:2.5px;background:var(--ink);border-radius:2px;transform:translate(-50%,-50%) rotate(-40deg) scaleX(1);box-shadow:0 0 0 1.5px #fff;transition:transform .3s var(--ease)}
+.xm-btn[aria-pressed="true"] .mute{transform:translate(-50%,-50%) rotate(-40deg) scaleX(0)}
+.xm-btn[aria-pressed="true"] svg{animation:xring 1.2s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes xring{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+.xm-btn:active{transform:scale(.92)}
+@media(max-width:900px){.xm-btn{width:40px;height:40px;padding:6px;margin-left:6px}}
 </style>
 </head>
 <body>
@@ -945,6 +953,40 @@ footer .cp{margin-top:18px;font-family:var(--en);font-size:15px;color:#9aa6a1}
   if(hd){const g=document.createElement('div');g.className='xgar';g.setAttribute('aria-hidden','true');g.innerHTML='<b></b>'.repeat(innerWidth<760?12:26);hd.appendChild(g)}
   const act=document.querySelector('.hero-act');
   if(act)act.insertAdjacentHTML('afterend','<a class="xrib" href="#events"><span class="mx">Merry Christmas</span>12/25（金）クリスマス大宴会 🎅</a>');
+  /* クリスマスの音楽（ジングルベル・オルゴール風。音源ファイルなし＝通信量ゼロ）
+     ブラウザの決まりで、ページを最初にタップ/クリックした時から流れます */
+  (function(){
+    const dr=document.querySelector('.dr');if(!dr)return;
+    const K='seaside_xmas_music';let want=true;try{want=localStorage.getItem(K)!=='off'}catch(e){}
+    dr.parentNode.insertAdjacentHTML('afterend','<button class="xm-btn" id="xmBtn" type="button" aria-pressed="false" aria-label="クリスマスの音楽"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c-5 0-8 4-8 9v6l-3 4h22l-3-4v-6c0-5-3-9-8-9z" fill="#f6c24b" stroke="#1d2a30" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="26" r="2.6" fill="#e2463a" stroke="#1d2a30" stroke-width="1.6"/><path d="M12 3.5c1.2 1.6 6.8 1.6 8 0" stroke="#3fbf6a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="mute" aria-hidden="true"></span></button>');
+    const btn=document.getElementById('xmBtn');
+    // ジングルベル（1857年・パブリックドメイン）[音, 拍]
+    const C4=261.63,D4=293.66,E4=329.63,F4=349.23,G4=392,A3=220,G3=196,F3=174.61,C3=130.81,D3=146.83;
+    const MEL=[[E4,1],[E4,1],[E4,2],[E4,1],[E4,1],[E4,2],[E4,1],[G4,1],[C4,1.5],[D4,.5],[E4,4],
+      [F4,1],[F4,1],[F4,1.5],[F4,.5],[F4,1],[E4,1],[E4,1],[E4,.5],[E4,.5],[E4,1],[D4,1],[D4,1],[E4,1],[D4,2],[G4,2],
+      [E4,1],[E4,1],[E4,2],[E4,1],[E4,1],[E4,2],[E4,1],[G4,1],[C4,1.5],[D4,.5],[E4,4],
+      [F4,1],[F4,1],[F4,1.5],[F4,.5],[F4,1],[E4,1],[E4,1],[E4,.5],[E4,.5],[G4,1],[G4,1],[F4,1],[D4,1],[C4,4]];
+    const BASS=[C3,C3,C3,C3,F3,C3,D3,G3,C3,C3,C3,C3,F3,C3,G3,C3];
+    const BEAT=60/138,LOOP=64*BEAT+BEAT*4;
+    let ctx=null,master=null,on=false,timer=null,next=0;
+    function bell(t,f,d,v){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o2.type='sine';o.frequency.value=f*2;o2.frequency.value=f*4;
+      const g2=ctx.createGain();g2.gain.value=.18;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(master);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+Math.max(.5,d*1.6));
+      o.start(t);o2.start(t);o.stop(t+d*1.6+.6);o2.stop(t+d*1.6+.6)}
+    function bass(t,f){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(master);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+BEAT*3.6);o.start(t);o.stop(t+BEAT*4)}
+    function loop(){if(!on)return;let t=next;MEL.forEach(([f,b])=>{bell(t,f,b*BEAT,.11);t+=b*BEAT});
+      BASS.forEach((f,i)=>bass(next+i*4*BEAT,f));next+=LOOP;timer=setTimeout(loop,(next-ctx.currentTime-1)*1000)}
+    function start(){try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+      ctx.resume();master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination);on=true;next=ctx.currentTime+.15;loop();ui()}
+    function stop(){on=false;clearTimeout(timer);if(master){const m=master;m.gain.setTargetAtTime(0,ctx.currentTime,.05);setTimeout(()=>m.disconnect(),400)}ui()}
+    function ui(){btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'クリスマスの音楽を止める':'クリスマスの音楽を流す')}
+    ui();
+    btn.addEventListener('click',()=>{if(on){stop();want=false}else{start();want=true}try{localStorage.setItem(K,want?'on':'off')}catch(e){}});
+    const first=e=>{['pointerdown','keydown'].forEach(n=>removeEventListener(n,first,true));if(btn.contains(e.target))return;if(want&&!on)start()};
+    ['pointerdown','keydown'].forEach(n=>addEventListener(n,first,true));
+    document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden)ctx.suspend();else if(on)ctx.resume()});
+  })();
 })();
 </script>
 <script>
