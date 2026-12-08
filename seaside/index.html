@@ -513,6 +513,23 @@ footer .cp{margin-top:18px;font-family:var(--en);font-size:15px;color:#9aa6a1}
 .cstage.win .spr{animation:win 1s ease-in-out 2}
 @keyframes win{50%{transform:translateY(-8px) rotate(-2deg)}}
 @media (max-width:760px){.surf{grid-template-columns:1fr}.surf .cstage{order:0}.surf .cinfo{order:1}.bal{width:100%}}
+/* ===== ライトアップ ===== */
+.lightup{background:radial-gradient(ellipse at 20% 0%,#3a1450 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,#0f3f8a 0%,transparent 55%),#07101f;color:#fff}
+.lightup .sh h2,.lightup .sh p{color:#fff}.lightup .sh h2 small{color:#ff5fc8}
+.lu-gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:220px;gap:14px}
+.lu-gal figure{margin:0;border-radius:16px;overflow:hidden;position:relative;cursor:zoom-in;box-shadow:0 0 0 2px rgba(255,95,200,.35),0 10px 30px rgba(80,40,255,.25)}
+.lu-gal figure.big{grid-column:span 2;grid-row:span 2}
+.lu-gal figure.tall{grid-row:span 2}
+.lu-gal figure.wide{grid-column:1/-1}
+.lu-gal figure.wide img{object-position:50% 45%}
+.lu-gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.lu-gal figure:hover img{transform:scale(1.05)}
+.lu-gal figcaption{position:absolute;left:10px;bottom:10px;background:rgba(7,16,31,.75);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:2px 12px;font-size:12px;font-weight:700}
+.lu-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:32px;padding:22px 26px;border:1px solid rgba(255,255,255,.25);border-radius:18px;background:rgba(255,255,255,.06)}
+.lu-cta p{margin:0;flex:1 1 260px;font-size:14.5px;line-height:1.8}
+.lu-tt{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#07101f;font-weight:900;border-radius:999px;padding:12px 22px;text-decoration:none;box-shadow:3px 3px 0 #ff2fa8,-3px -3px 0 #25f4ee}
+.lu-tt svg{width:20px;height:20px}
+@media(max-width:760px){.lu-gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.lu-gal figure.big{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -568,9 +585,11 @@ footer .cp{margin-top:18px;font-family:var(--en);font-size:15px;color:#9aa6a1}
     <div class="sh rv"><h2><small>News</small>お知らせ</h2></div>
     <div class="pick" id="pick"></div>
     <ol class="nlist rv">
-      <li><a href="#top"><span class="no">01</span><time datetime="2026-11-22">2026.11.22</time><span class="tx">公式サイトを公開しました</span><span class="go">→</span></a></li>
-      <li><a href="#menu"><span class="no">02</span><time datetime="2026-11-22">2026.11.22</time><span class="tx">フード・ドリンクメニューを掲載しました</span><span class="go">→</span></a></li>
-      <li><a href="#tencho"><span class="no">03</span><time datetime="2026-11-22">2026.11.22</time><span class="tx">店主のキャラクターが登場しました</span><span class="go">→</span></a></li>
+      <li><a href="#events"><span class="no">01</span><time datetime="2026-12-08">2026.12.08</time><span class="tx">12/25（金）第3回交流会「大人のクリスマス大宴会」を開催します</span><span class="go">→</span></a></li>
+      <li><a href="#lightup"><span class="no">02</span><time datetime="2026-12-08">2026.12.08</time><span class="tx">一年中光らせるライトアップを計画中！夜の写真と動画を公開しました</span><span class="go">→</span></a></li>
+      <li><a href="#top"><span class="no">03</span><time datetime="2026-11-22">2026.11.22</time><span class="tx">公式サイトを公開しました</span><span class="go">→</span></a></li>
+      <li><a href="#menu"><span class="no">04</span><time datetime="2026-11-22">2026.11.22</time><span class="tx">フード・ドリンクメニューを掲載しました</span><span class="go">→</span></a></li>
+      <li><a href="#tencho"><span class="no">05</span><time datetime="2026-11-22">2026.11.22</time><span class="tx">店主のキャラクターが登場しました</span><span class="go">→</span></a></li>
     </ol>
     <div class="feat">
       <a class="fc rv" href="#menu" data-tab="t-food">
@@ -793,6 +812,25 @@ footer .cp{margin-top:18px;font-family:var(--en);font-size:15px;color:#9aa6a1}
   </div>
 </section>
 
+<!-- ===== LIGHT UP ===== -->
+<section class="sec lightup" id="lightup">
+  <div class="wrap">
+    <div class="sh rv"><h2><small>Light Up</small>夜の大堂津ライトアップ</h2><p>一年中光らせるライトアップを計画中！夜の浜辺が、ピンクとブルーに染まります。</p></div>
+    <div class="lu-gal rv">
+      <figure class="big js-zoom" data-img="assets/lu-pool.webp"><img src="assets/lu-pool.webp" alt="ライトアップされたヤシの木と水辺" loading="lazy"><figcaption>水辺とヤシの木</figcaption></figure>
+      <figure class="tall js-zoom" data-img="assets/lu-hut.webp"><img src="assets/lu-hut.webp" alt="青くライトアップされたお店" loading="lazy"><figcaption>お店</figcaption></figure>
+      <figure class="js-zoom" data-img="assets/lu-house.webp"><img src="assets/lu-house.webp" alt="ピンクと青に光る海の家" loading="lazy"><figcaption>海の家</figcaption></figure>
+      <figure class="js-zoom" data-img="assets/lu-slant.webp"><img src="assets/lu-slant.webp" alt="ライトアップされた浜辺の建物" loading="lazy"><figcaption>浜辺の夜</figcaption></figure>
+      <figure class="js-zoom" data-img="assets/lu-street.webp"><img src="assets/lu-street.webp" alt="ライトアップされた路地" loading="lazy"><figcaption>浜辺へ続く道</figcaption></figure>
+      <figure class="wide js-zoom" data-img="assets/lu-road.webp"><img src="assets/lu-road.webp" alt="ピンクに光る建物と道" loading="lazy"><figcaption>ピンクの夜道</figcaption></figure>
+    </div>
+    <div class="lu-cta rv">
+      <p>ライトアップの様子は動画でもどうぞ。暗くなってからの浜辺のお散歩にも、ぜひ遊びに来てください。</p>
+      <a class="lu-tt" href="https://vt.tiktok.com/ZSsxoWy9y/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.3 2.2 1.7 3.7 3.9 3.9v3.1c-1.4 0-2.7-.4-3.9-1.1v6.2c0 3.2-2.6 5.9-5.9 5.9S4.8 18.4 4.8 15.1s2.6-5.9 5.9-5.9c.3 0 .6 0 .9.1v3.2a2.8 2.8 0 1 0 1.9 2.6V3h3.1z"/></svg>TikTokで動画を見る</a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== REVIEWS ===== -->
 <section class="sec reviews" id="reviews">
   <div class="wrap">
@@ -974,6 +1012,11 @@ const Taiko=(function(){
    priority：1〜3（3が一番目立つ）
    ========================================================= */
 const EVENTS=[
+  {id:'xmas',cat:'meetup',priority:3,date:'2026-12-25',until:'2026-12-25',
+   title:'第3回 交流会「大人のクリスマス大宴会」',when:'12月25日（金）15:00〜閉店まで（出入り自由）',
+   lead:'予定があろうがなかろうが、夫婦でもカップルでもみんな集まれ！今年最後のクリスマスをみんなで最高に楽しもう！',
+   points:['男女・人数問わず参加OK','参加費：1,000円（1ドリンクオーダー制）','シーサイドテラスから素敵なプレゼント！クリスマス抽選会（一回限り抽選無料）','会場：シーサイドテラス大堂津','お申し込み：どのSNSでもOK！DMでご連絡ください'],
+   img:'assets/ev-xmas.webp',link:{label:'InstagramでDMする',url:'https://www.instagram.com/odotsu.shinsengumi/'}},
   {id:'meetup2',cat:'meetup',priority:3,date:'2026-11-29',until:'2026-11-29',
    title:'第2回 シーサイド交流会',when:'11月29日（日）15:00〜　最終22:00まで（出入り自由）',
    lead:'大好評につき第2回開催決定！海辺で生まれる、素敵な出会い。',
