@@ -530,6 +530,27 @@ footer .cp{margin-top:18px;font-family:var(--en);font-size:15px;color:#9aa6a1}
 .lu-tt{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#07101f;font-weight:900;border-radius:999px;padding:12px 22px;text-decoration:none;box-shadow:3px 3px 0 #ff2fa8,-3px -3px 0 #25f4ee}
 .lu-tt svg{width:20px;height:20px}
 @media(max-width:760px){.lu-gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.lu-gal figure.big{grid-column:1/-1}}
+/* ===== クリスマス仕様（12/25まで自動で表示） ===== */
+.xsnow{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.xsnow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;animation:xfall linear infinite}
+@keyframes xfall{to{transform:translate3d(var(--dx),110vh,0)}}
+.xgar{position:absolute;left:0;right:0;bottom:-9px;height:14px;pointer-events:none;display:flex;justify-content:space-around;padding:0 2%}
+.xgar::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-bottom:2px solid #2e5b36;border-radius:0 0 50% 50%/0 0 100% 100%}
+.xgar b{position:relative;top:7px;width:7px;height:10px;border-radius:50% 50% 45% 45%;animation:xblink 1.6s infinite}
+.xgar b:nth-child(4n+1){background:#e2463a;box-shadow:0 0 8px #e2463a}
+.xgar b:nth-child(4n+2){background:#f6c24b;box-shadow:0 0 8px #f6c24b;animation-delay:.4s}
+.xgar b:nth-child(4n+3){background:#3fbf6a;box-shadow:0 0 8px #3fbf6a;animation-delay:.8s}
+.xgar b:nth-child(4n){background:#5fb8ff;box-shadow:0 0 8px #5fb8ff;animation-delay:1.2s}
+@keyframes xblink{50%{opacity:.35;box-shadow:none}}
+.xrib{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:linear-gradient(90deg,#b8202b,#e2463a);color:#fff;border:2px solid #fff;border-radius:999px;padding:8px 18px;font-weight:900;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;animation:up 1s var(--ease) 1s forwards}
+.xrib .mx{font-family:Georgia,serif;font-style:italic;color:#ffe6a8;font-size:15px}
+.xrib:hover{filter:brightness(1.08)}
+.xmas .sh h2 small{color:#c8282f}
+.xmas .lightup .sh h2 small{color:#ff5fc8}
+.xmas .sh h2 small::after{content:" 🎄";font-style:normal}
+.xmas footer{background-image:radial-gradient(#ffffff22 1.5px,transparent 2px);background-size:26px 26px}
+@media(max-width:760px){.xrib{font-size:12.5px;padding:7px 14px}.xmas .dn{display:none}}
+@media(prefers-reduced-motion:reduce){.xsnow{display:none}}
 </style>
 </head>
 <body>
@@ -909,6 +930,24 @@ footer .cp{margin-top:18px;font-family:var(--en);font-size:15px;color:#9aa6a1}
 </nav>
 
 <script>
+/* ===== クリスマス仕様：12/25（日本時間）まで自動でON、過ぎたら元に戻る ===== */
+(function(){
+  const END='2026-12-25';
+  const p={};new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+  if(p.year+'-'+p.month+'-'+p.day>END)return;
+  document.documentElement.classList.add('xmas');
+  const hero=document.querySelector('.hero');
+  if(hero){const sn=document.createElement('div');sn.className='xsnow';sn.setAttribute('aria-hidden','true');
+    const n=innerWidth<760?28:55;let h='';
+    for(let i=0;i<n;i++){const z=2+Math.random()*4;h+='<i style="left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(.5+Math.random()*.45)+';--dx:'+(Math.random()*80-40)+'px;animation-duration:'+(7+Math.random()*9)+'s;animation-delay:-'+(Math.random()*14)+'s"></i>'}
+    sn.innerHTML=h;hero.insertBefore(sn,hero.querySelector('.hero-in'))}
+  const hd=document.getElementById('hdr');
+  if(hd){const g=document.createElement('div');g.className='xgar';g.setAttribute('aria-hidden','true');g.innerHTML='<b></b>'.repeat(innerWidth<760?12:26);hd.appendChild(g)}
+  const act=document.querySelector('.hero-act');
+  if(act)act.insertAdjacentHTML('afterend','<a class="xrib" href="#events"><span class="mx">Merry Christmas</span>12/25（金）クリスマス大宴会 🎅</a>');
+})();
+</script>
+<script>
 /* 営業状況（日本時間／火〜日 15:00–22:00・月曜定休） */
 (function(){
   const OPEN=15,CLOSE=22,OFF=1,W=['日','月','火','水','木','金','土'];
@@ -927,7 +966,7 @@ footer .cp{margin-top:18px;font-family:var(--en);font-size:15px;color:#9aa6a1}
 (function(){const bg=[...document.querySelectorAll('.bg')],lb=document.querySelector('.js-dn');let i=0;
   setInterval(()=>{bg[i].classList.remove('on');i=(i+1)%bg.length;bg[i].classList.add('on');lb.textContent=bg[i].dataset.l;
     const d=document.querySelector('.dn i');d.style.animation='none';d.offsetHeight;d.style.animation=''},7000);
-  const w=document.querySelector('.walk'),sy=w.querySelector('.say');const OFF=['いらっしゃい！','ぼくをタップすると…？','太鼓、たたいていい？🥁'],ON=['ドンドン♪','いい波きてるね〜','タップで音ストップ'];let k=0;
+  const w=document.querySelector('.walk'),sy=w.querySelector('.say');const OFF=[document.documentElement.classList.contains('xmas')?'メリークリスマス！🎄':'いらっしゃい！','ぼくをタップすると…？','太鼓、たたいていい？🥁'],ON=['ドンドン♪','いい波きてるね〜','タップで音ストップ'];let k=0;
   setInterval(()=>{const tOn=w.classList.contains('on');const arr=tOn?ON:OFF;sy.textContent=arr[k++%arr.length];sy.classList.toggle('drum',tOn);w.classList.add('talk');setTimeout(()=>w.classList.remove('talk'),2400)},6000)})();
 
 /* ===== 和太鼓サウンド（Web Audioで合成／音源ファイルなし） ===== */
