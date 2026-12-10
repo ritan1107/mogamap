@@ -67,6 +67,7 @@
   #printArea h1{font-size:30pt;margin:0 0 4mm;color:#397f87}
   #printArea p{font-size:16pt;margin:3mm 0}
 }
+.guide-link{display:flex;align-items:center;gap:12px;margin-top:14px;background:#fff;border:2px solid #f6d3df;border-radius:20px;padding:16px;text-decoration:none;color:var(--ink)}.guide-link span{font-size:34px}.guide-link div{flex:1}.guide-link b{display:block;font-size:19px;color:var(--pink)}.guide-link small{font-size:15px;color:#6f6559}.guide-link i{font-style:normal;font-size:26px;color:var(--pink)}
 /* ===== 年配の方にも見やすく（文字・ボタン大きめ） ===== */
 body{font-size:18px}
 .muted{font-size:15.5px;color:#6f6559}
@@ -91,7 +92,7 @@ h3{font-size:19px}
 <div class="wrap">
   <header class="top">
     <div class="brand"><small>MOGU MAP</small>お店アプリ</div>
-    <div style="display:flex;gap:6px"><a class="btn ghost small" href="book/host.html">❓使い方</a><button class="btn small hidden" id="gear" style="background:var(--teal)">⚙️ 設定</button></div>
+    <div style="display:flex;gap:6px"><a class="btn ghost small" href="guide/">📘 使い方</a><button class="btn small hidden" id="gear" style="background:var(--teal)">⚙️ 設定</button></div>
   </header>
 
   <!-- ログイン -->
@@ -106,6 +107,7 @@ h3{font-size:19px}
       <button class="btn" id="lBtn">ログイン</button>
       <div class="status" id="lStatus"></div>
     </div>
+    <a class="guide-link" href="guide/"><span>📘</span><div><b>はじめての方へ</b><small>写真つきの「はじめてガイド」で、順番にご案内します</small></div><i>›</i></a>
   </section>
 
   <!-- ログイン後 -->
