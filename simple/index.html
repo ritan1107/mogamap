@@ -7,7 +7,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="もぐマップ">
 <meta property="og:title" content="もぐマップ スタンプラリー｜食べて、めぐって、スタンプを集めよう">
-<meta property="og:description" content="お店をめぐってスタンプを3つ集めると景品がもらえる！近くの人はお店で、遠くの人は通販でも参加OK。参加は無料、名前を入れるだけ。">
+<meta property="og:description" content="お店をめぐってスタンプを3つ集めると景品がもらえる！お店のQRコードを読むだけ。参加は無料、名前を入れるだけ。">
 <meta property="og:url" content="https://ritan1107.github.io/mogamap/">
 <meta property="og:image" content="https://ritan1107.github.io/mogamap/simple/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#c49a3a">
 <link rel="manifest" href="manifest.webmanifest">
 <title>もぐマップ スタンプラリー</title>
-<meta name="description" content="もぐマップのスタンプラリー。対面スタンプ・遠隔スタンプ・スタンプ帳・マイページ。">
+<meta name="description" content="もぐマップのスタンプラリー。お店でQRを読んでスタンプを集めよう。">
 <link rel="stylesheet" href="core.css?v=5">
 <style>
 .progress-card{display:flex;align-items:center;gap:14px}
@@ -171,6 +171,36 @@ body.festive .ticker{border:3px solid transparent;background:linear-gradient(#ff
 .sub4 .sub-tile{border:1.5px solid var(--line);background:#fff;min-height:92px}
 .complete{text-align:center}
 .complete .code{font-size:28px;font-weight:900;letter-spacing:.1em;background:#fff1f6;border-radius:16px;padding:12px;margin:10px 0;color:var(--pink)}
+/* ===== 年配の方にも見やすく（文字・ボタン大きめ） ===== */
+body{font-size:18px}
+.muted{font-size:15.5px;color:#6f6559}
+.label{font-size:16px}
+.btn{font-size:19px;padding:17px 16px;border-radius:18px}
+.btn.small{font-size:15.5px;padding:10px 14px}
+.back{font-size:18px;padding:10px 4px;min-height:44px}
+.help-link{font-size:15px;padding:6px 12px}
+.badge{font-size:14px;padding:5px 12px}
+.top-text h1{font-size:23px}.top-text p{font-size:17px}
+.how3 li{font-size:15.5px}.how3 li small{font-size:13.5px}
+.start-btns{grid-template-columns:1fr}.start-btns .btn{font-size:20px;padding:18px 8px}
+.text-link{font-size:16px;padding:8px}
+.act{min-height:100px}.act span{font-size:44px}.act b{font-size:22px}.act small{font-size:15.5px}
+.prog-goal{font-size:18px}.prog-sub{font-size:14px}
+.more-head{font-size:16px}
+.sub-tile b{font-size:18px}.sub-tile small{font-size:14px}.sub4 .sub-tile{min-height:104px}
+.shop-filter button{font-size:16px;padding:10px 16px}
+.shop-card h3{font-size:19px}.shop-card .addr{font-size:15px}.shop-card .desc{font-size:16px}
+.tag{font-size:13.5px;padding:3px 10px}
+.stamp{font-size:13.5px}
+.hist,.bubble{font-size:16px}.bubble small{font-size:13px}
+.reply input{font-size:17px}
+.x{width:44px;height:44px;font-size:24px}
+.sd-addr{font-size:16px;color:#6f6559}.sd-desc{font-size:17px}
+.sd-main .btn{margin-top:10px}
+.link-grid .btn{font-size:16px;padding:13px 6px}
+.scan-msg{font-size:20px}
+.ticker-head a{font-size:15px}.tk small{font-size:13.5px}.tk b{font-size:17px}
+#toast{font-size:17px}
 </style>
 </head>
 <body>
@@ -196,7 +226,7 @@ body.festive .ticker{border:3px solid transparent;background:linear-gradient(#ff
     <div class="start-box hidden" id="startBox">
       <ol class="how3">
         <li><span>1</span>名前で参加<small>無料・30秒</small></li>
-        <li><span>2</span>お店でQRを読む<small>通販でもOK</small></li>
+        <li><span>2</span>お店でQR<small>カメラでピッ</small></li>
         <li><span>3</span>3つで景品<small>何回でも</small></li>
       </ol>
       <div class="start-btns">
@@ -219,20 +249,18 @@ body.festive .ticker{border:3px solid transparent;background:linear-gradient(#ff
 
     <!-- いちばん使う3つ：やりたいことで選ぶ -->
     <div class="acts" id="acts">
-      <button class="act a1" data-go="stamp"><span>🏪</span><div><b>今、お店にいる</b><small>お店のQRコードを読み取る</small></div><i>›</i></button>
-      <button class="act a2" data-go="remote"><span>📦</span><div><b>通販で買った</b><small>購入の証明をお店に送る</small></div><i>›</i></button>
+      <button class="act a1" data-go="stamp"><span>🏪</span><div><b>スタンプを押す</b><small>お店のQRコードを読み取る</small></div><i>›</i></button>
       <button class="act a3" data-go="book"><span>📖</span><div><b>集めたスタンプを見る</b><small>スタンプ帳・景品の受け取り</small></div><i>›</i></button>
     </div>
 
     <!-- そのほか -->
     <div class="more-head">そのほか</div>
     <div class="sub4">
-      <button class="sub-tile" data-go="shops"><span>🔎</span><b>お店を探す</b><small>場所・通販</small></button>
+      <button class="sub-tile" data-go="shops"><span>🔎</span><b>お店を探す</b><small>場所・電話</small></button>
       <button class="sub-tile" data-go="mypage"><span>👤</span><b>マイページ</b><small>お店とメッセージ</small></button>
       <a class="sub-tile" href="info.html"><span>📣</span><b>お知らせ<em class="new-dot hidden" id="infoNew">NEW</em></b><small>イベント情報</small></a>
       <button class="sub-tile" data-share-open><span>📤</span><b>友だちに教える</b><small>LINE・QR</small></button>
     </div>
-    <a class="wide-btn marche-btn" href="../marche/"><span>🎪</span><div><b>ネットマルシェ</b><small>キャラで街を歩いて、お店をのぞこう</small></div><i>›</i></a>
     <div class="ticker hidden" id="ticker">
       <div class="ticker-head"><b>📣 いまのお知らせ</b><a href="info.html">もっと見る ›</a></div>
       <div class="slider" id="tickSlider"></div>
@@ -245,10 +273,10 @@ body.festive .ticker{border:3px solid transparent;background:linear-gradient(#ff
   <section class="view" id="v-stamp">
     <button class="back" data-go="home">← もどる</button>
     <div class="card">
-      <h2>🏪 今、お店にいる</h2>
+      <h2>🏪 スタンプを押す</h2>
       <div class="muted">レジなどにあるQRコードを読み取ると、スタンプが押されます。</div>
       <button class="btn pink scan-btn" id="scanBtn"><span>📷</span>QRコードを読み取る</button>
-      <div class="muted img-hint">LINEなどでお店から届いたQRコードは、ホームの「📦 通販で買った」から読み取れます</div>
+      <button class="text-link" data-go="remote">LINEなどでお店からQRコードが届いた方はこちら</button>
     </div>
     <div class="nfc-hint"><span>📱</span><div><b>NFCタグがあるお店</b><br>スマホをタグにかざすだけでOK。</div></div>
     <details class="card num-box">
@@ -265,14 +293,12 @@ body.festive .ticker{border:3px solid transparent;background:linear-gradient(#ff
   <section class="view" id="v-shops">
     <button class="back" data-go="home">← もどる</button>
     <div class="card">
-      <h2>🛍️ お店・購入</h2>
-      <div class="muted">お店をタップすると、くわしい情報と購入ページが見られます。</div>
+      <h2>🔎 お店を探す</h2>
+      <div class="muted">お店をタップすると、場所や電話番号が見られます。</div>
       <input id="shopSearch" placeholder="🔎 お店の名前・地域でさがす" style="margin-top:10px">
       <div class="shop-filter" id="shopFilter">
         <button class="on" data-f="all">すべて</button>
-        <button data-f="buy">💳 購入できる</button>
-        <button data-f="stamp">🎯 スタンプ参加</button>
-        <button data-f="online">📦 通販スタンプ</button>
+        <button data-f="stamp">🎯 スタンプのお店</button>
         <button data-f="todo">まだ押してない</button>
       </div>
     </div>
@@ -281,7 +307,7 @@ body.festive .ticker{border:3px solid transparent;background:linear-gradient(#ff
 
   <!-- 遠隔スタンプ -->
   <section class="view" id="v-remote">
-    <button class="back" data-go="home">← もどる</button>
+    <button class="back" data-go="stamp">← もどる</button>
     <div class="card">
       <h2>📨 お店から届いたQR・URL</h2>
       <div class="muted">LINEなどで届いたQRコードの画像を選ぶと、すぐスタンプが押されます。</div>
@@ -289,7 +315,7 @@ body.festive .ticker{border:3px solid transparent;background:linear-gradient(#ff
       <label class="label" for="rtPaste">URLが届いたときは貼り付け</label>
       <div class="paste-row"><input id="rtPaste" inputmode="url" placeholder="https://…?rt=…"><button class="btn small" id="rtPasteBtn">押す</button></div>
     </div>
-    <div class="card">
+    <div class="card hidden">
       <h2>📦 通販で買った（お店に送る）</h2>
       <div class="online-note">📦 <b>通販メニューのあるお店</b>だけが対象です（お店の一覧で「📦 通販スタンプOK」の印があるお店）</div>
       <div class="muted">通販などで買ったときは、購入の証明をお店に送ってください。お店が確認するとスタンプが押されます。</div>
@@ -304,7 +330,7 @@ body.festive .ticker{border:3px solid transparent;background:linear-gradient(#ff
       <button class="btn" id="sendRemote">お店に送る</button>
       <div class="status" id="remoteStatus"></div>
     </div>
-    <div class="card">
+    <div class="card hidden">
       <div class="hrow"><h3 style="margin:0">送ったもの</h3><button class="btn ghost small" id="refreshRemote">更新</button></div>
       <div id="remoteList"><div class="muted">まだありません</div></div>
     </div>
@@ -353,11 +379,6 @@ body.festive .ticker{border:3px solid transparent;background:linear-gradient(#ff
   <div class="mode-tabs"><button class="on" data-mode="new">はじめての方</button><button data-mode="login">前に参加した方</button></div>
   <div id="modeNew">
     <div class="muted">名前を入れるだけで始められます。</div>
-    <label class="label">参加のしかた</label>
-    <div class="style-pick" id="joinStyle">
-      <button class="on" data-style="onsite"><span>🏪</span><b>お店に行って参加</b><small>近くの人・来店してスタンプ</small></button>
-      <button data-style="remote"><span>📦</span><b>遠くから参加</b><small>通販で買ってスタンプ</small></button>
-    </div>
     <label class="label" for="joinName" id="joinLabel">名前／ニックネーム</label>
     <input id="joinName" placeholder="本名でなくてもOK">
     <label class="label" for="joinUw">UW.ID（持っている人だけ・なければゲストで参加）</label>
@@ -433,11 +454,11 @@ document.addEventListener('click',e=>{
 document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('on')}));
 
 /* ---------- データ読み込み ---------- */
-const isRemote=()=>participant()?.style==='remote';
+const isRemote=()=>false; // 通販スタンプは非表示（全員「お店に行って参加」）
 const allRallyShops=()=>shops.filter(s=>s.stamp_rally_enabled);
 const onlineShops=()=>shops.filter(s=>s.stamp_rally_enabled&&s.has_online_menu);
 const rallyShops=()=>isRemote()?onlineShops():allRallyShops();
-const ONLINE_TAG='<span class="tag online">📦 通販スタンプOK</span>';
+const ONLINE_TAG='';
 async function syncStyle(){
   const p=participant();if(!p)return;
   try{const st=await rpc('mogu_get_join_style',auth(p));if(st&&st!==p.style){p.style=st;saveParticipant(p)}}catch(e){console.warn(e)}
@@ -479,9 +500,9 @@ function renderProgress(){
   const p=participant(),rs=rallyShops(),rem=isRemote();
   const count=rem?rs.filter(s=>stampIds.has(s.id)).length:(progress?.stamp_count??[...stampIds].length),total=rem?rs.length:(progress?.total_shops??rs.length),pct=total?Math.min(100,count/total*100):0;
   $('startBox').classList.toggle('hidden',!!p);$('progBox').classList.toggle('hidden',!p);
-  $('modeChip').classList.toggle('hidden',!p);$('modeChip').classList.toggle('remote',rem);
+  $('modeChip').classList.add('hidden');$('modeChip').classList.toggle('remote',rem);
   $('modeChip').innerHTML=rem?'📦 通販で参加中 ›':'🏪 お店で参加中 ›';
-  $('rallyTitle').textContent=rem?'通販メニューのあるお店だけが対象です':(settings.rally_title||'スタンプラリー');
+  $('rallyTitle').textContent=settings.rally_title||'スタンプラリー';
   $('acts').classList.toggle('remote-first',rem);
   $('who').textContent=p?`${p.nickname||'参加者'}さん`:'未参加';$('who').classList.toggle('ok',!!p);
   $('pNum').innerHTML=`${count}<small> / ${total}店舗</small>`;$('pBar').style.width=pct+'%';$('bookBar').style.width=pct+'%';
@@ -534,7 +555,7 @@ function openJoin(then,mode){afterJoin=then||null;setMode(mode||'new');$('joinMo
 $('startJoin').onclick=()=>openJoin(()=>toast('参加しました！お店でQRを読み取ってスタンプを集めよう'));
 $('startLogin').onclick=()=>openJoin(null,'login');
 let pickStyle='onsite';
-$('joinStyle').onclick=e=>{const b=e.target.closest('[data-style]');if(!b)return;pickStyle=b.dataset.style;$('joinStyle').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+
 $('joinBtn').onclick=async()=>{
   const name=$('joinName').value.trim(),uw=$('joinUw').value.trim();
   if(!name)return toast('名前を入力してください');
@@ -590,11 +611,10 @@ function renderShops(){
   const q=$('shopSearch').value.trim().toLowerCase();
   const rows=shops.filter(s=>(!q||`${s.name||''} ${s.address||''} ${s.description||''} ${catLabel(s.category)}`.toLowerCase().includes(q))
     &&(shopFilter==='all'||shopFilter==='buy'&&safeUrl(s.point_purchase_url)||shopFilter==='stamp'&&s.stamp_rally_enabled||shopFilter==='online'&&s.stamp_rally_enabled&&s.has_online_menu||shopFilter==='todo'&&s.stamp_rally_enabled&&!stampIds.has(s.id)));
-  rows.sort((a,b)=>(!!safeUrl(b.point_purchase_url))-(!!safeUrl(a.point_purchase_url)));
   $('shopList').innerHTML=rows.length?rows.map(s=>{
-    const buy=ext(s.point_purchase_url,'🛒 購入する','buy'),comm=ext(s.community_url,'👥 コミュニティ','comm');
+    const buy='',comm='';
     return `<div class="shop-card"><div class="head" data-shop="${esc(s.id)}"><div class="ic">${catIcon(s.category)}</div><div style="flex:1;min-width:0"><h3>${esc(s.name)}</h3><div class="addr">📍 ${esc(s.address||'')}</div>
-    <div class="tags"><span class="tag">${esc(catLabel(s.category))}</span>${s.stamp_rally_enabled?(stampIds.has(s.id)?'<span class="tag done">✓ スタンプ済み</span>':'<span class="tag">🎯 スタンプ参加</span>'):''}${s.stamp_rally_enabled&&s.has_online_menu?ONLINE_TAG:''}${safeUrl(s.point_purchase_url)?'<span class="tag">💳 通販あり</span>':''}</div></div><span style="color:var(--teal);font-size:22px">›</span></div>
+    <div class="tags"><span class="tag">${esc(catLabel(s.category))}</span>${s.stamp_rally_enabled?(stampIds.has(s.id)?'<span class="tag done">✓ スタンプ済み</span>':'<span class="tag">🎯 スタンプがもらえる</span>'):''}${s.stamp_rally_enabled&&s.has_online_menu?ONLINE_TAG:''}</div></div><span style="color:var(--teal);font-size:22px">›</span></div>
     ${s.description?`<p class="desc">${esc(s.description)}</p>`:''}
     ${buy||comm?`<div class="buy-row">${buy}${comm}</div>`:''}
     <button class="btn ghost small" style="margin-top:10px;width:100%" data-shop="${esc(s.id)}">くわしく見る</button></div>`;
@@ -602,24 +622,20 @@ function renderShops(){
 }
 function openShop(id){
   const s=shops.find(x=>x.id===id);if(!s)return;
-  const buy=ext(s.point_purchase_url,'🛒 購入ページへ','buy'),comm=ext(s.community_url,'👥 コミュニティに参加','comm');
-  const links=[ext(s.website_url,'🌐 ホームページ'),ext(s.instagram_url,'📸 Instagram'),ext(s.facebook_url,'f Facebook'),ext(s.x_url,'𝕏 X'),ext(s.line_url,'💬 LINE')].filter(Boolean).join('');
+  const links=[ext(s.website_url,'🌐 ホームページ'),ext(s.instagram_url,'📸 Instagram'),ext(s.line_url,'💬 LINE'),ext(s.facebook_url,'f Facebook'),ext(s.x_url,'𝕏 X'),ext(s.community_url,'👥 コミュニティ')].filter(Boolean).join('');
   const map='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent((s.address||'')+' '+s.name);
   $('sdCat').textContent=`${catIcon(s.category)} ${catLabel(s.category)}`;
   $('shopDetail').innerHTML=`<h2 class="sd-title">${esc(s.name)}</h2>
-    <div class="muted">📍 ${esc(s.address||'')}</div>
-    <div class="tags">${s.stamp_rally_enabled?(stampIds.has(s.id)?'<span class="tag done">✓ スタンプ済み</span>':'<span class="tag">🎯 スタンプラリー参加店</span>'):''}</div>
-    <p style="font-size:15px">${s.description?escBr(s.description):'お店からの紹介は準備中です。'}</p>
-    ${s.phone?`<div>☎️ <a href="tel:${esc(s.phone)}">${esc(s.phone)}</a></div>`:''}
-    <div class="sd-sec"><b>🛍️ 買う・つながる</b>
-      ${buy||comm?`<div class="buy-row">${buy}${comm}</div>`:'<div class="muted">通販・コミュニティの情報は準備中です。</div>'}
-      ${buy&&s.stamp_rally_enabled?`<div class="buy-guide"><b>📦 通販で買ってもスタンプがもらえます</b><ol><li>「購入ページへ」で買い物する</li><li>注文画面のスクショを撮っておく</li><li>下の「通販で買った（申請）」から送る</li></ol></div>`:''}
+    <div class="sd-addr">📍 ${esc(s.address||'')}</div>
+    <div class="tags">${s.stamp_rally_enabled?(stampIds.has(s.id)?'<span class="tag done">✓ スタンプ済み</span>':'<span class="tag">🎯 スタンプがもらえるお店</span>'):''}</div>
+    <p class="sd-desc">${s.description?escBr(s.description):'お店からの紹介は準備中です。'}</p>
+    <div class="sd-main">
+      <a class="btn" target="_blank" rel="noopener" href="${esc(map)}">🗺️ お店までの道案内</a>
+      ${s.phone?`<a class="btn ghost" href="tel:${esc(s.phone)}">☎️ 電話する　${esc(s.phone)}</a>`:''}
+      ${s.stamp_rally_enabled&&!stampIds.has(s.id)?'<button class="btn pink" data-sd="stamp">🏪 このお店でスタンプを押す</button>':''}
+      <button class="btn ghost" data-sd="dm">💬 このお店にメッセージ</button>
     </div>
-    <div class="sd-sec"><b>🏪 お店へ行く・もっと見る</b>
-      <div class="link-grid"><a class="btn" target="_blank" rel="noopener" href="${esc(map)}">🗺️ ここまでナビ</a>${links}</div>
-    </div>
-    ${s.stamp_rally_enabled?`<div class="sd-sec"><b>🎯 スタンプ</b>${s.has_online_menu?'<div class="online-note">📦 <b>通販スタンプOK</b>：遠くからでも、通販で買えばスタンプがもらえます</div>':'<div class="muted" style="font-size:13px">このお店は来店したときだけスタンプが押せます</div>'}<div class="link-grid"><button class="btn pink" data-sd="stamp">🏪 お店でスタンプ</button>${s.has_online_menu?'<button class="btn ghost" data-sd="remote">📦 通販で買った（申請）</button>':''}</div></div>`:''}
-    <button class="btn ghost" data-sd="dm">💬 このお店にメッセージ</button>`;
+    ${links?`<div class="sd-sec"><b>もっと見る</b><div class="link-grid">${links}</div></div>`:''}`;
   $('shopDetail').dataset.id=id;$('shopModal').classList.add('on');
 }
 $('shopList').addEventListener('click',e=>{const t=e.target.closest('[data-shop]');if(t)openShop(t.dataset.shop)});
@@ -774,21 +790,15 @@ function renderMy(){
   const id=p.entryId||'-----';
   el.innerHTML=`<h2>👤 ${esc(p.nickname||'参加者')}さん</h2>
   <div class="muted">スタンプ ${progress?.stamp_count??stampIds.size}個</div>
-  <div class="idbox"><div><div class="muted">遠隔スタンプ用ID</div><strong>${esc(id)}</strong></div><button class="btn ghost small" id="copyId">コピー</button></div>
+  <div class="idbox"><div><div class="muted">あなたの参加者ID（ログインに使います）</div><strong>${esc(id)}</strong></div><button class="btn ghost small" id="copyId">コピー</button></div>
   <label class="label" for="myName">名前／ニックネーム</label><input id="myName" value="${esc(p.nickname||'')}">
   <label class="label" for="myUw">UW.ID（任意）</label><input id="myUw" value="${esc(p.uwId||'')}" placeholder="持っている人だけ">
   <button class="btn ghost" id="saveMy">保存する</button><div class="status" id="myStatus"></div>
-  <label class="label">参加のしかた</label>
-  <div class="style-pick" id="myStyle">
-    <button class="${p.style!=='remote'?'on':''}" data-style="onsite"><span>🏪</span><b>お店に行って参加</b><small>全部のお店</small></button>
-    <button class="${p.style==='remote'?'on':''}" data-style="remote"><span>📦</span><b>遠くから参加</b><small>通販メニューのあるお店</small></button>
-  </div>
-  <div class="login-box"><h3>🔑 ログイン設定</h3><div class="muted" id="lgNow">確認中…</div>
+    <div class="login-box"><h3>🔑 ログイン設定</h3><div class="muted" id="lgNow">確認中…</div>
   <label class="label" for="lgPin">あいことば（4桁の数字）</label><input id="lgPin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••">
   <button class="btn" id="lgSave">あいことばを決める</button><div class="status" id="lgStatus"></div>
   <button class="btn ghost" id="logoutBtn">ログアウト</button></div>`;
   loadLoginStatus();
-  $('myStyle').onclick=async e=>{const b=e.target.closest('[data-style]');if(!b||b.classList.contains('on'))return;await changeStyle(b.dataset.style);renderMy()};
   $('lgSave').onclick=setLoginPin;$('logoutBtn').onclick=logout;
   $('copyId').onclick=async()=>{try{await copyText(id);toast('IDをコピーしました')}catch{toast('コピーできませんでした')}};
   $('saveMy').onclick=async()=>{const name=$('myName').value.trim(),uw=$('myUw').value.trim();if(!name)return $('myStatus').textContent='名前を入れてください';try{await rpc('save_participant_profile',{...auth(p),p_nickname:name,p_uw_id:uw||null});p.nickname=name;p.uwId=uw;saveParticipant(p);renderProgress();$('myStatus').textContent='保存しました'}catch(e){console.error(e);$('myStatus').textContent=errText(e).includes('UW.ID')?'UW.IDの形を確認してください':'保存できませんでした'}};

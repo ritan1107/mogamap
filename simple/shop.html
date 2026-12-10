@@ -17,7 +17,7 @@
 <title>もぐマップ お店アプリ</title>
 <link rel="stylesheet" href="core.css?v=5">
 <style>
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .tab{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:10px 2px;font-weight:900;cursor:pointer;font-size:12.5px;position:relative;white-space:nowrap}
 .tab span{display:block;font-size:24px;line-height:1.2}
 .tab.on{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -67,6 +67,24 @@
   #printArea h1{font-size:30pt;margin:0 0 4mm;color:#397f87}
   #printArea p{font-size:16pt;margin:3mm 0}
 }
+/* ===== 年配の方にも見やすく（文字・ボタン大きめ） ===== */
+body{font-size:18px}
+.muted{font-size:15.5px;color:#6f6559}
+.label{font-size:16px}
+.btn{font-size:19px;padding:17px 16px;border-radius:18px}
+.btn.small{font-size:15.5px;padding:10px 14px}
+.tab{font-size:15px;padding:12px 2px;min-height:76px}
+.tab span{font-size:28px}
+.shopname{font-size:22px}
+h3{font-size:19px}
+.item{font-size:16px}.bubble{font-size:16px}.bubble small{font-size:13px}
+.reply input{font-size:17px}
+.acts .btn{font-size:17px;padding:14px}
+.egrid{grid-template-columns:1fr}.egrid label{font-size:15px}.egrid input,.egrid select,.egrid textarea{font-size:17px;padding:12px}
+.kpick button{font-size:16px;padding:13px 4px}
+.notice-bar b{font-size:17px}.notice-bar small{font-size:14px}
+.big-qr h2{font-size:30px}
+#toast{font-size:17px}
 </style>
 </head>
 <body>
@@ -96,19 +114,19 @@
     <div class="org-bar hidden" id="orgBar"><span>👑</span><div><b>主催者としてテスト中</b><small>このお店の画面を主催者PINで開いています</small></div><button class="btn ghost small" id="orgSwitch">お店を変える</button></div>
     <button class="notice-bar" id="noticeBar"><span>🔔</span><div><b>通知をオンにしよう</b><small>お客様からの連絡を見落とさない（メール・アイコンの数字）</small></div><i>›</i></button>
     <div class="tabs" style="margin-top:12px">
-      <button class="tab on" data-tab="qr"><span>📱</span>スタンプQR</button>
-      <button class="tab" data-tab="inbox"><span>📮</span>お客様<i class="dot hidden" id="inboxDot"></i></button>
-      <button class="tab" data-tab="id"><span>📨</span>遠隔</button>
-      <button class="tab" data-tab="post"><span>📣</span>発信</button>
+      <button class="tab on" data-tab="qr"><span>📱</span>QRを出す</button>
+      <button class="tab" data-tab="inbox"><span>💬</span>メッセージ<i class="dot hidden" id="inboxDot"></i></button>
+      <button class="tab hidden" data-tab="id"><span>📨</span>遠隔</button>
+      <button class="tab" data-tab="post"><span>📣</span>お知らせ</button>
       <button class="tab" data-tab="set"><span>⚙️</span>設定</button>
     </div>
 
     <!-- スタンプQR -->
     <div class="pane on" id="p-qr">
       <div class="card live-card">
-        <h3>🔄 30秒ごとに変わるQR <span class="badge">おすすめ</span></h3>
+        <h3>🔄 レジ横に出すQR <span class="badge">おすすめ</span></h3>
         <div class="muted">レジ横などでスマホやタブレットに出しておくQRです。<b>写真を撮って回されても、すぐ使えなくなる</b>のでズル防止になります。</div>
-        <button class="btn pink" id="liveOpen">変わるQRを表示する</button>
+        <button class="btn pink" id="liveOpen">QRを大きく表示する</button>
       </div>
       <div class="card hidden" id="qrReady">
         <h3>📱 印刷・NFC用のQR（固定）</h3>
@@ -134,8 +152,8 @@
     <!-- お客様からの連絡 -->
     <div class="pane" id="p-inbox">
       <div class="card">
-        <div class="hrow" style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">📮 お客様からの連絡</h3><button class="btn ghost small" id="iRefresh">更新</button></div>
-        <div class="muted">遠隔スタンプの申請とメッセージが届きます。</div>
+        <div class="hrow" style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">💬 お客様からのメッセージ</h3><button class="btn ghost small" id="iRefresh">更新</button></div>
+        <div class="muted">お客様からのメッセージが届きます。「返信」から返事ができます。</div>
         <div class="status" id="iStatus"></div>
       </div>
       <div id="iList"></div>
@@ -190,7 +208,7 @@
         <img id="spPrev" class="hidden" style="width:100%;max-height:220px;object-fit:cover;border-radius:12px" alt="">
         <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn ghost small" style="width:auto;margin:0">🖼️ 画像を選ぶ<input type="file" accept="image/*" id="spImg" hidden></label><button class="btn ghost small hidden" id="spImgDel" style="width:auto;margin:0">はずす</button></div>
         <label class="label" for="spV">動画のURL（任意）</label><input id="spV" inputmode="url" placeholder="YouTube・Instagram・TikTokのURL">
-        <label class="label" for="spL">ボタンのリンク（任意）</label><input id="spL" inputmode="url" placeholder="https://…（予約・通販など）"><input id="spLL" placeholder="ボタンの文字（例：予約する）" style="margin-top:6px">
+        <label class="label" for="spL">ボタンのリンク（任意）</label><input id="spL" inputmode="url" placeholder="https://…（予約ページなど）"><input id="spLL" placeholder="ボタンの文字（例：予約する）" style="margin-top:6px">
         <div class="two" style="margin-top:12px"><button class="btn ghost" id="spDraft">下書き</button><button class="btn pink" id="spPub">公開する</button></div>
         <button class="btn ghost small hidden" id="spCancel" style="width:auto">編集をやめる</button>
         <div class="status" id="spSt"></div>
@@ -198,13 +216,13 @@
       <div class="card"><h3>📝 書いたもの</h3><div id="spList"></div></div>
     </div>
     <div class="pane" id="p-set">
-      <div class="card" id="olCard">
+      <div class="card hidden" id="olCard">
         <h3>📦 通販メニュー</h3>
         <div class="muted">「有り」にすると<b>通販スタンプラリー</b>の対象になり、遠くのお客様も通販で買ってスタンプを集められます。遠隔スタンプ（URL・QR・申請）は「有り」のお店だけ使えます。</div>
         <div class="ol-pick" id="olPick"><button data-ol="1">📦 有り</button><button data-ol="0">🏪 無し（来店のみ）</button></div>
         <div class="status" id="olStatus"></div>
       </div>
-      <div class="card" id="mdCard">
+      <div class="card hidden" id="mdCard">
         <h3>🎬 お店のようす（写真・動画）</h3>
         <div class="muted">ネットマルシェでお客様がお店に入ったとき、いちばん上に出ます。どちらも空なら、今までどおりイラストの屋台が出ます。<b>動画がある場合は動画が優先</b>です。</div>
         <label class="label" for="md_yt">YouTube動画のURL</label>
@@ -217,14 +235,14 @@
       </div>
       <div class="card" id="eCard">
         <h3>✏️ お店の情報</h3>
-        <div class="muted">お客様アプリの「お店・購入」に出る内容です。直したら「保存する」を押してください。</div>
+        <div class="muted">お客様アプリの「お店を探す」に出る内容です。直したら「保存する」を押してください。</div>
         <div class="egrid">
           <label class="full">店名<input id="e_name"></label>
           <label class="full">住所<input id="e_address"></label>
           <label>電話<input id="e_phone" inputmode="tel"></label>
           <label>ジャンル<select id="e_main"><option>飲食店</option><option>美容</option><option>宿泊</option><option>買い物</option><option>その他</option></select></label>
           <label class="full">紹介文<textarea id="e_description" rows="4"></textarea></label>
-          <label class="full">🛒 購入・通販ページ<input id="e_point_purchase_url" inputmode="url" placeholder="https://"></label>
+          <label class="full hidden">🛒 購入・通販ページ<input id="e_point_purchase_url" inputmode="url" placeholder="https://"></label>
           <label class="full">👥 コミュニティ<input id="e_community_url" inputmode="url" placeholder="https://"></label>
           <label class="full">🌐 ホームページ<input id="e_website_url" inputmode="url" placeholder="https://"></label>
           <label>📸 Instagram<input id="e_instagram_url" inputmode="url" placeholder="https://"></label>
@@ -244,7 +262,7 @@
       </div>
       <div class="card">
         <h3>✉️ メール通知（任意）</h3>
-        <div class="muted">お客様からメッセージや遠隔スタンプの申請が届いたら、このメールアドレスにお知らせが届きます。お客様の文章はメールにのらないので、内容はお店アプリで確認してください。</div>
+        <div class="muted">お客様からメッセージが届いたら、このメールアドレスにお知らせが届きます。お客様の文章はメールにのらないので、内容はお店アプリで確認してください。</div>
         <div class="status" id="mNow"></div>
         <label class="label" for="mEmail">メールアドレス</label>
         <input id="mEmail" type="email" inputmode="email" autocomplete="email" placeholder="shop@example.com">
@@ -429,11 +447,11 @@ async function loadInbox(first){
   }catch(e){console.error(e);$('iStatus').textContent=errText(e).includes('PIN')?'PINが変わったようです。ログインし直してください':'読み込めませんでした';return}
   // 新着チェック（お客様からの新しい申請・メッセージ）
   const keys=new Set([...rows.map(r=>'s'+r.id),...msgs.filter(m=>m.sender_type!=='shop').map(m=>'m'+(m.message_id||m.id||m.created_at))]);
-  if(known&&!first){const fresh=[...keys].filter(k=>!known.has(k)).length;if(fresh)toast(`📮 お客様から新しい連絡が${fresh}件`)}
+  if(known&&!first){const fresh=[...keys].filter(k=>!known.has(k)).length;if(fresh)toast(`💬 お客様から新しいメッセージが${fresh}件`)}
   known=keys;
   const pend=rows.filter(r=>r.status==='pending'&&!isDm(r)).length,unanswered=rows.filter(r=>isDm(r)&&!msgs.some(m=>m.submission_id===r.id&&m.sender_type==='shop')).length,n=pend+unanswered;
   $('inboxDot').textContent=n;$('inboxDot').classList.toggle('hidden',!n);document.title=(n?`(${n}) `:'')+'もぐマップ お店アプリ';
-  $('iStatus').textContent=`遠隔スタンプ確認待ち ${pend}件・返信待ちメッセージ ${unanswered}件`;
+  $('iStatus').textContent=(unanswered?`返事をまだしていないメッセージ ${unanswered}件`:'返事待ちのメッセージはありません')+(pend?`（確認待ち ${pend}件）`:'');
   setBadge(n);
   renderInbox();
 }
