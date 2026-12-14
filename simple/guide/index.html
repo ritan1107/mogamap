@@ -46,6 +46,7 @@ ol.do li::before{content:counter(d);position:absolute;left:0;top:2px;width:32px;
 .shot{margin:16px auto 4px;max-width:320px;text-align:center}
 .phone{position:relative;border:10px solid #2f2f33;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 14px 28px rgba(0,0,0,.18)}
 .phone img{display:block;width:100%;height:auto}
+.paper{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.22);transform:rotate(-1.5deg);background:#fff}.paper img{display:block;width:100%;height:auto}
 .shot figcaption{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.5}
 .mihon{position:absolute;bottom:10px;left:10px;background:#c0392b;color:#fff;font-weight:900;font-size:14px;border-radius:8px;padding:2px 9px}
 .pair{display:grid;gap:22px;margin-top:16px}.pair .shot{margin:0 auto}
@@ -67,6 +68,7 @@ ol.do li::before{content:counter(d);position:absolute;left:0;top:2px;width:32px;
 .thanks{text-align:center;margin-top:34px;font-size:18px}
 .thanks b{display:block;font-size:22px;color:var(--teal);margin-bottom:6px}
 @media print{body{background:#fff;font-size:13pt}.cta{display:none}.step,.card{box-shadow:none;break-inside:avoid}}
+details.more{margin-top:14px;background:#fff;border:2px solid #eee;border-radius:14px;padding:4px 14px}details.more summary{cursor:pointer;font-weight:900;padding:10px 0;color:#2f7480}details.more h4{margin:14px 0 6px}
 </style>
 </head>
 <body>
@@ -80,7 +82,7 @@ ol.do li::before{content:counter(d);position:absolute;left:0;top:2px;width:32px;
 
   <div class="greet">
     <p>マルシェへのご出店、<b>本当にありがとうございます。</b></p>
-    <p>マルシェを回るお客様に楽しんでいただけるよう、スタンプラリーを行っています。お店の方には、お客様に<b class="hl">QRコードをお見せするだけ</b>ご協力いただければ大丈夫です。</p>
+    <p>マルシェを回るお客様に楽しんでいただけるよう、スタンプラリーを行っています。お店の方は、<b class="hl">ブースにQRの紙を置いておくだけ</b>で大丈夫です。お客様がご自分のスマホで読み取ります。</p>
     <p>わからないことは、いつでも主催者にお気軽にお声がけください。</p>
   </div>
 
@@ -89,16 +91,36 @@ ol.do li::before{content:counter(d);position:absolute;left:0;top:2px;width:32px;
     <div class="flow">
       <div class="fbox guest"><span class="em">🚶</span><div><span class="who">お客様</span><b>マルシェを回る</b><small>いろいろなお店をのぞきながら楽しみます</small></div></div>
       <div class="arrow">▼</div>
-      <div class="fbox shop"><span class="em">📱</span><div><span class="who">お店の方</span><b>QRコードをお見せする</b><small>「スタンプラリーです」と言われたら</small></div></div>
+      <div class="fbox shop"><span class="em">📄</span><div><span class="who">お店の方</span><b>QRの紙をブースに置いておく</b><small>紙は主催者からお渡しします</small></div></div>
       <div class="arrow">▼</div>
-      <div class="fbox guest"><span class="em">📷</span><div><span class="who">お客様</span><b>スマホで読み取る</b><small>その場でスタンプが押されます</small></div></div>
+      <div class="fbox guest"><span class="em">📷</span><div><span class="who">お客様</span><b>スマホのカメラでうつす</b><small>その場でスタンプが押されます</small></div></div>
       <div class="arrow">▼</div>
       <div class="fbox goal"><span class="em">🎁</span><div><span class="who">ゴール</span><b>スタンプ3つで景品</b><small>景品は主催者がお渡しします</small></div></div>
     </div>
   </div>
 
   <section class="step">
-    <div class="step-head"><div class="step-no">STEP<b>1</b></div><div><h3>お店アプリにログイン</h3><span class="time">最初の1回だけ</span></div></div>
+    <div class="step-head"><div class="step-no">STEP<b>1</b></div><div><h3>QRの紙をブースに置く</h3><span class="time">マルシェの日の最初だけ</span></div></div>
+    <ol class="do">
+      <li>主催者からお渡しする <b>A4の紙</b>（お店の名前が入っています）を受け取ります。</li>
+      <li>お客様から<b>よく見える所</b>に置くか、貼ってください。</li>
+    </ol>
+    <figure class="shot"><div class="paper"><img src="img/03-paper.jpg" alt="ブースに置くQRの紙" loading="lazy" width="620" height="878"><span class="mihon">見本</span></div><figcaption>お店ごとにQRがちがいます。<b>ご自分のお店の名前</b>か確かめてください</figcaption></figure>
+    <div class="note"><p>💡 スマホの操作はいりません。お店アプリを開かなくても大丈夫です。</p></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><div class="step-no">STEP<b>2</b></div><div><h3>「スタンプラリーです」と言われたら</h3><span class="time">毎回3秒ほど</span></div></div>
+    <p>紙のQRを<b>指さして</b>、ひとことお声がけください。</p>
+    <div class="say">お声がけの例：<br>「<b>こちらをスマホのカメラでうつしてくださいね</b>」</div>
+    <div class="note"><p>📷 お客様がうつすと、その場でスタンプが押されます。はじめての方は、お名前を入れるとそのまま押されます。</p></div>
+  </section>
+
+  <section class="step">
+    <div class="step-head"><div class="step-no">もしも<b>📱</b></div><div><h3>紙がないとき・なくしたとき</h3><span class="time">そのときだけ</span></div></div>
+    <p>お店アプリの画面でQRをお見せすることもできます。主催者にお声がけいただければ、紙もすぐ印刷し直します。</p>
+    <details class="more"><summary>お店アプリの使い方を見る</summary>
+    <h4>① はじめにログイン（最初の1回だけ）</h4>
     <div class="note warm"><p>📩 主催者からお届けしている<b>「PIN（ピン）」</b>という番号をご用意ください。</p></div>
     <ol class="do">
       <li>下の <b>「お店アプリを開く」</b> を押します。</li>
@@ -108,11 +130,8 @@ ol.do li::before{content:counter(d);position:absolute;left:0;top:2px;width:32px;
     </ol>
     <figure class="shot"><div class="phone"><img src="img/01-login.jpg" alt="お店アプリのログイン画面" loading="lazy" width="780" height="1040"><span class="mihon">見本</span></div><figcaption>赤い番号の順に進めてください</figcaption></figure>
     <div class="note"><p>💡 一度ログインすれば、次からはそのまま開けます。</p></div>
-  </section>
 
-  <section class="step">
-    <div class="step-head"><div class="step-no">STEP<b>2</b></div><div><h3>QRコードをお見せする</h3><span class="time">毎回5秒ほど</span></div></div>
-    <p>お客様に「スタンプラリーです」と言われたら、</p>
+    <h4>② QRを画面に出す</h4>
     <ol class="do">
       <li>お店アプリを開いて、ピンクの <span class="btnlike pink">QRを大きく表示する</span> を押します。</li>
       <li>画面を<b>お客様のほうへ向けて</b>お見せします。</li>
@@ -122,8 +141,9 @@ ol.do li::before{content:counter(d);position:absolute;left:0;top:2px;width:32px;
       <figure class="shot"><div class="phone"><img src="img/02-home.jpg" alt="QRを大きく表示するボタン" loading="lazy" width="780" height="1280"><span class="mihon">見本</span></div><figcaption>ピンクのボタンを押す</figcaption></figure>
       <figure class="shot"><div class="phone"><img src="img/03-liveqr.jpg" alt="大きく表示されたQRコード" loading="lazy" width="780" height="1520"><span class="mihon">見本</span></div><figcaption>この画面をお客様にお見せする</figcaption></figure>
     </div>
-    <div class="say">お声がけの例：<br>「<b>スマホのカメラで読み取ってくださいね</b>」</div>
-    <div class="note"><p>🔒 QRコードは30秒ごとに自動で変わります。写真に撮られても使えないので安心です。</p></div>
+    
+    <div class="note"><p>🔒 画面のQRは30秒ごとに自動で変わります。</p></div>
+    </details>
   </section>
 
   <section class="step">
@@ -134,7 +154,8 @@ ol.do li::before{content:counter(d);position:absolute;left:0;top:2px;width:32px;
 
   <h2>🤝 ご協力のお願い</h2>
   <div class="ok-ng">
-    <div><span>🙅</span><p style="margin:0">QRコードの写真を<b>SNSやチラシにのせない</b><small>その場にいなくても押せてしまうため</small></p></div>
+    <div><span>🙅</span><p style="margin:0">QRの紙や写真を<b>SNSやチラシにのせない</b><small>その場にいなくても押せてしまうため</small></p></div>
+    <div><span>📦</span><p style="margin:0">マルシェが終わったら、<b>紙は片付けて保管</b><small>次のマルシェでもそのまま使えます</small></p></div>
     <div><span>🙅</span><p style="margin:0">PINを<b>ほかの人に教えない</b><small>お店のスタッフさん同士は大丈夫です</small></p></div>
   </div>
 
@@ -144,7 +165,7 @@ ol.do li::before{content:counter(d);position:absolute;left:0;top:2px;width:32px;
       <dt>PINを忘れてしまいました</dt>
       <dd>主催者にお声がけください。新しいPINをお伝えします。</dd>
       <dt>お客様のスマホで読み取れません</dt>
-      <dd>画面を明るくして、20〜30cmほど離してみてください。それでも難しいときは主催者にご相談ください。</dd>
+      <dd>紙から20〜30cmほど離して、QRが画面いっぱいに入るようにうつしてもらってください。LINEの「QRコードリーダー」でも読めます。それでも難しいときは主催者にご相談ください。</dd>
       <dt>景品について聞かれました</dt>
       <dd>景品は主催者がお渡しします。主催者の場所をご案内ください。</dd>
     </dl>

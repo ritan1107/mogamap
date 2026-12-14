@@ -253,6 +253,8 @@
         <button class="chip" data-f="draft">非公開</button>
       </div>
       <div class="muted" id="aCount"></div>
+      <button class="btn pink" id="popAll" style="margin-top:10px">🖨️ 参加店ぜんぶの「QRの紙」を印刷（1店1枚・A4）</button>
+      <div class="muted" style="font-size:13px;margin-top:4px">マルシェのブースに置く紙です。お客様はスマホのカメラでうつすだけでスタンプが押されます。</div>
     </div>
     <div class="card hidden" id="cCard">
       <div class="hrow" style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🎁 クリア通知<span class="newdot hidden" id="cNew"></span></h3><button class="btn ghost small" id="cRefresh">更新</button></div>
@@ -267,7 +269,7 @@
 <div class="modal" id="qrModal"><div class="sheet" style="text-align:center">
   <div class="sheet-head"><h2 id="qrName" style="text-align:left"></h2><button class="x" data-close="qrModal">×</button></div>
   <div id="qrSvg" style="max-width:300px;margin:10px auto"></div>
-  <div class="muted">お客様は「もぐマップ」の📷で読み取るとスタンプが押されます</div>
+  <div class="muted">お客様はスマホのカメラでうつすだけで、スタンプが押されます</div>
   <button class="btn" id="qrPrint">印刷する</button>
 </div></div>
 <div id="printArea"><h1>もぐマップ スタンプラリー</h1><p id="printName"></p><div id="printSvg"></div><p>もぐマップの「📷 QRコードを読み取る」で読み取ってください</p></div>
@@ -275,6 +277,7 @@
 <div id="toast"></div>
 <script src="core.js?v=6"></script>
 <script src="lib/qrcode.js?v=1"></script>
+<script src="lib/pop.js?v=1"></script>
 <script>
 const failed=r=>r===false||(Array.isArray(r)&&r[0]&&(r[0].ok===false||r[0].success===false));
 
@@ -338,7 +341,7 @@ $('aList').onclick=async e=>{
     else if(a==='code'||a==='regen'){
       const code=a==='regen'?String(Math.floor(1000+Math.random()*9000)):$('code-'+s.id).value.trim();
       if(!/^\d{4}$/.test(code))return toast('4桁の数字にしてください');
-      if(a==='regen'&&aCodes[s.id]&&!confirm('番号を変えると、前の番号とNFCタグは使えなくなります。変えますか？'))return;
+      if(aCodes[s.id]&&aCodes[s.id]!==code&&!confirm('番号を変えると、前の番号・印刷したQRの紙・NFCタグは使えなくなります（紙は印刷し直しが必要です）。変えますか？'))return;
       const r=await rpc('admin_set_shop_stamp_code_by_pin',{p_admin_pin:aPin,p_shop_id:s.id,p_new_code:code});if(failed(r))throw 0;aCodes[s.id]=code;toast('スタンプ番号を保存しました');
     }
     else if(a==='online'){const v=!s.has_online_menu;await rpc('mogu_admin_set_online_menu',{p_admin_pin:aPin,p_shop_id:s.id,p_on:v});s.has_online_menu=v;toast(v?'通販メニュー「有り」にしました':'通販メニュー「無し」にしました')}
@@ -369,10 +372,19 @@ $('aList').onclick=async e=>{
 /* ========== QR表示・印刷 ========== */
 function openQr(s){
   const code=aCodes[s.id];if(!code)return toast('先にスタンプ番号を保存してください');
-  const q=qrcode(0,'M');q.addData(nfcUrl(s.id,code));q.make();const svg=q.createSvgTag({cellSize:8,margin:2,scalable:true});
-  $('qrSvg').innerHTML=svg;$('printSvg').innerHTML=svg;$('qrName').textContent=$('printName').textContent=s.name;$('qrModal').classList.add('on');
+  const q=qrcode(0,'M');q.addData(MoguPop.stampUrl(s.id,code));q.make();const svg=q.createSvgTag({cellSize:8,margin:2,scalable:true});
+  $('qrSvg').innerHTML=svg;$('printSvg').innerHTML=svg;$('qrName').textContent=$('printName').textContent=s.name;qrShop=s;$('qrModal').classList.add('on');
 }
-$('qrPrint').onclick=()=>window.print();
+let qrShop=null;
+$('qrPrint').onclick=()=>{if(qrShop&&aCodes[qrShop.id])MoguPop.print([{name:qrShop.name,url:MoguPop.stampUrl(qrShop.id,aCodes[qrShop.id])}])};
+$('popAll').onclick=()=>{
+  const list=aShops.filter(s=>s.is_published&&s.stamp_rally_enabled),miss=list.filter(s=>!aCodes[s.id]);
+  if(!list.length)return toast('スタンプ参加のお店がありません');
+  if(miss.length&&!confirm(`スタンプ番号がないお店（${miss.map(s=>s.name).join('、')}）は印刷されません。続けますか？`))return;
+  const ok=list.filter(s=>aCodes[s.id]).sort((a,b)=>String(a.name).localeCompare(String(b.name),'ja'));
+  if(!confirm(`${ok.length}店分（A4 ${ok.length}枚）を印刷します。`))return;
+  MoguPop.print(ok.map(s=>({name:s.name,url:MoguPop.stampUrl(s.id,aCodes[s.id])})));
+};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c)$(c.dataset.close).classList.remove('on')});
 
 /* ========== クリア通知（主催者） ========== */

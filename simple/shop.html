@@ -132,7 +132,7 @@ h3{font-size:19px}
       </div>
       <div class="card hidden" id="qrReady">
         <h3>📱 印刷・NFC用のQR（固定）</h3>
-        <div class="muted">お客様は「もぐマップ」の「📷 QRコードを読み取る」で読むだけ。スタンプが押されます。</div>
+        <div class="muted">マルシェのブースに置く紙のQRです。お客様は<b>スマホのカメラでうつすだけ</b>でスタンプが押されます。「印刷する」で、そのまま置ける紙（A4）が出ます。</div>
         <div class="qrbox" id="qrSvg"></div>
         <div class="qr-actions">
           <button class="btn pink" id="qrBig">大きく表示</button>
@@ -288,6 +288,7 @@ h3{font-size:19px}
 <div id="toast"></div>
 <script src="core.js?v=6"></script>
 <script src="lib/qrcode.js?v=1"></script>
+<script src="lib/pop.js?v=1"></script>
 <script>
 const LKEY='mogu_shop_login_v1',CKEY='mogu_shop_code_';
 let login=null,shops=[],rows=[],msgs=[],known=null,timer=null;
@@ -352,7 +353,7 @@ async function setupQr(){
   /^\d{3,4}$/.test(code)?showQr(code):showSetup();
 }
 function showQr(code){
-  login.code=code;const url=stampUrl(code),svg=qrSvg(url);
+  login.code=code;const url=MoguPop.stampUrl(login.shopId,code),svg=qrSvg(url);
   $('qrSvg').innerHTML=svg;$('bigQrSvg').innerHTML=svg;$('printSvg').innerHTML=svg;
   $('bigQrName').textContent=$('printName').textContent=$('shopName').textContent;
   $('qrReady').classList.remove('hidden');$('qrSetup').classList.add('hidden');
@@ -362,7 +363,7 @@ $('qrSave').onclick=()=>{const code=$('qrCode').value.trim();if(!/^\d{4}$/.test(
 $('qrChange').onclick=()=>{$('qrCode').value=login.code||'';showSetup()};
 $('qrBig').onclick=()=>$('bigQr').classList.add('on');
 $('bigQrClose').onclick=()=>$('bigQr').classList.remove('on');
-$('qrPrint').onclick=()=>window.print();
+$('qrPrint').onclick=()=>{if(login.code)MoguPop.print([{name:$('shopName').textContent,url:MoguPop.stampUrl(login.shopId,login.code)}])};
 $('qrCopy').onclick=async()=>{try{await copyText(stampUrl(login.code));toast('URLをコピーしました')}catch{toast('コピーできませんでした')}};
 
 /* ---------- 30秒ごとに変わるQR ---------- */
