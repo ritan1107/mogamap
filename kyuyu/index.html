@@ -7,11 +7,12 @@
 <meta name="description" content="札幌市の福祉自動車燃料助成券が使える給油所を、地図と現在地から探せるアプリ">
 <meta name="theme-color" content="#0f6b5c">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f7f5;--card:#fff;--ink:#1d2a27;--sub:#5b6b67;--main:#0f6b5c;--acc:#ff8a00;--line:#dde5e2}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%}
+html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 button{font:inherit;cursor:pointer}
@@ -28,8 +29,10 @@ header p{margin:2px 0 8px;font-size:13px;opacity:.9}
 .chips.f button.on{background:var(--acc);border-color:var(--acc)}
 #map{height:38vh;min-height:220px;flex:none;z-index:0}
 #mapwrap{position:relative;flex:none;z-index:0}
-#mapwrap #map{height:38vh}
-body.big #mapwrap #map{height:78vh}
+#mapwrap #map{height:45vh;min-height:280px}
+body.big #mapwrap #map{height:80vh}
+.dot{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4);color:#fff;font-size:13px;font-weight:800}
+.clu{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--main);color:#fff;font-weight:800;font-size:15px;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .mbtn{position:absolute;right:10px;z-index:500;display:flex;flex-direction:column;gap:8px;top:10px}
 .mbtn button{background:#fff;border:0;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.25);min-height:42px;color:var(--ink)}
 .cnt{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:500;background:rgba(255,255,255,.95);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.2);white-space:nowrap}
@@ -48,7 +51,8 @@ body.big #mapwrap #map{height:78vh}
 .cheap{background:#c2410c;color:#fff;font-weight:800}
 .ptip{background:#c2410c;color:#fff;border:0;font-weight:800;padding:1px 5px;box-shadow:none}.ptip::before{display:none}
 #status{font-size:13px;color:var(--sub);padding:8px 14px 0}
-#list{flex:1;overflow-y:auto;padding:6px 12px 90px}
+#list{padding:6px 12px 40px}
+header,.chips,#sorts,#status{flex:none}
 .card{background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border:2px solid transparent}
 .card.sel{border-color:var(--acc)}
 .top{display:flex;align-items:flex-start;gap:8px}
@@ -72,6 +76,7 @@ body.big #mapwrap #map{height:78vh}
 .leaflet-popup-content{font-family:inherit;margin:10px 12px}
 .pop b{font-size:15px}.pop a{display:inline-block;margin-top:6px;background:var(--main);color:#fff!important;padding:6px 12px;border-radius:10px;text-decoration:none;font-weight:800}
 @media(min-width:900px){
+ html,body{height:100%}#list{overflow-y:auto}
  #mapwrap{grid-column:2;grid-row:1/7;height:100%}#mapwrap #map,body.big #mapwrap #map{height:100vh}
  body{display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto auto auto auto auto 1fr;height:100vh}
  header,.chips,#sorts,#status{grid-column:1}
@@ -278,6 +283,7 @@ body.big #mapwrap #map{height:78vh}
 ㈱東日本宇佐美|36号線輪厚|北広島市大曲工業団地2-1-1|370-5510|I|||
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 {
 const RAW=document.getElementById('raw').textContent.trim().split('\n');
@@ -300,7 +306,8 @@ const $=id=>document.getElementById(id);
 /* 地図 */
 const map=L.map('map',{zoomControl:true}).setView([43.06,141.35],11);
 L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>'}).addTo(map);
-const layer=L.layerGroup().addTo(map);let meMark=null;
+const layer=L.markerClusterGroup({maxClusterRadius:50,disableClusteringAtZoom:15,showCoverageOnHover:false,spiderfyOnMaxZoom:true,
+ iconCreateFunction:c=>{const n=c.getChildCount(),z=n<10?34:n<50?42:50;return L.divIcon({className:'',html:`<span class="clu">${n}</span>`,iconSize:[z,z]})}}).addTo(map);let meMark=null;
 const markers={};
 
 const price=s=>'https://www.google.com/search?q='+encodeURIComponent(BR[s.b]+' '+s.name+' '+(s.ward||'')+' ガソリン 価格');
@@ -349,11 +356,11 @@ function render(){
  layer.clearLayers();
  $('cnt').textContent=`地図に ${list.filter(s=>geo[s.addr]).length} か所`;
  list.forEach(s=>{const p=geo[s.addr];if(!p)return;
-  const m=L.circleMarker(p,{radius:sel===s.id||s.pick?11:8,color:'#fff',weight:2,fillColor:BC[s.b],fillOpacity:.95});
+  const big=sel===s.id||s.pick,z=big?30:22;
+  const m=L.marker(p,{icon:L.divIcon({className:'',html:`<span class="dot" style="background:${BC[s.b]}">${s.pick?'★':''}</span>`,iconSize:[z,z]}),zIndexOffset:big?1000:0});
   m.bindPopup(`<div class="pop"><b>${esc(s.name)}</b><br>${esc(BR[s.b])}${s.mark?' '+s.mark:''}<br><small>${esc(s.addr)}</small><br><a href="${nav(s)}" target="_blank" rel="noopener">🚗 ナビ</a></div>`);
-  if(s.pick&&pv(s)==null)m.bindTooltip('★',{permanent:true,direction:'right',className:'ptip',offset:[8,0]});
-  if(pv(s)!=null)m.bindTooltip(pv(s)+'円',{permanent:true,direction:'right',className:'ptip',offset:[6,0]});
-  m.on('click',()=>{sel=s.id;render();$('c'+s.id)?.scrollIntoView({behavior:'smooth',block:'center'})});
+  if(pv(s)!=null)m.bindTooltip(pv(s)+'円',{permanent:true,direction:'right',className:'ptip',offset:[10,0]});
+  m.on('click',()=>{sel=s.id;document.querySelectorAll('.card.sel').forEach(c=>c.classList.remove('sel'));const c=$('c'+s.id);if(c){c.classList.add('sel')}});
   m.addTo(layer);markers[s.id]=m});
 }
 function priceBox(s,low){
@@ -362,7 +369,7 @@ function priceBox(s,low){
  const p=pv(s);
  if(p==null)return `<div class="pr"><button data-e="${s.id}">✏️ 値段を入れる</button></div>`;
  return `<div class="pr">${p===low&&sort==='cheap'?'<span class="tag cheap">いちばん安い</span>':''}レギュラー <b>${p}</b>円/L <small>${esc(pr[s.id].d)}に入力</small><button data-e="${s.id}">✏️ なおす</button></div>`}
-const legend=()=>`<div class="legend"><b>マークの意味</b><br>☆ … スタッフに給油してもらう時だけ助成券が使えます<br>◇ … セルフで入れる時は、助成券を使う前にスタッフに声をかけてください<br>「セルフあり」… セルフ式（またはスタッフ式と併用）のお店<br><br><b>営業時間について</b><br>「⏰ 朝早く・夜遅く」は、営業時間が分かったお店のうち、24時間・朝7時前後から・夜22時以降までのお店です（NAVITIMEなどの情報より。変わることがあるので電話で確認を）。<br><br><b>値段について</b><br>値段は自動では出ません。「💴 値段」で調べたり、お店で見た値段を「✏️ 値段を入れる」で入れると、安い順に並び、地図にも値段が出ます（このスマホの中だけに保存されます）。<br><br>一覧は令和8年9月24日現在のものです。行く前に電話で確かめると安心です。</div>`;
+const legend=()=>`<div class="legend"><b>地図の見かた</b><br>緑の丸の数字は、その辺りにあるお店の数です。押すと広がって1つずつ見えます。<br><br><b>マークの意味</b><br>☆ … スタッフに給油してもらう時だけ助成券が使えます<br>◇ … セルフで入れる時は、助成券を使う前にスタッフに声をかけてください<br>「セルフあり」… セルフ式（またはスタッフ式と併用）のお店<br><br><b>営業時間について</b><br>「⏰ 朝早く・夜遅く」は、営業時間が分かったお店のうち、24時間・朝7時前後から・夜22時以降までのお店です（NAVITIMEなどの情報より。変わることがあるので電話で確認を）。<br><br><b>値段について</b><br>値段は自動では出ません。「💴 値段」で調べたり、お店で見た値段を「✏️ 値段を入れる」で入れると、安い順に並び、地図にも値段が出ます（このスマホの中だけに保存されます）。<br><br>一覧は令和8年9月24日現在のものです。行く前に電話で確かめると安心です。</div>`;
 
 /* ボタン */
 $('wards').innerHTML=WARDS.map(w=>`<button data-w="${w}" class="${w===ward?'on':''}">${w}</button>`).join('');
@@ -381,7 +388,7 @@ $('list').onclick=e=>{const ds=e.target.dataset,f=ds.f,s=ds.s;
   const t=new Date();pr[ds.sv]={p:Math.round(v*10)/10,d:`${t.getMonth()+1}/${t.getDate()}`};ls.set('gasPrice',pr);editing=null;render();return}
  if(f!=null){const id=+f;fav.has(id)?fav.delete(id):fav.add(id);ls.set('gasFav',[...fav]);render()}
  if(s!=null){const st=S[+s],p=geo[st.addr];sel=st.id;render();
-  if(p){map.setView(p,16);markers[st.id]?.openPopup();$('map').scrollIntoView({behavior:'smooth'})}
+  if(p){$('map').scrollIntoView({behavior:'smooth'});const mk=markers[st.id];mk?layer.zoomToShowLayer(mk,()=>{map.setView(p,Math.max(map.getZoom(),16));mk.openPopup()}):map.setView(p,16)}
   else $('status').textContent='この店の位置はまだ準備中です。ナビボタンは使えます。'}};
 function setSort(k){sort=k;$('sNear').classList.toggle('on',k==='near');$('sCheap').classList.toggle('on',k==='cheap');ls.set('gasSort',k)}
 $('sCheap').onclick=()=>{setSort(sort==='cheap'?'':'cheap');if(sort==='cheap'&&!here)locate(false);render();$('list').scrollTop=0};
