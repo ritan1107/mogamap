@@ -35,6 +35,17 @@ body.big #mapwrap #map{height:78vh}
 .cnt{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:500;background:rgba(255,255,255,.95);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.2);white-space:nowrap}
 .price{background:#fff4d6!important;color:#7a5200!important}
 .plink{display:inline-block;margin-top:8px;color:#fff;font-weight:800;font-size:13px;text-decoration:underline}
+#sorts{display:flex;gap:6px;align-items:center;padding:6px 12px 8px;background:#fff;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+#sorts button{flex:1;border:2px solid var(--main);background:#fff;color:var(--main);border-radius:12px;padding:8px 4px;font-weight:800;font-size:15px;min-height:44px}
+#sorts button.on{background:var(--main);color:#fff}
+.pr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:14px}
+.pr b{font-size:22px;color:#c2410c}
+.pr small{color:var(--sub)}
+.pr button,.ped button{border:0;background:#eef3f1;color:var(--main);border-radius:10px;padding:6px 10px;font-weight:800;min-height:36px}
+.ped{display:flex;gap:6px;align-items:center;margin:0 0 8px;flex-wrap:wrap}
+.ped input{width:110px;font:inherit;font-size:16px;padding:7px 10px;border:2px solid var(--main);border-radius:10px}
+.cheap{background:#c2410c;color:#fff;font-weight:800}
+.ptip{background:#c2410c;color:#fff;border:0;font-weight:800;padding:1px 5px;box-shadow:none}.ptip::before{display:none}
 #status{font-size:13px;color:var(--sub);padding:8px 14px 0}
 #list{flex:1;overflow-y:auto;padding:6px 12px 90px}
 .card{background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border:2px solid transparent}
@@ -60,10 +71,10 @@ body.big #mapwrap #map{height:78vh}
 .leaflet-popup-content{font-family:inherit;margin:10px 12px}
 .pop b{font-size:15px}.pop a{display:inline-block;margin-top:6px;background:var(--main);color:#fff!important;padding:6px 12px;border-radius:10px;text-decoration:none;font-weight:800}
 @media(min-width:900px){
- #mapwrap{grid-column:2;grid-row:1/6;height:100%}#mapwrap #map,body.big #mapwrap #map{height:100vh}
- body{display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto auto auto auto 1fr;height:100vh}
- header,.chips,#status{grid-column:1}
- #list{grid-column:1;grid-row:5;padding-bottom:20px}
+ #mapwrap{grid-column:2;grid-row:1/7;height:100%}#mapwrap #map,body.big #mapwrap #map{height:100vh}
+ body{display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto auto auto auto auto 1fr;height:100vh}
+ header,.chips,#sorts,#status{grid-column:1}
+ #list{grid-column:1;grid-row:6;padding-bottom:20px}
 }
 </style>
 </head>
@@ -73,7 +84,6 @@ body.big #mapwrap #map{height:78vh}
  <p>札幌市・北広島市 178か所／令和8年9月24日現在の一覧より</p>
  <div class="sbox">
   <input id="q" type="search" placeholder="店名・住所・地名でさがす（例：平岸、ENEOS）" aria-label="さがす">
-  <button id="near" type="button">📍 近い順</button>
  </div>
  <a class="plink" href="https://gogo.gs/map/?gps=1" target="_blank" rel="noopener">💴 近くのガソリンの値段を見る（gogo.gs）</a>
 </header>
@@ -82,6 +92,7 @@ body.big #mapwrap #map{height:78vh}
 <div id="mapwrap"><div id="map" role="region" aria-label="地図"></div>
 <div class="mbtn"><button id="all" type="button">🗺 全体を見る</button><button id="big" type="button">⤢ 大きく</button></div>
 <div class="cnt" id="cnt"></div></div>
+<div id="sorts"><span>並び替え</span><button id="sNear" type="button">📍 近い順</button><button id="sCheap" type="button">💴 安い順</button></div>
 <div id="status">読み込み中…</div>
 <div id="list"></div>
 
@@ -276,10 +287,12 @@ const S=RAW.map((l,i)=>{const[co,name,addr,tel,b,mark,self]=l.split('|');
  return{id:i,co,name:name+' 給油所',addr,tel:'011-'+tel,b,mark,self:self==='S',ward}});
 const WARDS=['すべて','★お気に入り','中央区','北区','東区','白石区','厚別区','豊平区','清田区','南区','西区','手稲区','北広島市'];
 const FILTERS=[['all','ぜんぶ'],['staff','スタッフが入れてくれる'],['self','セルフで使える'],['E','ENEOS'],['I','出光'],['C','コスモ']];
-let ward='すべて',filt='all',q='',here=null,sel=null;
+let ward='すべて',filt='all',q='',here=null,sel=null,sort='',editing=null;
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let fav=new Set(ls.get('gasFav',[]));
 const geo=ls.get('gasGeo1',{});
+const pr=ls.get('gasPrice',{});
+const pv=s=>pr[s.id]?.p??null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
@@ -313,14 +326,18 @@ function match(s){
 
 function render(){
  let list=S.filter(match);
- if(here)list.sort((a,b)=>(dist(a)??1e9)-(dist(b)??1e9));
- const done=Object.keys(geo).length;
- $('status').textContent=`${list.length}件`+(here?'（近い順）':'')+(pending?`・地図の位置を準備中 ${S.length-pending}/${S.length}`:'');
+ const dd=s=>dist(s)??1e9;
+ if(sort==='near')list.sort((a,b)=>dd(a)-dd(b));
+ if(sort==='cheap')list.sort((a,b)=>(pv(a)??1e9)-(pv(b)??1e9)||dd(a)-dd(b));
+ const priced=list.filter(s=>pv(s)!=null),low=priced.length?Math.min(...priced.map(pv)):null;
+ const note=sort==='cheap'?(priced.length?`（安い順・値段を入れた ${priced.length}店が上）`:'・まだ値段が入っていません。「💴 値段」で調べて「✏️ 値段を入れる」で入れると安い順に並びます'):sort==='near'?'（近い順）':'';
+ $('status').textContent=`${list.length}件`+note+(pending?`・地図の位置を準備中 ${S.length-pending}/${S.length}`:'');
  $('list').innerHTML=list.length?list.map(s=>`<div class="card${sel===s.id?' sel':''}" id="c${s.id}">
   <div class="top"><h2>${esc(s.name)}</h2><span class="dist">${fmt(dist(s))}</span>
   <button class="fav${fav.has(s.id)?' on':''}" data-f="${s.id}" aria-label="お気に入り">★</button></div>
   <div class="tags">${tags(s)}</div>
   <div class="addr">${esc(s.addr)}<br>${esc(s.co)}・${s.tel}</div>
+  ${priceBox(s,low)}
   <div class="acts"><a class="go" href="${nav(s)}" target="_blank" rel="noopener">🚗 ナビ</a>
   <a class="tel" href="tel:${s.tel}">📞 電話</a>
   <a class="tel price" href="${price(s)}" target="_blank" rel="noopener">💴 値段</a>
@@ -331,10 +348,17 @@ function render(){
  list.forEach(s=>{const p=geo[s.addr];if(!p)return;
   const m=L.circleMarker(p,{radius:sel===s.id?11:8,color:'#fff',weight:2,fillColor:BC[s.b],fillOpacity:.95});
   m.bindPopup(`<div class="pop"><b>${esc(s.name)}</b><br>${esc(BR[s.b])}${s.mark?' '+s.mark:''}<br><small>${esc(s.addr)}</small><br><a href="${nav(s)}" target="_blank" rel="noopener">🚗 ナビ</a></div>`);
+  if(pv(s)!=null)m.bindTooltip(pv(s)+'円',{permanent:true,direction:'right',className:'ptip',offset:[6,0]});
   m.on('click',()=>{sel=s.id;render();$('c'+s.id)?.scrollIntoView({behavior:'smooth',block:'center'})});
   m.addTo(layer);markers[s.id]=m});
 }
-const legend=()=>`<div class="legend"><b>マークの意味</b><br>☆ … スタッフに給油してもらう時だけ助成券が使えます<br>◇ … セルフで入れる時は、助成券を使う前にスタッフに声をかけてください<br>「セルフあり」… セルフ式（またはスタッフ式と併用）のお店<br><br>一覧は令和8年9月24日現在のものです。行く前に電話で確かめると安心です。</div>`;
+function priceBox(s,low){
+ if(editing===s.id)return `<div class="ped">レギュラー <input id="pi" type="number" inputmode="decimal" step="0.1" min="50" max="400" value="${pv(s)??''}" placeholder="例 168"> 円/L
+  <button data-sv="${s.id}">保存</button><button data-cn="1">やめる</button>${pv(s)!=null?`<button data-dl="${s.id}">消す</button>`:''}</div>`;
+ const p=pv(s);
+ if(p==null)return `<div class="pr"><button data-e="${s.id}">✏️ 値段を入れる</button></div>`;
+ return `<div class="pr">${p===low&&sort==='cheap'?'<span class="tag cheap">いちばん安い</span>':''}レギュラー <b>${p}</b>円/L <small>${esc(pr[s.id].d)}に入力</small><button data-e="${s.id}">✏️ なおす</button></div>`}
+const legend=()=>`<div class="legend"><b>マークの意味</b><br>☆ … スタッフに給油してもらう時だけ助成券が使えます<br>◇ … セルフで入れる時は、助成券を使う前にスタッフに声をかけてください<br>「セルフあり」… セルフ式（またはスタッフ式と併用）のお店<br><br><b>値段について</b><br>値段は自動では出ません。「💴 値段」で調べたり、お店で見た値段を「✏️ 値段を入れる」で入れると、安い順に並び、地図にも値段が出ます（このスマホの中だけに保存されます）。<br><br>一覧は令和8年9月24日現在のものです。行く前に電話で確かめると安心です。</div>`;
 
 /* ボタン */
 $('wards').innerHTML=WARDS.map(w=>`<button data-w="${w}" class="${w===ward?'on':''}">${w}</button>`).join('');
@@ -344,19 +368,28 @@ $('wards').onclick=e=>{const w=e.target.dataset.w;if(!w)return;ward=w;ls.set('ga
 $('filters').onclick=e=>{const k=e.target.dataset.k;if(!k)return;filt=k;
  [...$('filters').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));render();fit()};
 let tm;$('q').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{q=e.target.value.trim().toLowerCase().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));render();fit()},200)};
-$('list').onclick=e=>{const f=e.target.dataset.f,s=e.target.dataset.s;
+$('list').onclick=e=>{const ds=e.target.dataset,f=ds.f,s=ds.s;
+ if(ds.e!=null){editing=+ds.e;render();setTimeout(()=>$('pi')?.focus(),0);return}
+ if(ds.cn){editing=null;render();return}
+ if(ds.dl!=null){delete pr[ds.dl];ls.set('gasPrice',pr);editing=null;render();return}
+ if(ds.sv!=null){const v=parseFloat($('pi').value);
+  if(!(v>=50&&v<=400)){$('pi').style.borderColor='#c8102e';return}
+  const t=new Date();pr[ds.sv]={p:Math.round(v*10)/10,d:`${t.getMonth()+1}/${t.getDate()}`};ls.set('gasPrice',pr);editing=null;render();return}
  if(f!=null){const id=+f;fav.has(id)?fav.delete(id):fav.add(id);ls.set('gasFav',[...fav]);render()}
  if(s!=null){const st=S[+s],p=geo[st.addr];sel=st.id;render();
   if(p){map.setView(p,16);markers[st.id]?.openPopup();$('map').scrollIntoView({behavior:'smooth'})}
   else $('status').textContent='この店の位置はまだ準備中です。ナビボタンは使えます。'}};
-$('near').onclick=()=>{
+function setSort(k){sort=k;$('sNear').classList.toggle('on',k==='near');$('sCheap').classList.toggle('on',k==='cheap');ls.set('gasSort',k)}
+$('sCheap').onclick=()=>{setSort(sort==='cheap'?'':'cheap');if(sort==='cheap'&&!here)locate(false);render();$('list').scrollTop=0};
+$('sNear').onclick=()=>{if(sort==='near'){setSort('');render();return}setSort('near');locate(true)};
+function locate(move){
  if(!navigator.geolocation){$('status').textContent='この端末では現在地が使えません';return}
  $('status').textContent='現在地を確認中…';
  navigator.geolocation.getCurrentPosition(p=>{here=[p.coords.latitude,p.coords.longitude];
   if(meMark)meMark.remove();
   meMark=L.circleMarker(here,{radius:9,color:'#fff',weight:3,fillColor:'#2a7fff',fillOpacity:1}).addTo(map).bindTooltip('いまここ');
-  map.setView(here,14);render();$('list').scrollTop=0},
-  ()=>{$('status').textContent='現在地が取れませんでした。設定で位置情報をオンにしてね'},{enableHighAccuracy:true,timeout:10000})};
+  if(move)map.setView(here,14);render();$('list').scrollTop=0},
+  ()=>{if(move)$('status').textContent='現在地が取れませんでした。設定で位置情報をオンにしてね'},{enableHighAccuracy:true,timeout:10000})}
 $('all').onclick=()=>{const pts=S.filter(match).map(s=>geo[s.addr]).filter(Boolean);if(here)pts.push(here);
  if(pts.length)map.fitBounds(pts,{padding:[24,24]});map.closePopup()};
 $('big').onclick=()=>{document.body.classList.toggle('big');$('big').textContent=document.body.classList.contains('big')?'⤡ 小さく':'⤢ 大きく';setTimeout(()=>map.invalidateSize(),50)};
@@ -372,6 +405,7 @@ async function one(a){
  pending--}
 async function run(){let i=0;const worker=async()=>{while(i<need.length){await one(need[i++]);if(pending%12===0){ls.set('gasGeo1',geo);render()}}};
  await Promise.all([worker(),worker(),worker()]);ls.set('gasGeo1',geo);render();fit()}
+setSort(ls.get('gasSort','')==='cheap'?'cheap':'');
 ward=WARDS.includes(ls.get('gasWard','すべて'))?ls.get('gasWard','すべて'):'すべて';
 [...$('wards').children].forEach(b=>b.classList.toggle('on',b.dataset.w===ward));
 render();fit();if(need.length)run();
