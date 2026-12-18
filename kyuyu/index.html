@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>燃料助成券 給油所マップ</title>
+<meta name="description" content="札幌市の福祉自動車燃料助成券が使える給油所を、地図と現在地から探せるアプリ">
+<meta name="theme-color" content="#0f6b5c">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--ink:#1d2a27;--sub:#5b6b67;--main:#0f6b5c;--acc:#ff8a00;--line:#dde5e2}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;display:flex;flex-direction:column}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button{font:inherit;cursor:pointer}
+header{background:var(--main);color:#fff;padding:10px 14px 12px}
+header h1{margin:0;font-size:20px;font-weight:800;line-height:1.2}
+header p{margin:2px 0 8px;font-size:13px;opacity:.9}
+.sbox{display:flex;gap:8px}
+.sbox input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:0;outline:none}
+.sbox input:focus{box-shadow:0 0 0 3px var(--acc)}
+#near{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:0 14px;font-weight:800;white-space:nowrap;min-height:44px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 6px;background:#fff;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chips button{flex:none;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:14px;min-height:38px}
+.chips button.on{background:var(--main);border-color:var(--main);color:#fff}
+.chips.f button.on{background:var(--acc);border-color:var(--acc)}
+#map{height:38vh;min-height:220px;flex:none;z-index:0}
+#mapwrap{position:relative;flex:none;z-index:0}
+#mapwrap #map{height:38vh}
+body.big #mapwrap #map{height:78vh}
+.mbtn{position:absolute;right:10px;z-index:500;display:flex;flex-direction:column;gap:8px;top:10px}
+.mbtn button{background:#fff;border:0;border-radius:12px;padding:9px 12px;font-weight:800;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.25);min-height:42px;color:var(--ink)}
+.cnt{position:absolute;left:50%;transform:translateX(-50%);bottom:8px;z-index:500;background:rgba(255,255,255,.95);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800;box-shadow:0 1px 4px rgba(0,0,0,.2);white-space:nowrap}
+.price{background:#fff4d6!important;color:#7a5200!important}
+.plink{display:inline-block;margin-top:8px;color:#fff;font-weight:800;font-size:13px;text-decoration:underline}
+#status{font-size:13px;color:var(--sub);padding:8px 14px 0}
+#list{flex:1;overflow-y:auto;padding:6px 12px 90px}
+.card{background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.08);border:2px solid transparent}
+.card.sel{border-color:var(--acc)}
+.top{display:flex;align-items:flex-start;gap:8px}
+.top h2{margin:0;font-size:18px;flex:1;line-height:1.3}
+.dist{font-weight:800;color:var(--acc);white-space:nowrap}
+.fav{border:0;background:none;font-size:22px;line-height:1;padding:2px 4px;color:#c9d2cf;min-width:36px;min-height:36px}
+.fav.on{color:#f5b301}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0}
+.tag{font-size:12px;border-radius:6px;padding:2px 7px;background:#eef3f1;color:var(--sub)}
+.b-E{background:#ffe9dc;color:#b33c00}.b-I{background:#ffe1e4;color:#a3122a}.b-C{background:#e2ecff;color:#1d4fb8}.b-K,.b-M{background:#eee;color:#555}
+.warn{background:#fff4d6;color:#7a5200;font-weight:800}
+.addr{font-size:14px;color:var(--sub);margin:2px 0 8px}
+.acts{display:flex;gap:8px}
+.acts a,.acts button{flex:1;padding-inline:2px!important;text-align:center;text-decoration:none;border-radius:12px;padding:10px 6px;font-weight:800;font-size:15px;min-height:44px;border:0}
+.go{background:var(--main);color:#fff}
+.tel{background:#eef3f1;color:var(--main)}
+.see{background:#eef3f1;color:var(--ink)}
+.legend{font-size:13px;color:var(--sub);background:#fff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.legend b{color:var(--ink)}
+.empty{text-align:center;color:var(--sub);padding:30px 10px}
+.leaflet-popup-content{font-family:inherit;margin:10px 12px}
+.pop b{font-size:15px}.pop a{display:inline-block;margin-top:6px;background:var(--main);color:#fff!important;padding:6px 12px;border-radius:10px;text-decoration:none;font-weight:800}
+@media(min-width:900px){
+ #mapwrap{grid-column:2;grid-row:1/6;height:100%}#mapwrap #map,body.big #mapwrap #map{height:100vh}
+ body{display:grid;grid-template-columns:420px 1fr;grid-template-rows:auto auto auto auto 1fr;height:100vh}
+ header,.chips,#status{grid-column:1}
+ #list{grid-column:1;grid-row:5;padding-bottom:20px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>燃料助成券が使える給油所</h1>
+ <p>札幌市・北広島市 178か所／令和8年9月24日現在の一覧より</p>
+ <div class="sbox">
+  <input id="q" type="search" placeholder="店名・住所・地名でさがす（例：平岸、ENEOS）" aria-label="さがす">
+  <button id="near" type="button">📍 近い順</button>
+ </div>
+ <a class="plink" href="https://gogo.gs/map/?gps=1" target="_blank" rel="noopener">💴 近くのガソリンの値段を見る（gogo.gs）</a>
+</header>
+<div class="chips" id="wards" aria-label="区でしぼる"></div>
+<div class="chips f" id="filters" aria-label="条件"></div>
+<div id="mapwrap"><div id="map" role="region" aria-label="地図"></div>
+<div class="mbtn"><button id="all" type="button">🗺 全体を見る</button><button id="big" type="button">⤢ 大きく</button></div>
+<div class="cnt" id="cnt"></div></div>
+<div id="status">読み込み中…</div>
+<div id="list"></div>
+
+<script type="text/plain" id="raw">
+中和石油㈱|水穂ファクトリー|札幌市中央区大通東7丁目|221-1148|E||
+北海道エネルギー㈱|札幌大通|札幌市中央区大通西11丁目|221-8338|E||
+北海道エネルギー㈱|南4条|札幌市中央区南4条東3丁目|231-2366|E||
+地崎商事㈱|南4条西|札幌市中央区南4条西8丁目|251-6623|E||
+中和石油㈱|本店|札幌市中央区南4条西9丁目|511-1108|E||
+北海道エネルギー㈱|札幌西線|札幌市中央区南4条西14丁目|561-0150|E||
+北海道エネルギー㈱|西24丁目|札幌市中央区南4条西24丁目|562-4430|E||
+北海道エネルギー㈱|トップロード南9条|札幌市中央区南9条西11丁目|561-5456|E|◇|S
+北海道エネルギー㈱|旭ヶ丘|札幌市中央区南9条西21丁目|551-4311|E||
+㈱アイックス|伏見|札幌市中央区南11条西21丁目|213-1263|I||S
+北海道エネルギー㈱|チャレンジ南19条|札幌市中央区南19条西11丁目|520-2511|E|☆|S
+出光リテール販売㈱|札幌セントラル|札幌市中央区北1条西7丁目|271-0813|I||
+北海道エネルギー㈱|北1条|札幌市中央区北1条西10丁目|688-8748|E||
+北海道カーオイル㈱|北1条|札幌市中央区北1条西18丁目|642-6747|C||
+北日本石油㈱|北5条西|札幌市中央区北4条西23丁目|621-5131|C||
+中和石油㈱|札幌北5条|札幌市中央区北5条西13丁目|206-7521|E||S
+北海道エネルギー㈱|チャレンジ北5条|札幌市中央区北5条西16丁目|688-8720|E|☆|S
+ナラサキ石油㈱|桑園駅前|札幌市中央区北11条西16丁目|611-0241|E||
+北日本石油㈱|市場第1|札幌市中央区北12条西23丁目|611-2369|C||
+北海道エネルギー㈱|琴似|札幌市中央区宮の森2条1丁目|631-1365|E||
+北海道エネルギー㈱|宮の森|札幌市中央区宮の森3条7丁目|643-5871|E||
+北海道エネルギー㈱|北10条|札幌市北区北10条西3丁目|736-2201|E||
+北海道エネルギー㈱|北19条|札幌市北区北19条西5丁目|758-1666|E|☆|S
+地崎商事㈱|北27条|札幌市北区北27条西4丁目|726-2556|E||
+北海道エネルギー㈱|新川東|札幌市北区北31条西14丁目|709-5411|E||
+北海道エネルギー㈱|石狩インター|札幌市北区北32条西2丁目|757-8846|E||
+㈱アイックス|麻生|札幌市北区北36条西2丁目|738-5311|I||S
+北海道エネルギー㈱|新川バイパス|札幌市北区新川3条8丁目|761-7862|E||
+北海道エネルギー㈱|新川中央|札幌市北区新川4条13丁目|763-5115|E||
+中和石油㈱|新川|札幌市北区新川4条4丁目|761-1031|E||S
+杉商㈱|新琴似|札幌市北区新琴似6条17丁目|765-4781|E||
+北海道エネルギー㈱|チャレンジ新琴似|札幌市北区新琴似11条13丁目|769-3663|E|☆|S
+出光リテール販売㈱|屯田|札幌市北区屯田7条12丁目|773-0977|I||S
+北海道カーオイル㈱|篠路太平|札幌市北区太平5条5丁目|772-7750|C||
+地崎商事㈱|篠路太平|札幌市北区太平9条4丁目|772-4191|E||
+北海道エネルギー㈱|石狩街道|札幌市北区篠路3条1丁目|773-1841|E|◇|S
+釧路石炭販売㈱|石狩|札幌市北区篠路4条1丁目|771-6072|E||
+㈱カワモト|篠路|札幌市北区篠路5条5丁目|771-6565|M||
+北海道エネルギー㈱|トップロードあいの里|札幌市北区あいの里2条1丁目|774-7544|E|◇|S
+北海道エネルギー㈱|新川西|札幌市北区新川西1条4丁目|761-2560|E||
+北海道エネルギー㈱|百合が原|札幌市北区百合が原10丁目|772-8696|E||
+北海道エネルギー㈱|札幌総合卸センター|札幌市東区北5条東4丁目|753-4844|E||
+北海道エネルギー㈱|北8条通|札幌市東区北7条東5丁目|741-4616|E||
+中和石油㈱|北8条|札幌市東区北8条東1丁目|711-9365|E||
+北海道レック㈱|苗穂町|札幌市東区苗穂町3丁目4-47|721-4054|I||
+三和興産㈱|東栄|札幌市東区苗穂町10丁目|741-6601|M||
+北海道エネルギー㈱|環状通|札幌市東区北14条東16丁目|782-4921|E||
+北海道エネルギー㈱|北15条|札幌市東区北15条東10丁目|722-6781|E||
+札幌アポロ㈱|光星|札幌市東区北17条東8丁目|742-5736|I||
+北海道エネルギー㈱|元町|札幌市東区北18条東16丁目|781-1545|E||
+北海道エネルギー㈱|伏古|札幌市東区北23条東23丁目|783-3173|E||
+河辺石油㈱|札幌北|札幌市東区北25条東1丁目|721-0246|I||
+㈱アイックス|新光・北25条|札幌市東区北25条東6丁目|753-5777|I||
+前側石油㈱|北25条|札幌市東区北25条東8丁目|752-5655|E||
+北海道エネルギー㈱|チャレンジ新道東|札幌市東区北34条東19丁目|783-2878|E||S
+出光リテール販売㈱|北37条|札幌市東区北37条東16丁目|781-6636|I||S
+札幌アポロ㈱|北都|札幌市東区北38条東1丁目|731-1574|I||
+北海道エネルギー㈱|チャレンジ北39条|札幌市東区北39条東15丁目|753-7200|E||S
+北海道エネルギー㈱|栄町|札幌市東区北41条東2丁目|721-9161|E|◇|S
+出光リテール販売㈱|よんなな|札幌市東区北47条東7丁目|711-5301|I||
+北海道エネルギー㈱|さとらんど丘珠|札幌市東区丘珠町638-2|787-5331|E||
+出光リテール販売㈱|丘珠|札幌市東区丘珠町651番地|781-7464|I||
+岩田石油㈱|本町|札幌市東区本町2条3丁目|782-6633|I||
+北海道エネルギー㈱|雁来|札幌市東区本町2条11丁目|781-9645|E||
+地崎商事㈱|伏古|札幌市東区伏古7条3丁目|781-2942|E||
+㈱アイックス|伏古|札幌市東区伏古7条4丁目|783-1311|I||S
+大東石油販売㈱|丘珠空港通|札幌市東区伏古13条5丁目|780-2777|K||
+北日本石油㈱|丘珠空港通|札幌市東区伏古14条3丁目|786-2611|C|☆|S
+出光リテール販売㈱|札苗|札幌市東区東苗穂3条2丁目|781-3035|I||S
+北海道エネルギー㈱|札幌新道|札幌市東区東苗穂5条2丁目|782-9388|E||
+北海道カーオイル㈱|札苗|札幌市東区東苗穂11条3丁目|791-3371|C||
+中和石油㈱|モエレ沼|札幌市東区北丘珠1条4丁目|791-7771|E||S
+栗林石油㈱|雁来インター|札幌市東区東雁来6条1丁目|789-3191|E|☆|S
+㈱東日本宇佐美|275号雁来インター|札幌市東区東雁来7条1丁目|780-2933|I||S
+地崎商事㈱|一条橋|札幌市白石区菊水3条1丁目|811-8869|E||
+北海道エネルギー㈱|菊水|札幌市白石区菊水3条2丁目|822-6021|E||
+北海道エネルギー㈱|北13条橋|札幌市白石区菊水元町2条2丁目|872-1142|E||
+北海道エネルギー㈱|米里|札幌市白石区菊水元町6条2丁目|871-3420|E||
+札幌河辺石油㈱|札幌インター|札幌市白石区菊水元町8条1丁目|874-9225|E||
+ナラサキ石油㈱|白石|札幌市白石区中央1条2丁目|831-6210|E||
+北海道エネルギー㈱|白石中央|札幌市白石区中央1条6丁目|861-9221|E||
+札幌河辺石油㈱|白石|札幌市白石区中央2条5丁目|861-0293|E||
+北日本石油㈱|ローズアベニュー白石|札幌市白石区本通1丁目南2|861-4370|C||
+㈱アイックス|白石本通|札幌市白石区本通1丁目北|864-8074|I||S
+北海道エネルギー㈱|東白石|札幌市白石区本通14丁目北5|864-0252|E||
+北日本石油㈱|大谷地流通センター|札幌市白石区本通20丁目北1|862-1943|C||
+北海道カーオイル㈱|北郷|札幌市白石区北郷2条8丁目|872-3015|C||
+札幌河辺石油㈱|北郷東|札幌市白石区北郷2条9丁目|879-7141|E||
+北海道エネルギー㈱|北郷3条|札幌市白石区北郷3条7丁目|873-9710|E||
+北海道エネルギー㈱|チャレンジ北郷新道|札幌市白石区北郷5条6丁目|875-7071|E|☆|S
+北海道エネルギー㈱|北郷インター|札幌市白石区北郷6条7丁目|872-7211|E||
+北海道エネルギー㈱|白石南郷通|札幌市白石区南郷通9丁目南5|864-2151|E||
+北海道エネルギー㈱|南郷通16丁目|札幌市白石区南郷通16丁目北|864-4700|E|◇|S
+㈱アイックス|南郷20丁目|札幌市白石区南郷通20丁目南|862-5985|I||
+㈱イーグル|栄通|札幌市白石区栄通1丁目|822-3919|I||
+前側石油㈱|東北通|札幌市白石区栄通5丁目|853-3541|E||
+ナラサキ石油㈱|東北通|札幌市白石区栄通17丁目|852-6730|E|☆|S
+栗林石油㈱|栄通|札幌市白石区栄通20丁目|851-5113|E|☆|S
+地崎商事㈱|白石環状|札幌市白石区東札幌6条6丁目|864-2753|E||
+㈱アイックス|川下|札幌市白石区川下5条1丁目|874-0039|I||S
+北海道エネルギー㈱|札幌流通センター|札幌市白石区流通センター5丁目|864-7665|E||
+㈱東日本宇佐美|札幌トラックターミナル|札幌市白石区流通センター5丁目|868-7080|E||S
+北海道エネルギー㈱|厚別通西|札幌市厚別区厚別西5条1丁目|893-2565|E||
+北海道エネルギー㈱|厚別南|札幌市厚別区厚別南5丁目|891-3434|E|◇|S
+㈱アイックス|厚別|札幌市厚別区厚別中央3条4丁目|891-5093|I||
+北海道エネルギー㈱|チャレンジ新札幌|札幌市厚別区厚別中央3条6丁目|894-8412|E|☆|S
+㈱アイックス|新札幌|札幌市厚別区厚別東1条1丁目|898-5511|I||S
+北海道エネルギー㈱|あつべつ東|札幌市厚別区厚別東4条2丁目|897-1051|E||
+北海道エネルギー㈱|ベニータウン|札幌市厚別区上野幌3条4丁目|895-6767|E|☆|S
+㈱アイックス|ベニータウン|札幌市厚別区上野幌3条4丁目1|893-3900|I||S
+北海道エネルギー㈱|札幌旭町|札幌市豊平区旭町3丁目|811-0141|E||
+北海道エネルギー㈱|豊平|札幌市豊平区豊平4条5丁目|822-7064|E|◇|S
+地崎商事㈱|平岸環状|札幌市豊平区平岸1条10丁目|822-4711|E||
+片岡石油㈱|幌平|札幌市豊平区平岸2条7丁目|831-3374|E||
+中和石油㈱|ニュー平岸|札幌市豊平区平岸2条10丁目|823-4413|E||
+北海道エネルギー㈱|トップロード平岸|札幌市豊平区平岸3条7丁目|821-4659|E|◇|S
+㈱アイックス|平岸|札幌市豊平区平岸4条10丁目|822-1438|I||
+北海道エネルギー㈱|南平岸|札幌市豊平区平岸6条13丁目|821-6792|E||
+ナラサキ石油㈱|美園2条|札幌市豊平区美園2条1丁目|821-2919|E||
+出光リテール販売㈱|美園|札幌市豊平区美園3条1丁目|821-2101|I||S
+田中石油㈱|美園|札幌市豊平区美園4条7丁目|831-7207|E||S
+カクイ協和産業㈱|月寒|札幌市豊平区月寒中央通8丁目|852-5201|I||
+栗林石油㈱|月寒|札幌市豊平区月寒中央通10丁目|851-0544|E||S
+㈱アイックス|西岡|札幌市豊平区西岡1条2丁目|859-3855|I||S
+北海道エネルギー㈱|西岡|札幌市豊平区西岡1条9丁目|855-7820|E||
+㈱アイックス|こまち西岡|札幌市豊平区西岡3条8丁目|859-8355|I||S
+昭和通商㈱|西岡|札幌市豊平区西岡3条11丁目|581-0373|I||
+北日本石油㈱|西岡|札幌市豊平区西岡4条3丁目|854-4983|C||
+岩田興産㈱|西岡|札幌市豊平区西岡4条11丁目|581-3371|E||
+北海道エネルギー㈱|羊ヶ丘|札幌市豊平区福住2条1丁目|851-6303|E||
+㈱サクライオイルショップ|清田|札幌市清田区清田1条1丁目|881-3719|E||
+㈱アイックス|北野|札幌市清田区北野6条2丁目|887-4510|I||S
+㈱シンワ商会|清田|札幌市清田区平岡1条1丁目|881-3939|I||
+北海道エネルギー㈱|平岡梅林|札幌市清田区平岡3条2丁目12-30|886-3010|E|◇|S
+北海道エネルギー㈱|平岡通|札幌市清田区平岡6条1丁目|883-6801|E||
+㈱常盤興産|コンフォート真栄|札幌市清田区真栄5条2丁目|885-1961|E||
+㈱東日本宇佐美|羊ヶ丘通ニュータウン|札幌市清田区美しが丘3条6丁目|884-9880|I||
+北海道エネルギー㈱|チャレンジ羊ケ丘|札幌市清田区清田234-1|887-3322|E|☆|S
+北海道エネルギー㈱|澄南|札幌市南区南38条西10丁目|581-5774|E|☆|S
+㈱日の丸産業社|真駒内|札幌市南区真駒内幸町2丁目|581-4521|E||
+坂東石油㈱|定山渓|札幌市南区定山渓温泉東4丁目|598-2430|E||
+㈱アイックス|五輪通|札幌市南区川沿1条3丁目|572-9649|I|◇|S
+釧路石炭販売㈱|藻岩|札幌市南区川沿6条2丁目|571-7433|E||
+北海道エネルギー㈱|チャレンジ川沿|札幌市南区川沿15条1丁目|572-7271|E|☆|S
+前側石油㈱|澄川|札幌市南区澄川6条4丁目|813-6308|E||
+㈱富士産業|藤野|札幌市南区藤野2条7丁目|591-8441|I||
+栗林石油㈱|藤野中央|札幌市南区藤野3条5丁目|591-0045|E|◇|S
+中和石油㈱|簾舞|札幌市南区簾舞2条5丁目|596-5861|E|◇|S
+北海道エネルギー㈱|三角山|札幌市西区山の手3条11丁目|642-6565|E||
+地崎商事㈱|中央市場|札幌市西区二十四軒1条2丁目|611-3782|E||
+㈱アイックス|二十四軒|札幌市西区二十四軒2条7丁目|631-3951|I||S
+地崎商事㈱|八軒|札幌市西区八軒3条東1丁目|611-0706|E||
+㈱アイックス|八軒|札幌市西区八軒5条東5丁目|729-3939|I||S
+栗林石油㈱|セルフ札幌八軒|札幌市西区八軒6条西9丁目|676-8385|E||S
+北海道エネルギー㈱|新川北|札幌市西区八軒10条東1丁目|707-5571|E||
+北海道エネルギー㈱|発寒南|札幌市西区発寒4条7丁目|661-7892|E|◇|S
+三宝産業㈱|スカイロード発寒|札幌市西区発寒7条11丁目|662-8121|E||
+ユアサ燃料㈱|発寒中央|札幌市西区発寒10条2丁目|667-3321|E||
+河辺石油㈱|新道発寒|札幌市西区発寒13条3丁目|662-5177|I||
+北海道エネルギー㈱|東発寒|札幌市西区発寒14条12丁目|661-1297|E||
+カクイ協和産業㈱|発寒|札幌市西区発寒14条14丁目|664-0543|I|☆|S
+北海道エネルギー㈱|チャレンジ西野3条|札幌市西区西野3条7丁目|669-8900|E||S
+北日本石油㈱|バードタウン西野|札幌市西区西野6条8丁目|665-4065|C||
+北海道エネルギー㈱|手稲前田|札幌市手稲区前田8条10丁目|684-8848|E||
+日東石油㈱|樽川通|札幌市手稲区曙4条1丁目|683-7135|E||
+北日本石油㈱|手稲曙通り|札幌市手稲区曙4条3丁目|682-4070|C||
+北海道エネルギー㈱|チャレンジ手稲インター|札幌市手稲区西宮の沢4条1丁目|661-2333|E|☆|S
+㈱アイックス|新発寒|札幌市手稲区新発寒4条6丁目|699-6625|I||S
+北海道エネルギー㈱|チャレンジ下手稲通|札幌市手稲区新発寒5条6丁目|681-2127|E|☆|S
+北海道エネルギー㈱|手稲星置|札幌市手稲区稲穂1条8丁目|683-0611|E||
+北海道エネルギー㈱|セルフ手稲|札幌市手稲区稲穂3条6丁目|683-0898|E|◇|S
+北海道エネルギー㈱|チャレンジ手稲山口|札幌市手稲区手稲山口492|699-5890|E||
+北海道エネルギー㈱|北広島|北広島市共栄町1-20-4|372-3618|E||
+山田石油㈱|北広島|北広島市共栄町4-18-5|372-3326|I||
+北海道エネルギー㈱|西の里|北広島市西の里361|375-3375|E||
+㈱常盤興産|大曲インター|北広島市大曲幸町2-3-12|377-3711|E||
+北海道エネルギー㈱|チャレンジ大曲|北広島市大曲柏葉3-1-1|377-2355|E||S
+㈱東日本宇佐美|36号線輪厚|北広島市大曲工業団地2-1-1|370-5510|I||
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const RAW=document.getElementById('raw').textContent.trim().split('\n');
+const BR={E:'ENEOS',I:'出光',C:'コスモ',K:'キグナス',M:'無印'};
+const BC={E:'#e8590c',I:'#c8102e',C:'#1d4fb8',K:'#666',M:'#666'};
+const S=RAW.map((l,i)=>{const[co,name,addr,tel,b,mark,self]=l.split('|');
+ const ward=addr.startsWith('北広島')?'北広島市':(addr.match(/札幌市(.+?区)/)||[])[1];
+ return{id:i,co,name:name+' 給油所',addr,tel:'011-'+tel,b,mark,self:self==='S',ward}});
+const WARDS=['すべて','★お気に入り','中央区','北区','東区','白石区','厚別区','豊平区','清田区','南区','西区','手稲区','北広島市'];
+const FILTERS=[['all','ぜんぶ'],['staff','スタッフが入れてくれる'],['self','セルフで使える'],['E','ENEOS'],['I','出光'],['C','コスモ']];
+let ward='すべて',filt='all',q='',here=null,sel=null;
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let fav=new Set(ls.get('gasFav',[]));
+const geo=ls.get('gasGeo1',{});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* 地図 */
+const map=L.map('map',{zoomControl:true}).setView([43.06,141.35],11);
+L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>'}).addTo(map);
+const layer=L.layerGroup().addTo(map);let meMark=null;
+const markers={};
+
+const price=s=>'https://www.google.com/search?q='+encodeURIComponent(BR[s.b]+' '+s.name+' '+(s.ward||'')+' ガソリン 価格');
+const nav=s=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.addr+' '+s.name);
+function km(a,b){const R=6371,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r;const x=Math.sin(dl/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+const dist=s=>here&&geo[s.addr]?km(here,geo[s.addr]):null;
+const fmt=d=>d==null?'':d<1?Math.round(d*1000)+'m':d.toFixed(1)+'km';
+
+function tags(s){let t=`<span class="tag b-${s.b}">${BR[s.b]}</span>`;
+ if(s.mark==='☆')t+='<span class="tag warn">☆ スタッフに入れてもらう時だけ使える</span>';
+ else if(s.mark==='◇')t+='<span class="tag warn">◇ セルフの時は先にスタッフに声かけ</span>';
+ t+=s.self?'<span class="tag">セルフあり</span>':'<span class="tag">スタッフ給油</span>';
+ return t}
+
+function match(s){
+ if(ward==='★お気に入り'&&!fav.has(s.id))return false;
+ if(ward!=='すべて'&&ward!=='★お気に入り'&&s.ward!==ward)return false;
+ if(filt==='staff'&&s.self&&s.mark!=='☆')return false;
+ if(filt==='self'&&(!s.self||s.mark==='☆'))return false;
+ if('EIC'.includes(filt)&&filt.length===1&&s.b!==filt)return false;
+ if(q){const t=(s.name+s.addr+s.co+BR[s.b]+(s.b==='E'?'エネオス':s.b==='I'?'いでみつ アポロ':s.b==='C'?'こすも':'')).toLowerCase().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
+  if(!q.split(/\s+/).every(w=>t.includes(w)))return false}
+ return true}
+
+function render(){
+ let list=S.filter(match);
+ if(here)list.sort((a,b)=>(dist(a)??1e9)-(dist(b)??1e9));
+ const done=Object.keys(geo).length;
+ $('status').textContent=`${list.length}件`+(here?'（近い順）':'')+(pending?`・地図の位置を準備中 ${S.length-pending}/${S.length}`:'');
+ $('list').innerHTML=list.length?list.map(s=>`<div class="card${sel===s.id?' sel':''}" id="c${s.id}">
+  <div class="top"><h2>${esc(s.name)}</h2><span class="dist">${fmt(dist(s))}</span>
+  <button class="fav${fav.has(s.id)?' on':''}" data-f="${s.id}" aria-label="お気に入り">★</button></div>
+  <div class="tags">${tags(s)}</div>
+  <div class="addr">${esc(s.addr)}<br>${esc(s.co)}・${s.tel}</div>
+  <div class="acts"><a class="go" href="${nav(s)}" target="_blank" rel="noopener">🚗 ナビ</a>
+  <a class="tel" href="tel:${s.tel}">📞 電話</a>
+  <a class="tel price" href="${price(s)}" target="_blank" rel="noopener">💴 値段</a>
+  <button class="see" data-s="${s.id}">地図</button></div></div>`).join('')+legend()
+  :`<div class="empty">見つかりませんでした。<br>ことばを短くするか「すべて」にしてみてね</div>`+legend();
+ layer.clearLayers();
+ $('cnt').textContent=`地図に ${list.filter(s=>geo[s.addr]).length} か所`;
+ list.forEach(s=>{const p=geo[s.addr];if(!p)return;
+  const m=L.circleMarker(p,{radius:sel===s.id?11:8,color:'#fff',weight:2,fillColor:BC[s.b],fillOpacity:.95});
+  m.bindPopup(`<div class="pop"><b>${esc(s.name)}</b><br>${esc(BR[s.b])}${s.mark?' '+s.mark:''}<br><small>${esc(s.addr)}</small><br><a href="${nav(s)}" target="_blank" rel="noopener">🚗 ナビ</a></div>`);
+  m.on('click',()=>{sel=s.id;render();$('c'+s.id)?.scrollIntoView({behavior:'smooth',block:'center'})});
+  m.addTo(layer);markers[s.id]=m});
+}
+const legend=()=>`<div class="legend"><b>マークの意味</b><br>☆ … スタッフに給油してもらう時だけ助成券が使えます<br>◇ … セルフで入れる時は、助成券を使う前にスタッフに声をかけてください<br>「セルフあり」… セルフ式（またはスタッフ式と併用）のお店<br><br>一覧は令和8年9月24日現在のものです。行く前に電話で確かめると安心です。</div>`;
+
+/* ボタン */
+$('wards').innerHTML=WARDS.map(w=>`<button data-w="${w}" class="${w===ward?'on':''}">${w}</button>`).join('');
+$('filters').innerHTML=FILTERS.map(([k,v])=>`<button data-k="${k}" class="${k===filt?'on':''}">${v}</button>`).join('');
+$('wards').onclick=e=>{const w=e.target.dataset.w;if(!w)return;ward=w;ls.set('gasWard',w);
+ [...$('wards').children].forEach(b=>b.classList.toggle('on',b.dataset.w===w));render();fit()};
+$('filters').onclick=e=>{const k=e.target.dataset.k;if(!k)return;filt=k;
+ [...$('filters').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));render();fit()};
+let tm;$('q').oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>{q=e.target.value.trim().toLowerCase().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));render();fit()},200)};
+$('list').onclick=e=>{const f=e.target.dataset.f,s=e.target.dataset.s;
+ if(f!=null){const id=+f;fav.has(id)?fav.delete(id):fav.add(id);ls.set('gasFav',[...fav]);render()}
+ if(s!=null){const st=S[+s],p=geo[st.addr];sel=st.id;render();
+  if(p){map.setView(p,16);markers[st.id]?.openPopup();$('map').scrollIntoView({behavior:'smooth'})}
+  else $('status').textContent='この店の位置はまだ準備中です。ナビボタンは使えます。'}};
+$('near').onclick=()=>{
+ if(!navigator.geolocation){$('status').textContent='この端末では現在地が使えません';return}
+ $('status').textContent='現在地を確認中…';
+ navigator.geolocation.getCurrentPosition(p=>{here=[p.coords.latitude,p.coords.longitude];
+  if(meMark)meMark.remove();
+  meMark=L.circleMarker(here,{radius:9,color:'#fff',weight:3,fillColor:'#2a7fff',fillOpacity:1}).addTo(map).bindTooltip('いまここ');
+  map.setView(here,14);render();$('list').scrollTop=0},
+  ()=>{$('status').textContent='現在地が取れませんでした。設定で位置情報をオンにしてね'},{enableHighAccuracy:true,timeout:10000})};
+$('all').onclick=()=>{const pts=S.filter(match).map(s=>geo[s.addr]).filter(Boolean);if(here)pts.push(here);
+ if(pts.length)map.fitBounds(pts,{padding:[24,24]});map.closePopup()};
+$('big').onclick=()=>{document.body.classList.toggle('big');$('big').textContent=document.body.classList.contains('big')?'⤡ 小さく':'⤢ 大きく';setTimeout(()=>map.invalidateSize(),50)};
+function fit(){const pts=S.filter(match).map(s=>geo[s.addr]).filter(Boolean);
+ if(pts.length&&!here)map.fitBounds(pts,{padding:[20,20],maxZoom:15})}
+
+/* 住所から位置を出す（国土地理院の住所検索・一度だけ取得して端末に保存） */
+const need=[...new Set(S.map(s=>s.addr))].filter(a=>!geo[a]);
+let pending=need.length;
+async function one(a){
+ try{const r=await fetch('https://msearch.gsi.go.jp/address-search/AddressSearch?q='+encodeURIComponent(a));
+  const j=await r.json();if(j[0])geo[a]=[j[0].geometry.coordinates[1],j[0].geometry.coordinates[0]]}catch(e){}
+ pending--}
+async function run(){let i=0;const worker=async()=>{while(i<need.length){await one(need[i++]);if(pending%12===0){ls.set('gasGeo1',geo);render()}}};
+ await Promise.all([worker(),worker(),worker()]);ls.set('gasGeo1',geo);render();fit()}
+ward=WARDS.includes(ls.get('gasWard','すべて'))?ls.get('gasWard','すべて'):'すべて';
+[...$('wards').children].forEach(b=>b.classList.toggle('on',b.dataset.w===ward));
+render();fit();if(need.length)run();
+}
+</script>
+</body>
+</html>
