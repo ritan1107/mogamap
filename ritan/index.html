@@ -45,6 +45,11 @@ p{margin:0}
 .sec-h h2{font-size:clamp(17px,2vw,20px);font-weight:700;margin-top:8px;color:var(--tiffany-ink);letter-spacing:.12em}
 .sec-h p{margin:14px auto 0;max-width:36em;color:var(--ink-2);font-size:14.5px}
 .more{display:flex;justify-content:flex-end;margin-top:28px}
+.works-foot{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px 20px}
+.pf-link{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-top:28px;font-size:13.5px;font-weight:700;color:var(--tiffany-ink);text-decoration:none;border-bottom:1px solid var(--tiffany);padding-bottom:3px}
+.pf-link .en{font-family:var(--f-en);font-style:italic;font-weight:500;color:var(--tiffany-deep);font-size:16px}
+.pf-link small{font-size:11px;font-weight:400;color:var(--ink-2)}
+.pf-link:hover{color:var(--tiffany-deep)}
 .more a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--f-en);font-size:18px;letter-spacing:.12em;color:var(--tiffany-ink)}
 .more a::after{content:"";width:44px;height:44px;border-radius:50%;border:1.5px solid var(--tiffany);background:radial-gradient(circle,var(--tiffany) 0 3px,transparent 4px);transition:transform .3s}
 .more a:hover::after{transform:translateX(5px)}
@@ -315,7 +320,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="work"><img src="img/talk3.webp" alt="柴犬の「やっほー！」LINEスタンプ" loading="lazy"><span>スタンプ</span></div>
     <div class="work"><img src="img/talk4.webp" alt="「あなたならできるから」のLINEスタンプ" loading="lazy"><span>スタンプ</span></div>
   </div>
-  <div class="more"><a href="https://ritan1107.github.io/mogamap/hope-bridge/works.html">View more</a></div>
+  <div class="works-foot">
+    <a class="pf-link" href="https://ritan-portfolio.runa8runa.chatgpt.site" target="_blank" rel="noopener"><span class="en">Portfolio</span>りーたんのポートフォリオを見る<small>別のページが開きます</small></a>
+    <div class="more"><a href="https://ritan1107.github.io/mogamap/hope-bridge/works.html">View more</a></div>
+  </div>
 </div></section>
 
 <!-- 料金 -->
@@ -441,7 +449,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="ft-grid">
     <div><a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">H</span><span><b>Hope Bridge Design</b><small>りーたんのアトリエ</small></span></a><p style="margin-top:14px">伝えたい想いを、届く形へ。</p></div>
     <div><h4>Menu</h4><ul><li><a href="#works">制作実績</a></li><li><a href="#voice">お客様の声</a></li><li><a href="#flow">制作の流れ</a></li><li><a href="#price">プラン</a></li><li><a href="#contact">お問い合わせ</a></li></ul></div>
-    <div><h4>Info</h4><ul><li><a href="https://ritan1107.github.io/mogamap/hope-bridge-atelier/privacy.html">プライバシーポリシー</a></li><li><a href="#profile">プロフィール</a></li><li><a href="https://ritan1107.github.io/mogamap/ritan-denshi-meishi/">りーたんの電子名刺</a></li></ul></div>
+    <div><h4>Info</h4><ul><li><a href="https://ritan1107.github.io/mogamap/hope-bridge-atelier/privacy.html">プライバシーポリシー</a></li><li><a href="#profile">プロフィール</a></li><li><a href="https://ritan1107.github.io/mogamap/ritan-denshi-meishi/">りーたんの電子名刺</a></li><li><a href="https://ritan-portfolio.runa8runa.chatgpt.site" target="_blank" rel="noopener">ポートフォリオ</a></li></ul></div>
   </div>
   <p class="copy">© Hope Bridge Design</p>
 </div></footer>
