@@ -131,8 +131,14 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .plan{position:relative;background:var(--white);border:1.5px solid var(--line);border-radius:22px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:14px}
 .plan.rec{border-color:var(--tiffany);box-shadow:0 18px 40px rgba(47,138,130,.15)}
 .plan .badge{position:absolute;top:-13px;right:18px;background:var(--tiffany-deep);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 14px}
+.plan-thumb{margin:-8px -6px 0;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--tiffany-soft);max-width:none}
+.plan-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.plan:hover .plan-thumb img{transform:scale(1.04)}
+.talk{background:#8cabd9;border-radius:14px;padding:10px 10px 12px}
+.talk p{font-size:11.5px;color:#fff;font-weight:700;text-align:center;margin-bottom:8px;letter-spacing:.05em}
+.talk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.talk img{width:100%;aspect-ratio:1;border-radius:8px;object-fit:cover}
 .plan-hd{display:flex;align-items:center;gap:14px}
-.plan-ic{width:62px;height:62px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--tiffany-soft)}
 .plan-hd .name{display:block;font-family:var(--f-en);font-style:italic;font-size:20px;color:var(--tiffany-deep);line-height:1}
 .plan-hd h3{font-size:16.5px;margin-top:4px}
 .price{font-size:32px;font-weight:700;color:var(--tiffany-ink);font-variant-numeric:lining-nums tabular-nums;line-height:1.1;padding:12px 0;border-block:1px solid var(--line);text-align:center}
@@ -297,7 +303,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="svc-grid rv">
     <article class="svc"><div class="svc-img"><img src="img/sv_movie.webp" alt="" loading="lazy"></div><div class="svc-b"><span class="no">01</span><h3>手描き動画制作</h3><p>商品やサービス、仕事への想いを、手描きのイラストが動くストーリーで伝えます。</p></div></article>
     <article class="svc"><div class="svc-img"><img src="img/sv_web.webp" alt="" loading="lazy"></div><div class="svc-b"><span class="no">02</span><h3>ホームページ制作</h3><p>お店や個人事業主さんの魅力を整理して、スマホで見やすいホームページ・LPに。</p></div></article>
-    <article class="svc"><div class="svc-img"><img src="img/sv_sticker.webp" alt="" loading="lazy"></div><div class="svc-b"><span class="no">03</span><h3>LINEスタンプ制作</h3><p>似顔絵やオリジナルキャラクターで、毎日使いたくなるスタンプを。動くスタンプも。</p></div></article>
+    <article class="svc"><div class="svc-img"><img src="img/stamp_set.webp" alt="" loading="lazy"></div><div class="svc-b"><span class="no">03</span><h3>LINEスタンプ制作</h3><p>似顔絵やオリジナルキャラクターで、毎日使いたくなるスタンプを。動くスタンプも。</p></div></article>
     <article class="svc"><div class="svc-img"><img src="img/sv_portrait.webp" alt="" loading="lazy"></div><div class="svc-b"><span class="no">04</span><h3>似顔絵・デザイン</h3><p>SNSアイコン、名刺、チラシ、デジタル名刺まで。手描きの温かみで仕上げます。</p></div></article>
   </div>
   <p class="svc-note">動画編集・デジタル名刺・チラシなども、まとめてご相談いただけます。</p>
@@ -328,19 +334,28 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <div class="sec-h rv"><span class="en">Price</span><h2>プラン・料金のめやす</h2><span class="monitor">ご予算に合わせてご相談できます</span></div>
   <div class="plans rv">
     <article class="plan">
-      <div class="plan-hd"><img class="plan-ic" src="img/sv_sticker.webp" alt="" loading="lazy"><div><span class="name">Light</span><h3>LINEスタンプ・似顔絵</h3></div></div>
+      <div class="plan-thumb"><img src="img/stamp_set.webp" alt="似顔絵LINEスタンプの見本。笑顔の家族やトイプードル、「ありがとう」「OK!」の吹き出し" loading="lazy"></div>
+      <div class="plan-hd"><div><span class="name">Light</span><h3>LINEスタンプ・似顔絵</h3></div></div>
       <p class="price">3,000<small>円〜</small></p>
       <dl class="menu"><div><dt>似顔絵（1名・1枚）</dt><dd>3,000円〜</dd></div><div><dt>LINEスタンプ 8個</dt><dd>16,000円〜<i>税込</i></dd></div><div><dt>動くLINEスタンプ 8個</dt><dd>28,000円〜<i>税込</i></dd></div></dl>
+      <div class="talk"><p>トークに送ると、こんなふうに届きます</p><ul>
+        <li><img src="img/talk1.webp" alt="「配信中」のスタンプ" loading="lazy"></li>
+        <li><img src="img/talk2.webp" alt="「よろしく」のスタンプ" loading="lazy"></li>
+        <li><img src="img/talk3.webp" alt="柴犬の「やっほー！」スタンプ" loading="lazy"></li>
+        <li><img src="img/talk4.webp" alt="「あなたならできるから」のスタンプ" loading="lazy"></li>
+      </ul></div>
       <a class="go" href="https://ritan1107.github.io/mogamap/hope-bridge/price.html">くわしい料金を見る</a>
     </article>
     <article class="plan rec"><span class="badge">いちばん人気</span>
-      <div class="plan-hd"><img class="plan-ic" src="img/sv_movie.webp" alt="" loading="lazy"><div><span class="name">Basic</span><h3>手描き動画</h3></div></div>
+      <div class="plan-thumb"><img src="img/sv_movie.webp" alt="ホワイトボードに手描きしながら撮影している様子" loading="lazy"></div>
+      <div class="plan-hd"><div><span class="name">Basic</span><h3>手描き動画</h3></div></div>
       <p class="price">60,000<small>円〜<i>税別</i></small></p>
       <dl class="menu"><div><dt>60秒まで</dt><dd>60,000円<i>税別</i></dd></div><div><dt>3分の目安</dt><dd>110,000円<i>税別</i></dd></div><div><dt>10分前後</dt><dd>個別見積もり</dd></div></dl>
       <a class="go" href="https://ritan1107.github.io/mogamap/hope-bridge/price.html">プランの違いを見る</a>
     </article>
     <article class="plan">
-      <div class="plan-hd"><img class="plan-ic" src="img/sv_web.webp" alt="" loading="lazy"><div><span class="name">Free</span><h3>ホームページ・自由設計</h3></div></div>
+      <div class="plan-thumb"><img src="img/sv_web.webp" alt="パソコンでホームページを制作している様子" loading="lazy"></div>
+      <div class="plan-hd"><div><span class="name">Free</span><h3>ホームページ・自由設計</h3></div></div>
       <p class="price">50,000<small>円〜</small></p>
       <dl class="menu"><div><dt>ランディングページ</dt><dd>50,000円〜</dd></div><div><dt>ホームページ（〜5ページ）</dt><dd>80,000円〜</dd></div><div><dt>それ以上</dt><dd>お見積もり</dd></div></dl>
       <a class="go" href="#contact">相談してみる</a>
