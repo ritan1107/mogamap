@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hope Bridge Design｜りーたん</title>
+<meta name="description" content="伝えたい想いを、届く形へ。手描き動画・LINEスタンプ・似顔絵・ホームページ制作のHope Bridge Design（りーたん）。">
+<meta property="og:title" content="Hope Bridge Design｜りーたん">
+<meta property="og:description" content="伝えたい想いを、届く形へ。手描き動画・LINEスタンプ・似顔絵・ホームページ制作。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ritan1107.github.io/mogamap/ritan/img/og.jpg">
+<meta name="theme-color" content="#81d8d0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+/* 色：ティファニーブルー × ホワイト × シャンパンゴールド */
+:root{
+  --tiffany:#81d8d0;
+  --tiffany-deep:#2f8a82;
+  --tiffany-ink:#1f5552;
+  --tiffany-soft:#e6f7f5;
+  --tiffany-mist:#f4fbfa;
+  --gold:#b8955a;
+  --blush:#fbeff0;
+  --ink:#243634;
+  --ink-2:#5f716f;
+  --line:#d3ecea;
+  --white:#ffffff;
+  --f-body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-en:"Cormorant Garamond","Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.95;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;line-height:1.5;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(72px,10vw,120px)}
+.sec.mist{background:var(--tiffany-mist)}
+.sec-h{text-align:center;margin-bottom:clamp(36px,5vw,56px)}
+.sec-h .en{display:block;font-family:var(--f-en);font-style:italic;font-size:clamp(34px,5vw,52px);color:var(--tiffany);line-height:1;letter-spacing:.04em}
+.sec-h h2{font-size:clamp(17px,2vw,20px);font-weight:700;margin-top:8px;color:var(--tiffany-ink);letter-spacing:.12em}
+.sec-h p{margin:14px auto 0;max-width:36em;color:var(--ink-2);font-size:14.5px}
+.more{display:flex;justify-content:flex-end;margin-top:28px}
+.more a{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--f-en);font-size:18px;letter-spacing:.12em;color:var(--tiffany-ink)}
+.more a::after{content:"";width:44px;height:44px;border-radius:50%;border:1.5px solid var(--tiffany);background:radial-gradient(circle,var(--tiffany) 0 3px,transparent 4px);transition:transform .3s}
+.more a:hover::after{transform:translateX(5px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 30px;border-radius:999px;background:var(--tiffany-deep);color:#fff;text-decoration:none;font-weight:700;letter-spacing:.08em;box-shadow:0 10px 24px rgba(47,138,130,.22);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--tiffany-ink)}
+.btn.line{background:#06c755;box-shadow:0 10px 24px rgba(6,199,85,.22)}
+.btn.line:hover{background:#05a648}
+.btn.ghost{background:var(--white);color:var(--tiffany-ink);border:1.5px solid var(--tiffany);box-shadow:none}
+
+/* ---------- 上のお知らせ帯・ヘッダー ---------- */
+.topbar{background:var(--tiffany-ink);color:#fff;text-align:center;font-size:12.5px;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px))}
+.topbar a{color:#fff;font-weight:700;text-underline-offset:3px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--white)}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:var(--tiffany);display:grid;place-items:center;color:#fff;font-family:var(--f-en);font-size:20px;font-weight:600;flex:none}
+.logo b{display:block;font-family:var(--f-en);font-size:21px;letter-spacing:.08em;line-height:1.1;color:var(--tiffany-ink)}
+.logo small{display:block;font-size:10.5px;color:var(--ink-2);letter-spacing:.1em}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap}
+.nav a:hover{color:var(--tiffany-deep)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:13px}
+.burger{display:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--tiffany-soft);position:relative;cursor:pointer}
+.burger span{position:absolute;left:13px;right:13px;height:2px;background:var(--tiffany-ink);border-radius:2px;transition:.25s}
+.burger span:nth-child(1){top:17px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:29px}
+.menu-open .burger span:nth-child(1){top:23px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){top:23px;transform:rotate(-45deg)}
+.drawer{display:none}
+@media (max-width:980px){
+  .nav{display:none}.burger{display:block}
+  .drawer{display:grid;position:fixed;inset:calc(68px + env(safe-area-inset-top,0px)) 0 0;z-index:49;background:var(--white);padding:20px max(18px,env(safe-area-inset-right,0px)) 40px max(18px,env(safe-area-inset-left,0px));align-content:start;gap:0;overflow:auto;opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s}
+  .menu-open .drawer{opacity:1;pointer-events:auto;transform:none}
+  .drawer a{display:flex;justify-content:space-between;padding:16px 4px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+  .drawer a span{font-family:var(--f-en);font-style:italic;color:var(--tiffany-deep)}
+  .drawer .btn{margin-top:24px;justify-content:center;border:0}
+}
+
+/* ---------- ヒーロー ---------- */
+.hero{position:relative;overflow:hidden;background:var(--tiffany-soft)}
+.hero picture{display:block;width:100%;height:clamp(420px,calc(100svh - 160px),720px)}
+.hero picture img{width:100%;height:100%;object-fit:cover}
+.hero picture{position:relative}
+.hero-copy{position:relative;z-index:2;text-align:center;margin-top:-34px;padding-bottom:clamp(30px,5vw,50px);padding-inline:max(18px,env(safe-area-inset-left,0px))}
+.hero-copy p.lead{display:inline-block;word-break:auto-phrase;background:rgba(255,255,255,.88);backdrop-filter:blur(4px);border-radius:24px;padding:18px clamp(20px,4vw,40px);font-size:clamp(16px,2.2vw,22px);font-weight:700;line-height:1.9;color:var(--tiffany-ink);letter-spacing:.1em;box-shadow:0 16px 40px rgba(31,85,82,.12)}
+.hero-copy small{display:block;margin-top:10px;font-family:var(--f-en);font-style:italic;font-size:16px;color:var(--tiffany-ink);letter-spacing:.2em}
+.scroll{position:absolute;right:max(20px,4vw);top:clamp(300px,calc(100svh - 230px),620px);z-index:3;writing-mode:vertical-rl;font-family:var(--f-en);font-size:13px;letter-spacing:.3em;color:var(--tiffany-ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.scroll::after{content:"";width:1px;height:56px;background:linear-gradient(var(--tiffany-ink),transparent);animation:sl 2s ease-in-out infinite;transform-origin:top}
+@keyframes sl{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:700px){.scroll{display:none}.hero-copy p.lead{font-size:15.5px}.hero picture img{height:auto;aspect-ratio:3/4}.hero picture{height:auto}}
+
+/* ---------- サービス ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.svc{background:var(--white);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.svc:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(31,85,82,.12)}
+.svc-img{aspect-ratio:4/3;overflow:hidden;background:var(--tiffany-soft);max-width:100%}
+.svc-img img{width:100%;height:100%;object-fit:cover}
+.svc-b{padding:18px 18px 22px;display:grid;gap:6px}
+.svc-b .no{font-family:var(--f-en);font-style:italic;color:var(--gold);font-size:15px}
+.svc-b h3{font-size:17px;color:var(--tiffany-ink)}
+.svc-b p{font-size:13.5px;color:var(--ink-2);line-height:1.8}
+.svc-note{text-align:center;margin-top:22px;font-size:12.5px;color:var(--ink-2)}
+@media (max-width:980px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.svc-grid{grid-template-columns:1fr}.svc{flex-direction:row}.svc-img{width:38%;flex:0 0 38%;aspect-ratio:auto}.svc-b{padding:14px 16px}}
+
+/* ---------- 制作実績 ---------- */
+.works-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.work{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--tiffany-soft);max-width:100%}
+.work img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work:hover img{transform:scale(1.06)}
+.work span{position:absolute;left:8px;bottom:8px;font-size:11px;background:rgba(255,255,255,.92);color:var(--tiffany-ink);border-radius:999px;padding:1px 10px;font-weight:700}
+@media (max-width:860px){.works-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* ---------- 料金 ---------- */
+.monitor{display:inline-block;margin-top:10px;background:var(--blush);color:#b45f6d;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 14px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{position:relative;background:var(--white);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.plan.rec{border-color:var(--tiffany);box-shadow:0 18px 40px rgba(47,138,130,.15)}
+.plan .badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--tiffany-deep);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 14px}
+.plan-img{aspect-ratio:16/10;overflow:hidden;background:var(--tiffany-soft);max-width:100%}
+.plan-img img{width:100%;height:100%;object-fit:cover}
+.plan-b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.plan-b .name{font-family:var(--f-en);font-style:italic;font-size:22px;color:var(--tiffany-deep);line-height:1}
+.plan-b h3{font-size:17px}
+.price{font-size:30px;font-weight:700;color:var(--tiffany-ink);font-variant-numeric:lining-nums tabular-nums;line-height:1.2}
+.price small{font-size:13px;font-weight:500;color:var(--ink-2);margin-left:2px}
+.plan-b ul{margin:4px 0 0;padding-left:1.2em;font-size:13.5px;color:var(--ink-2);line-height:1.8}
+.plan-b .go{margin-top:auto;padding-top:10px;font-size:13.5px;font-weight:700;color:var(--tiffany-deep);text-decoration:none}
+.plan-b .go::after{content:" →"}
+.sub-table{margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--white)}
+.sub-table table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.sub-table th,.sub-table td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.sub-table tr:last-child th,.sub-table tr:last-child td{border-bottom:0}
+.sub-table th{width:34%;background:var(--tiffany-soft);color:var(--tiffany-ink);font-weight:700}
+.sub-table td b{color:var(--tiffany-ink)}
+.price-note{margin-top:14px;font-size:12.5px;color:var(--ink-2);display:grid;gap:2px}
+@media (max-width:860px){.plans{grid-template-columns:1fr}.sub-table th{width:40%}}
+
+/* ---------- 制作事例（お客様の声） ---------- */
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vcard{background:var(--white);border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(31,85,82,.12)}
+.vthumb{position:relative;aspect-ratio:16/9;background:var(--tiffany-soft);overflow:hidden;max-width:100%}
+.vthumb img{width:100%;height:100%;object-fit:cover}
+.vthumb::after{content:"";position:absolute;inset:0;margin:auto;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%232f8a82'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.vbody{padding:16px 18px 20px;display:grid;gap:4px}
+.vbody .tag{font-size:12px;color:var(--gold);font-weight:700}
+.vbody h3{font-size:15.5px}
+.vbody p{font-size:13px;color:var(--ink-2);line-height:1.8}
+.voice-soon{margin-top:26px;border:1.5px dashed var(--tiffany);border-radius:20px;padding:22px;text-align:center;color:var(--ink-2);font-size:14px;background:var(--white)}
+.voice-soon b{display:block;color:var(--tiffany-ink);font-size:15.5px;margin-bottom:4px}
+@media (max-width:860px){.videos{grid-template-columns:1fr}}
+
+/* ---------- 流れ ---------- */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:f}
+.flow li{position:relative;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:26px 22px 22px;counter-increment:f}
+.flow li::before{content:"STEP " counter(f,decimal-leading-zero);display:block;font-family:var(--f-en);font-style:italic;font-size:17px;color:var(--tiffany-deep);letter-spacing:.08em}
+.flow h3{font-size:16.5px;margin:4px 0 6px;color:var(--tiffany-ink)}
+.flow p{font-size:13.5px;color:var(--ink-2);line-height:1.8}
+.flow-cta{text-align:center;margin-top:36px;display:grid;justify-items:center;gap:14px}
+.flow-cta p{max-width:30em;color:var(--ink-2);font-size:14px}
+@media (max-width:860px){.flow{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;position:relative;padding:20px 46px 20px 44px;font-weight:700;font-size:15px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:4px;top:14px;font-family:var(--f-en);font-size:26px;color:var(--tiffany-deep);font-style:italic}
+.faq summary::after{content:"";position:absolute;right:12px;top:26px;width:10px;height:10px;border:solid var(--tiffany-deep);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(-135deg);top:30px}
+.faq .a{position:relative;padding:0 10px 22px 44px;color:var(--ink-2);font-size:14.5px}
+.faq .a::before{content:"A";position:absolute;left:4px;top:-8px;font-family:var(--f-en);font-size:26px;color:var(--gold);font-style:italic}
+
+/* ---------- プロフィール ---------- */
+.profile{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,72px);align-items:center}
+.pf-photo{position:relative;max-width:400px;width:100%;justify-self:center}
+.pf-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 18px 18px;box-shadow:0 24px 50px rgba(31,85,82,.15)}
+.pf-photo::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1.5px solid var(--tiffany);border-radius:200px 200px 18px 18px;z-index:-1}
+.pf-name{font-size:26px;font-weight:700;color:var(--tiffany-ink)}
+.pf-role{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.1em;margin:2px 0 18px}
+.pf-text p{margin-bottom:12px}
+.pf-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.pf-list li{position:relative;padding-left:26px;font-size:14.5px}
+.pf-list li::before{content:"";position:absolute;left:4px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--tiffany)}
+.pf-sub{margin-top:22px;background:var(--tiffany-mist);border-radius:16px;padding:16px 18px;font-size:13.5px}
+.pf-sub b{display:block;color:var(--tiffany-ink);margin-bottom:4px}
+@media (max-width:860px){.profile{grid-template-columns:1fr}.pf-photo{max-width:300px}}
+
+/* ---------- お知らせ ---------- */
+.news{max-width:820px;margin:0 auto;list-style:none;padding:0;border-top:1px solid var(--line)}
+.news li{display:grid;grid-template-columns:auto auto 1fr;gap:6px 16px;align-items:baseline;padding:18px 4px;border-bottom:1px solid var(--line);font-size:14.5px}
+.news time{font-family:var(--f-en);font-size:16px;color:var(--tiffany-deep);font-variant-numeric:tabular-nums}
+.news .tag{font-size:11.5px;background:var(--tiffany-soft);color:var(--tiffany-ink);border-radius:999px;padding:0 12px;font-weight:700}
+@media (max-width:560px){.news li{grid-template-columns:auto 1fr}.news li span:last-child{grid-column:1/-1}}
+
+/* ---------- お問い合わせ ---------- */
+.contact{background:linear-gradient(160deg,var(--tiffany) 0%,#a7e4de 55%,var(--tiffany-soft) 100%)}
+.contact-card{max-width:760px;margin:0 auto;background:var(--white);border-radius:28px;padding:clamp(28px,5vw,52px);text-align:center;display:grid;gap:18px;justify-items:center;box-shadow:0 24px 60px rgba(31,85,82,.15)}
+.contact-card .sec-h{margin-bottom:0}
+.contact-card p{color:var(--ink-2);max-width:32em}
+.types{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.types li{font-size:13px;background:var(--tiffany-soft);color:var(--tiffany-ink);border-radius:999px;padding:4px 14px;font-weight:500}
+.contact-card .small{font-size:12px}
+
+/* ---------- フッター ---------- */
+.ft{background:var(--tiffany-ink);color:#d7efec;padding-block:56px calc(28px + env(safe-area-inset-bottom,0px));font-size:13.5px}
+.ft-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+.ft .logo b{color:#fff}.ft .logo small{color:#b8dcd8}
+.ft h4{font-family:var(--f-en);font-style:italic;font-size:18px;color:var(--tiffany);font-weight:500;margin-bottom:8px}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ft a{text-decoration:none}
+.ft a:hover{text-decoration:underline}
+.copy{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.15);text-align:center;font-size:12px;color:#9fc9c4}
+@media (max-width:760px){.ft-grid{grid-template-columns:1fr}}
+
+/* ---------- ふわっと表示 ---------- */
+.rv{transition:opacity .8s ease,transform .8s ease}
+.js .rv.wait{opacity:0;transform:translateY(24px)}
+</style>
+</head>
+<body>
+
+<div class="topbar">ご相談は無料です。<a href="https://lin.ee/7NSN6RL" target="_blank" rel="noopener">公式LINEでお気軽にどうぞ</a></div>
+
+<header class="hd"><div class="wrap">
+  <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">H</span><span><b>Hope Bridge Design</b><small>りーたんのアトリエ</small></span></a>
+  <nav class="nav" aria-label="メインメニュー">
+    <a href="#service">サービス</a>
+    <a href="#price">プラン</a>
+    <a href="#works">制作実績</a>
+    <a href="#voice">お客様の声</a>
+    <a href="#flow">ご依頼の流れ</a>
+    <a href="#profile">プロフィール</a>
+    <a href="#news">お知らせ</a>
+    <a class="btn" href="#contact">無料相談</a>
+  </nav>
+  <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<nav class="drawer" aria-label="スマートフォンメニュー">
+  <a href="#service">サービス<span>Service</span></a>
+  <a href="#price">プラン<span>Price</span></a>
+  <a href="#works">制作実績<span>Works</span></a>
+  <a href="#voice">お客様の声<span>Voice</span></a>
+  <a href="#flow">ご依頼の流れ<span>Flow</span></a>
+  <a href="#faq">よくある質問<span>FAQ</span></a>
+  <a href="#profile">プロフィール<span>Profile</span></a>
+  <a href="#news">お知らせ<span>News</span></a>
+  <a class="btn line" href="https://lin.ee/7NSN6RL" target="_blank" rel="noopener">LINEで無料相談</a>
+</nav>
+
+<main id="top">
+
+<!-- ヒーロー -->
+<section class="hero">
+  <picture>
+    <source media="(max-width:700px)" srcset="img/h1.webp">
+    <img src="img/hw.webp" alt="Design・Connect・Create。手描きのイラストと人のつながりをテーマにしたメインビジュアル">
+  </picture>
+  <div class="hero-copy">
+    <p class="lead">伝えたい想いを、届く形へ。<br>あなたの「やってみたい」を<br>一緒にカタチにする、パートナーでありたい。</p>
+    <small>Hope Bridge Design</small>
+  </div>
+  <a class="scroll" href="#service">Scroll</a>
+</section>
+
+<!-- サービス -->
+<section class="sec" id="service"><div class="wrap">
+  <div class="sec-h rv"><span class="en">Service</span><h2>サービス</h2><p>伝えたいことはあるけれど、うまく言葉にできない。そんな想いを聞いて、その人らしく伝わる形に変えています。</p></div>
+  <div class="svc-grid rv">
+    <article class="svc"><div class="svc-img"><img src="img/sv_movie.webp" alt="" loading="lazy"></div><div class="svc-b"><span class="no">01</span><h3>手描き動画制作</h3><p>商品やサービス、仕事への想いを、手描きのイラストが動くストーリーで伝えます。</p></div></article>
+    <article class="svc"><div class="svc-img"><img src="img/sv_web.webp" alt="" loading="lazy"></div><div class="svc-b"><span class="no">02</span><h3>ホームページ制作</h3><p>お店や個人事業主さんの魅力を整理して、スマホで見やすいホームページ・LPに。</p></div></article>
+    <article class="svc"><div class="svc-img"><img src="img/sv_sticker.webp" alt="" loading="lazy"></div><div class="svc-b"><span class="no">03</span><h3>LINEスタンプ制作</h3><p>似顔絵やオリジナルキャラクターで、毎日使いたくなるスタンプを。動くスタンプも。</p></div></article>
+    <article class="svc"><div class="svc-img"><img src="img/sv_portrait.webp" alt="" loading="lazy"></div><div class="svc-b"><span class="no">04</span><h3>似顔絵・デザイン</h3><p>SNSアイコン、名刺、チラシ、デジタル名刺まで。手描きの温かみで仕上げます。</p></div></article>
+  </div>
+  <p class="svc-note">動画編集・デジタル名刺・チラシなども、まとめてご相談いただけます。</p>
+</div></section>
+
+<!-- 制作実績 -->
+<section class="sec mist" id="works"><div class="wrap">
+  <div class="sec-h rv"><span class="en">Works</span><h2>制作実績</h2></div>
+  <div class="works-grid rv">
+    <div class="work"><img src="img/po_hope.jpg" alt="Hope Bridge Design紹介動画" loading="lazy"><span>手描き動画</span></div>
+    <div class="work"><img src="img/po_menta.jpg" alt="メンタメ様PR動画" loading="lazy"><span>手描き動画</span></div>
+    <div class="work"><img src="img/il2.webp" alt="似顔絵の制作例" loading="lazy"><span>似顔絵</span></div>
+    <div class="work"><img src="img/s_golf1.webp" alt="LINEスタンプの制作例" loading="lazy"><span>スタンプ</span></div>
+    <div class="work"><img src="img/il1.webp" alt="似顔絵の制作例" loading="lazy"><span>似顔絵</span></div>
+    <div class="work"><img src="img/il3.webp" alt="似顔絵の制作例" loading="lazy"><span>似顔絵</span></div>
+    <div class="work"><img src="img/s_pon1.webp" alt="LINEスタンプの制作例" loading="lazy"><span>スタンプ</span></div>
+    <div class="work"><img src="img/il4.webp" alt="イラストの制作例" loading="lazy"><span>イラスト</span></div>
+    <div class="work"><img src="img/p_family.webp" alt="家族の似顔絵" loading="lazy"><span>似顔絵</span></div>
+    <div class="work"><img src="img/il5.webp" alt="イラストの制作例" loading="lazy"><span>イラスト</span></div>
+    <div class="work"><img src="img/s_ayu3.webp" alt="LINEスタンプの制作例" loading="lazy"><span>スタンプ</span></div>
+    <div class="work"><img src="img/il9.webp" alt="イラストの制作例" loading="lazy"><span>イラスト</span></div>
+  </div>
+  <div class="more"><a href="https://ritan1107.github.io/mogamap/hope-bridge/works.html">View more</a></div>
+</div></section>
+
+<!-- 料金 -->
+<section class="sec" id="price"><div class="wrap">
+  <div class="sec-h rv"><span class="en">Price</span><h2>プラン・料金のめやす</h2><span class="monitor">ご予算に合わせてご相談できます</span></div>
+  <div class="plans rv">
+    <article class="plan"><div class="plan-img"><img src="img/sv_sticker.webp" alt="" loading="lazy"></div><div class="plan-b">
+      <span class="name">Light</span><h3>LINEスタンプ・似顔絵</h3>
+      <p class="price">3,000<small>円〜</small></p>
+      <ul><li>似顔絵（1名・1枚）3,000円〜</li><li>LINEスタンプ 8個 16,000円〜（税込）</li><li>動くLINEスタンプ 8個 28,000円〜（税込）</li></ul>
+      <a class="go" href="https://ritan1107.github.io/mogamap/hope-bridge/price.html">くわしい料金を見る</a></div></article>
+    <article class="plan rec"><span class="badge">いちばん人気</span><div class="plan-img"><img src="img/sv_movie.webp" alt="" loading="lazy"></div><div class="plan-b">
+      <span class="name">Basic</span><h3>手描き動画</h3>
+      <p class="price">60,000<small>円〜（税別）</small></p>
+      <ul><li>60秒まで 60,000円（税別）</li><li>3分の目安 110,000円（税別）</li><li>10分前後 個別見積もり</li></ul>
+      <a class="go" href="https://ritan1107.github.io/mogamap/hope-bridge/price.html">プランの違いを見る</a></div></article>
+    <article class="plan"><div class="plan-img"><img src="img/sv_web.webp" alt="" loading="lazy"></div><div class="plan-b">
+      <span class="name">Free</span><h3>ホームページ・自由設計</h3>
+      <p class="price">50,000<small>円〜</small></p>
+      <ul><li>ランディングページ 50,000円〜</li><li>ホームページ（〜5ページ程度）80,000円〜</li><li>内容・ページ数に合わせてお見積もり</li></ul>
+      <a class="go" href="#contact">相談してみる</a></div></article>
+  </div>
+  <div class="sub-table rv"><table>
+    <tr><th>動画編集</th><td><b>5,000円〜</b>／1本（リール・ショート・YouTube）</td></tr>
+    <tr><th>名刺・チラシ</th><td><b>5,000円〜</b>（名刺）・<b>15,000円〜</b>（A4片面チラシ）※印刷代別</td></tr>
+    <tr><th>デジタル名刺</th><td><b>8,000円〜</b>／1ページ　SNS・HPへのリンクをまとめて</td></tr>
+  </table></div>
+  <div class="price-note"><span>※料金はめやすです。内容・ボリューム・納期によって変わります。お見積りは無料です。</span><span>※手描き動画は税別、LINEスタンプは税込の表示です。</span></div>
+</div></section>
+
+<!-- お客様の声（制作事例） -->
+<section class="sec mist" id="voice"><div class="wrap">
+  <div class="sec-h rv"><span class="en">Voice</span><h2>お客様の声・制作事例</h2></div>
+  <div class="videos rv">
+    <a class="vcard" href="https://youtu.be/MA2l29pnrZQ" target="_blank" rel="noopener"><div class="vthumb"><img src="img/po_hope.jpg" alt="" loading="lazy"></div><div class="vbody"><span class="tag">まずはこちらから</span><h3>りーたんの自己紹介動画</h3><p>Hope Bridge Designと、りーたんのことを短くまとめました。</p></div></a>
+    <a class="vcard" href="https://youtu.be/U2bbl4czfqY" target="_blank" rel="noopener"><div class="vthumb"><img src="img/po_menta.jpg" alt="" loading="lazy"></div><div class="vbody"><span class="tag">手描き動画</span><h3>メンタメ スペンサー様</h3><p>講師・サービス紹介の手描き動画です。</p></div></a>
+    <a class="vcard" href="https://youtu.be/wr1fUoA1WzE" target="_blank" rel="noopener"><div class="vthumb"><img src="img/sv_movie.webp" alt="" loading="lazy"></div><div class="vbody"><span class="tag">手描き動画</span><h3>サンコーポレーション様</h3><p>会社紹介の手描き動画です。</p></div></a>
+  </div>
+  <div class="voice-soon rv"><b>お客様の声は、ただいま準備中です</b>ご依頼いただいた方のご感想を、了承をいただいたものから順にご紹介していきます。</div>
+</div></section>
+
+<!-- 流れ -->
+<section class="sec" id="flow"><div class="wrap">
+  <div class="sec-h rv"><span class="en">Flow</span><h2>ご依頼から制作の流れ</h2></div>
+  <ol class="flow rv">
+    <li><h3>LINEで無料相談</h3><p>伝えたい相手と、伝えたいことを一言だけ。まだ決まっていなくても大丈夫です。</p></li>
+    <li><h3>ヒアリング・お見積り</h3><p>目的やご予算、ご希望をうかがい、作るものと料金をご提案します。</p></li>
+    <li><h3>ご提案・ご確認</h3><p>台本・絵コンテ・デザイン案をお見せして、イメージをすり合わせます。</p></li>
+    <li><h3>制作</h3><p>手描きの温かみを大切に、ひとつずつ形にしていきます。</p></li>
+    <li><h3>納品</h3><p>最終確認のうえ、ご希望の形式でお届けします。</p></li>
+    <li><h3>サポート</h3><p>公開のしかたや、SNSでの使い方などもご相談ください。</p></li>
+  </ol>
+  <div class="flow-cta rv"><p>最初は、伝えたい相手と、伝えたいことを一言だけ。台本や資料がそろっていなくても、そのお話から一緒に考えます。</p><a class="btn line" href="https://lin.ee/7NSN6RL" target="_blank" rel="noopener">無料相談に申し込む</a></div>
+</div></section>
+
+<!-- FAQ -->
+<section class="sec mist" id="faq"><div class="wrap">
+  <div class="sec-h rv"><span class="en">FAQ</span><h2>よくあるご質問</h2></div>
+  <div class="faq rv">
+    <details><summary>何を作ればいいか決まっていなくても相談できますか？</summary><div class="a">はい。「こんなことに興味がある」という段階からで大丈夫です。お話をうかがいながら、一緒に考えます。</div></details>
+    <details><summary>相談にお金はかかりますか？</summary><div class="a">ご相談とお見積りは無料です。公式LINEからお気軽にどうぞ。</div></details>
+    <details><summary>個人でも依頼できますか？</summary><div class="a">はい。個人・法人ともに、基本料金は同じです。</div></details>
+    <details><summary>手描き動画は、どのくらいの長さから作れますか？</summary><div class="a">60秒までの短い動画から、3分の目安、10分前後のストーリーまで対応しています。</div></details>
+    <details><summary>台本や資料がなくても大丈夫ですか？</summary><div class="a">大丈夫です。お話をもとに、台本案や絵コンテをこちらで作ります。</div></details>
+    <details><summary>修正はできますか？</summary><div class="a">絵コンテやラフの段階でしっかり確認していただけます。回数や範囲は、ご依頼内容に合わせて最初にお伝えします。</div></details>
+    <details><summary>ナレーションやBGMも頼めますか？</summary><div class="a">はい。ナレーション、BGM・効果音、字幕などはオプションで追加できます。内容と金額をお伝えしてから作業します。</div></details>
+    <details><summary>いくつかまとめて頼めますか？</summary><div class="a">はい。名刺＋チラシ＋ホームページ＋PR動画のように、雰囲気をそろえてまとめて制作できます。</div></details>
+  </div>
+</div></section>
+
+<!-- プロフィール -->
+<section class="sec" id="profile"><div class="wrap">
+  <div class="sec-h rv"><span class="en">Profile</span><h2>プロフィール</h2></div>
+  <div class="profile">
+    <div class="pf-photo rv"><img src="img/pf.webp" alt="りーたんのイメージ写真" loading="lazy"></div>
+    <div class="pf-text rv">
+      <p class="pf-name">りーたん</p>
+      <p class="pf-role">想いを見つけ、伝わる形に変えるクリエイター</p>
+      <p>Hope Bridge Designの、りーたんです。伝えたいことはあるけれど、うまく言葉にできない方の想いを聞き、Webデザイン・手描き動画・似顔絵・動画編集などを通して、その人らしく伝わる形に変えています。</p>
+      <p>私自身、これまで多くの人に支えてもらった経験があるからこそ、今度は誰かの一歩を応援する側へ。受け取った優しさを次の誰かへつなぐ、希望の架け橋でありたいと考えています。</p>
+      <ul class="pf-list">
+        <li>手描き動画（ホワイトボードアニメーション）制作</li>
+        <li>LINEスタンプ・似顔絵・イラスト制作</li>
+        <li>ホームページ・LP・デジタル名刺制作</li>
+        <li>人と人、仕事とチャンスをつなぐお繋ぎ活動</li>
+      </ul>
+      <div class="pf-sub"><b>大切にしていること</b>制作して終わりではなく、「誰に、何を、どう届けたいのか」まで一緒に整理すること。</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- お知らせ -->
+<section class="sec mist" id="news"><div class="wrap">
+  <div class="sec-h rv"><span class="en">News</span><h2>お知らせ</h2></div>
+  <ul class="news rv">
+    <li><time datetime="2026-12-18">2026.12.18</time><span class="tag">お知らせ</span><span>ホームページを新しくしました。</span></li>
+    <li><time datetime="2026-12-02">2026.12.02</time><span class="tag">料金</span><span>手描き動画の料金表を新しくしました（60秒まで・3分の目安・10分前後）。</span></li>
+    <li><time datetime="2026-10-29">2026.10.29</time><span class="tag">料金</span><span>LINEスタンプ・動くLINEスタンプの料金表を更新しました。</span></li>
+  </ul>
+</div></section>
+
+<!-- お問い合わせ -->
+<section class="sec contact" id="contact"><div class="wrap">
+  <div class="contact-card rv">
+    <div class="sec-h"><span class="en">Contact</span><h2>お問い合わせ・無料相談</h2></div>
+    <p>ご相談は公式LINEで受け付けています。「何を頼めばいいか分からない」からでも大丈夫です。</p>
+    <ul class="types"><li>手描き動画</li><li>ホームページ・LP</li><li>LINEスタンプ</li><li>似顔絵・デザイン</li><li>その他のご相談</li></ul>
+    <a class="btn line" href="https://lin.ee/7NSN6RL" target="_blank" rel="noopener">公式LINEで無料相談する</a>
+    <p class="small">ボタンを押すとLINEが開きます。友だち追加のあと、メッセージをお送りください。</p>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft-grid">
+    <div><a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">H</span><span><b>Hope Bridge Design</b><small>りーたんのアトリエ</small></span></a><p style="margin-top:14px">伝えたい想いを、届く形へ。</p></div>
+    <div><h4>Menu</h4><ul><li><a href="#works">制作実績</a></li><li><a href="#voice">お客様の声</a></li><li><a href="#flow">制作の流れ</a></li><li><a href="#price">プラン</a></li><li><a href="#contact">お問い合わせ</a></li></ul></div>
+    <div><h4>Info</h4><ul><li><a href="https://ritan1107.github.io/mogamap/hope-bridge-atelier/privacy.html">プライバシーポリシー</a></li><li><a href="#profile">プロフィール</a></li><li><a href="https://ritan1107.github.io/mogamap/ritan-denshi-meishi/">りーたんの電子名刺</a></li></ul></div>
+  </div>
+  <p class="copy">© Hope Bridge Design</p>
+</div></footer>
+
+<script>
+document.documentElement.classList.add("js");
+const burger=document.getElementById("burger");
+burger.addEventListener("click",()=>{const o=document.body.classList.toggle("menu-open");burger.setAttribute("aria-expanded",o)});
+document.querySelectorAll(".drawer a").forEach(a=>a.addEventListener("click",()=>{document.body.classList.remove("menu-open");burger.setAttribute("aria-expanded","false")}));
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("wait");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add("wait");io.observe(el)}});
+}
+</script>
+</body>
+</html>
