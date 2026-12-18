@@ -128,19 +128,25 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* ---------- 料金 ---------- */
 .monitor{display:inline-block;margin-top:10px;background:var(--blush);color:#b45f6d;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 14px}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
-.plan{position:relative;background:var(--white);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.plan{position:relative;background:var(--white);border:1.5px solid var(--line);border-radius:22px;padding:24px 22px 22px;display:flex;flex-direction:column;gap:14px}
 .plan.rec{border-color:var(--tiffany);box-shadow:0 18px 40px rgba(47,138,130,.15)}
-.plan .badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--tiffany-deep);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 14px}
-.plan-img{aspect-ratio:16/10;overflow:hidden;background:var(--tiffany-soft);max-width:100%}
-.plan-img img{width:100%;height:100%;object-fit:cover}
-.plan-b{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.plan-b .name{font-family:var(--f-en);font-style:italic;font-size:22px;color:var(--tiffany-deep);line-height:1}
-.plan-b h3{font-size:17px}
-.price{font-size:30px;font-weight:700;color:var(--tiffany-ink);font-variant-numeric:lining-nums tabular-nums;line-height:1.2}
-.price small{font-size:13px;font-weight:500;color:var(--ink-2);margin-left:2px}
-.plan-b ul{margin:4px 0 0;padding-left:1.2em;font-size:13.5px;color:var(--ink-2);line-height:1.8}
-.plan-b .go{margin-top:auto;padding-top:10px;font-size:13.5px;font-weight:700;color:var(--tiffany-deep);text-decoration:none}
-.plan-b .go::after{content:" →"}
+.plan .badge{position:absolute;top:-13px;right:18px;background:var(--tiffany-deep);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:2px 14px}
+.plan-hd{display:flex;align-items:center;gap:14px}
+.plan-ic{width:62px;height:62px;flex:none;border-radius:50%;object-fit:cover;border:3px solid var(--tiffany-soft)}
+.plan-hd .name{display:block;font-family:var(--f-en);font-style:italic;font-size:20px;color:var(--tiffany-deep);line-height:1}
+.plan-hd h3{font-size:16.5px;margin-top:4px}
+.price{font-size:32px;font-weight:700;color:var(--tiffany-ink);font-variant-numeric:lining-nums tabular-nums;line-height:1.1;padding:12px 0;border-block:1px solid var(--line);text-align:center}
+.price small{font-size:13px;font-weight:500;color:var(--ink-2);margin-left:3px}
+.plan i{font-style:normal;font-size:10.5px;font-weight:700;color:var(--tiffany-deep);background:var(--tiffany-soft);border-radius:4px;padding:0 5px;margin-left:5px;vertical-align:2px}
+.menu{margin:0;display:grid;gap:8px;font-size:13.5px}
+.menu div{display:flex;align-items:baseline;gap:8px}
+.menu dt{color:var(--ink-2)}
+.menu div::after{content:"";order:1;flex:1;border-bottom:1px dotted #b9dcd8;min-width:12px}
+.menu dd{order:2;margin:0;font-weight:700;color:var(--tiffany-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan .go{margin-top:auto;display:flex;justify-content:center;align-items:center;min-height:44px;border-radius:999px;border:1.5px solid var(--tiffany);font-size:13.5px;font-weight:700;color:var(--tiffany-deep);text-decoration:none;transition:.2s}
+.plan .go:hover{background:var(--tiffany-soft)}
+.plan.rec .go{background:var(--tiffany-deep);border-color:var(--tiffany-deep);color:#fff}
+.plan .go::after{content:" →";margin-left:4px}
 .sub-table{margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--white)}
 .sub-table table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .sub-table th,.sub-table td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -148,7 +154,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .sub-table th{width:34%;background:var(--tiffany-soft);color:var(--tiffany-ink);font-weight:700}
 .sub-table td b{color:var(--tiffany-ink)}
 .price-note{margin-top:14px;font-size:12.5px;color:var(--ink-2);display:grid;gap:2px}
-@media (max-width:860px){.plans{grid-template-columns:1fr}.sub-table th{width:40%}}
+@media (max-width:860px){.plans{grid-template-columns:1fr;gap:26px;max-width:520px;margin-inline:auto}.sub-table th{width:40%}}
+@media (max-width:560px){.sub-table th,.sub-table td{display:block;width:auto}.sub-table th{border-bottom:0;padding:10px 16px 4px}.sub-table td{padding:6px 16px 14px;font-size:13.5px}}
+@media (max-width:420px){.plan{padding:22px 18px 20px}.menu{font-size:13px}.price{font-size:28px}}
 
 /* ---------- 制作事例（お客様の声） ---------- */
 .videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -319,21 +327,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="sec" id="price"><div class="wrap">
   <div class="sec-h rv"><span class="en">Price</span><h2>プラン・料金のめやす</h2><span class="monitor">ご予算に合わせてご相談できます</span></div>
   <div class="plans rv">
-    <article class="plan"><div class="plan-img"><img src="img/sv_sticker.webp" alt="" loading="lazy"></div><div class="plan-b">
-      <span class="name">Light</span><h3>LINEスタンプ・似顔絵</h3>
+    <article class="plan">
+      <div class="plan-hd"><img class="plan-ic" src="img/sv_sticker.webp" alt="" loading="lazy"><div><span class="name">Light</span><h3>LINEスタンプ・似顔絵</h3></div></div>
       <p class="price">3,000<small>円〜</small></p>
-      <ul><li>似顔絵（1名・1枚）3,000円〜</li><li>LINEスタンプ 8個 16,000円〜（税込）</li><li>動くLINEスタンプ 8個 28,000円〜（税込）</li></ul>
-      <a class="go" href="https://ritan1107.github.io/mogamap/hope-bridge/price.html">くわしい料金を見る</a></div></article>
-    <article class="plan rec"><span class="badge">いちばん人気</span><div class="plan-img"><img src="img/sv_movie.webp" alt="" loading="lazy"></div><div class="plan-b">
-      <span class="name">Basic</span><h3>手描き動画</h3>
-      <p class="price">60,000<small>円〜（税別）</small></p>
-      <ul><li>60秒まで 60,000円（税別）</li><li>3分の目安 110,000円（税別）</li><li>10分前後 個別見積もり</li></ul>
-      <a class="go" href="https://ritan1107.github.io/mogamap/hope-bridge/price.html">プランの違いを見る</a></div></article>
-    <article class="plan"><div class="plan-img"><img src="img/sv_web.webp" alt="" loading="lazy"></div><div class="plan-b">
-      <span class="name">Free</span><h3>ホームページ・自由設計</h3>
+      <dl class="menu"><div><dt>似顔絵（1名・1枚）</dt><dd>3,000円〜</dd></div><div><dt>LINEスタンプ 8個</dt><dd>16,000円〜<i>税込</i></dd></div><div><dt>動くLINEスタンプ 8個</dt><dd>28,000円〜<i>税込</i></dd></div></dl>
+      <a class="go" href="https://ritan1107.github.io/mogamap/hope-bridge/price.html">くわしい料金を見る</a>
+    </article>
+    <article class="plan rec"><span class="badge">いちばん人気</span>
+      <div class="plan-hd"><img class="plan-ic" src="img/sv_movie.webp" alt="" loading="lazy"><div><span class="name">Basic</span><h3>手描き動画</h3></div></div>
+      <p class="price">60,000<small>円〜<i>税別</i></small></p>
+      <dl class="menu"><div><dt>60秒まで</dt><dd>60,000円<i>税別</i></dd></div><div><dt>3分の目安</dt><dd>110,000円<i>税別</i></dd></div><div><dt>10分前後</dt><dd>個別見積もり</dd></div></dl>
+      <a class="go" href="https://ritan1107.github.io/mogamap/hope-bridge/price.html">プランの違いを見る</a>
+    </article>
+    <article class="plan">
+      <div class="plan-hd"><img class="plan-ic" src="img/sv_web.webp" alt="" loading="lazy"><div><span class="name">Free</span><h3>ホームページ・自由設計</h3></div></div>
       <p class="price">50,000<small>円〜</small></p>
-      <ul><li>ランディングページ 50,000円〜</li><li>ホームページ（〜5ページ程度）80,000円〜</li><li>内容・ページ数に合わせてお見積もり</li></ul>
-      <a class="go" href="#contact">相談してみる</a></div></article>
+      <dl class="menu"><div><dt>ランディングページ</dt><dd>50,000円〜</dd></div><div><dt>ホームページ（〜5ページ）</dt><dd>80,000円〜</dd></div><div><dt>それ以上</dt><dd>お見積もり</dd></div></dl>
+      <a class="go" href="#contact">相談してみる</a>
+    </article>
   </div>
   <div class="sub-table rv"><table>
     <tr><th>動画編集</th><td><b>5,000円〜</b>／1本（リール・ショート・YouTube）</td></tr>
