@@ -307,7 +307,8 @@ const $=id=>document.getElementById(id);
 const map=L.map('map',{zoomControl:true}).setView([43.06,141.35],11);
 L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',{maxZoom:18,attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>'}).addTo(map);
 const layer=L.markerClusterGroup({maxClusterRadius:50,disableClusteringAtZoom:15,showCoverageOnHover:false,spiderfyOnMaxZoom:true,
- iconCreateFunction:c=>{const n=c.getChildCount(),z=n<10?34:n<50?42:50;return L.divIcon({className:'',html:`<span class="clu">${n}</span>`,iconSize:[z,z]})}}).addTo(map);let meMark=null;
+ iconCreateFunction:c=>{const n=c.getChildCount(),z=n<10?34:n<50?42:50;return L.divIcon({className:'',html:`<span class="clu">${n}</span>`,iconSize:[z,z]})}}).addTo(map);
+const pickLayer=L.layerGroup().addTo(map);let meMark=null;
 const markers={};
 
 const price=s=>'https://www.google.com/search?q='+encodeURIComponent(BR[s.b]+' '+s.name+' '+(s.ward||'')+' ガソリン 価格');
@@ -353,7 +354,7 @@ function render(){
   <a class="tel price" href="${price(s)}" target="_blank" rel="noopener">💴 値段</a>
   <button class="see" data-s="${s.id}">地図</button></div></div>`).join('')+legend()
   :`<div class="empty">見つかりませんでした。<br>ことばを短くするか「すべて」にしてみてね</div>`+legend();
- layer.clearLayers();
+ layer.clearLayers();pickLayer.clearLayers();
  $('cnt').textContent=`地図に ${list.filter(s=>geo[s.addr]).length} か所`;
  list.forEach(s=>{const p=geo[s.addr];if(!p)return;
   const big=sel===s.id||s.pick,z=big?30:22;
@@ -361,7 +362,7 @@ function render(){
   m.bindPopup(`<div class="pop"><b>${esc(s.name)}</b><br>${esc(BR[s.b])}${s.mark?' '+s.mark:''}<br><small>${esc(s.addr)}</small><br><a href="${nav(s)}" target="_blank" rel="noopener">🚗 ナビ</a></div>`);
   if(pv(s)!=null)m.bindTooltip(pv(s)+'円',{permanent:true,direction:'right',className:'ptip',offset:[10,0]});
   m.on('click',()=>{sel=s.id;document.querySelectorAll('.card.sel').forEach(c=>c.classList.remove('sel'));const c=$('c'+s.id);if(c){c.classList.add('sel')}});
-  m.addTo(layer);markers[s.id]=m});
+  m.addTo(s.pick?pickLayer:layer);markers[s.id]=m});
 }
 function priceBox(s,low){
  if(editing===s.id)return `<div class="ped">レギュラー <input id="pi" type="number" inputmode="decimal" step="0.1" min="50" max="400" value="${pv(s)??''}" placeholder="例 168"> 円/L
@@ -388,7 +389,7 @@ $('list').onclick=e=>{const ds=e.target.dataset,f=ds.f,s=ds.s;
   const t=new Date();pr[ds.sv]={p:Math.round(v*10)/10,d:`${t.getMonth()+1}/${t.getDate()}`};ls.set('gasPrice',pr);editing=null;render();return}
  if(f!=null){const id=+f;fav.has(id)?fav.delete(id):fav.add(id);ls.set('gasFav',[...fav]);render()}
  if(s!=null){const st=S[+s],p=geo[st.addr];sel=st.id;render();
-  if(p){$('map').scrollIntoView({behavior:'smooth'});const mk=markers[st.id];mk?layer.zoomToShowLayer(mk,()=>{map.setView(p,Math.max(map.getZoom(),16));mk.openPopup()}):map.setView(p,16)}
+  if(p){$('map').scrollIntoView({behavior:'smooth'});const mk=markers[st.id];mk&&!st.pick?layer.zoomToShowLayer(mk,()=>{map.setView(p,Math.max(map.getZoom(),16));mk.openPopup()}):(map.setView(p,16),mk?.openPopup())}
   else $('status').textContent='この店の位置はまだ準備中です。ナビボタンは使えます。'}};
 function setSort(k){sort=k;$('sNear').classList.toggle('on',k==='near');$('sCheap').classList.toggle('on',k==='cheap');ls.set('gasSort',k)}
 $('sCheap').onclick=()=>{setSort(sort==='cheap'?'':'cheap');if(sort==='cheap'&&!here)locate(false);render();$('list').scrollTop=0};
