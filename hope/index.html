@@ -82,20 +82,20 @@ header nav>*:last-child{border:0}nav a:hover,nav button:hover{color:var(--leaf)}
 .stage .br{position:absolute;left:50%;bottom:0;width:max(100%,1280px);height:230px;translate:-50% 0}
 .stage h1{position:absolute;margin:0;left:calc(50% + 110px);top:38px;writing-mode:vertical-rl;white-space:nowrap;font:700 47px/1.6 var(--mincho);letter-spacing:.04em}.stage h1 span{display:block}.stage h1 span+span{padding-top:1.5em}
 .hero .lead{background:var(--ink);color:#fff;text-align:center;padding:20px 16px;font-weight:700;line-height:1.7}.lead span{display:inline-block}
-.belt{height:250px;overflow:hidden}.track{height:250px}.track svg{height:240px;width:286px;margin:0 6px}.track img{width:128px;height:128px;margin:0 26px}
-#pause{right:12px;bottom:12px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center}#pause::before{content:"";width:12px;height:14px;border:solid var(--ink);border-width:0 4px}#pause.off::before{width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
+.belt{height:auto;overflow:hidden;padding-top:26px;border-bottom:2px solid var(--ink)}.track{height:max(250px,13vw);animation-duration:120s}.pane{position:relative;height:100%;aspect-ratio:2584/300;flex:none}.track .pane>*{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:fill;display:block}.pane video{opacity:0}.pane video.ok{opacity:1}
+#pause{right:12px;bottom:-22px;z-index:2;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center}#pause::before{content:"";width:12px;height:14px;border:solid var(--ink);border-width:0 4px}#pause.off::before{width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
 .words h2{writing-mode:vertical-rl;font:700 clamp(23px,2.6vw,29px)/2 var(--mincho);letter-spacing:.14em}
 @media(max-width:700px){
  .stage{height:432px}.stage .sun{left:-46px;top:78px;width:290px;height:290px}.stage .me1{left:12px;bottom:62px;width:214px}
  .stage .br{width:760px;height:137px}.stage h1{left:auto;right:18px;top:20px;font-size:37px;line-height:1.45}.stage h1 span+span{padding-top:1.2em}
- .hero .lead{padding:14px 12px;font-size:15px}.belt,.track{height:200px}.track svg{height:190px;width:226px}.track img{width:104px;height:104px;margin:0 18px}#pause{bottom:10px}
+ .hero .lead{padding:14px 12px;font-size:15px}.belt{padding-top:18px}.track{height:200px}
  .team p,.feat article p:last-child,.kinds p{text-align:left;text-wrap:wrap}.team p br{display:none}
 }
 </style>
 <div class="hero">
  <div class="stage"><div class="sun"></div><img class="me1" src="img/girl.webp" alt="橋の上で両手を広げるりーたんのイラスト" width="460" height="543" fetchpriority="high"><svg class="br" id="arch" viewBox="0 0 1280 230" preserveAspectRatio="none" aria-hidden="true"></svg><h1><span>伝えたい想いを、</span><span>届く形へ。</span></h1></div>
  <p class="lead"><span>手描き動画、LINEスタンプ、</span><span>似顔絵、ホームページを</span><span>つくっています</span></p>
- <div class="belt"><div class="track art" id="track" role="img" aria-label="手描き動画の撮影、スタンプ制作、ホームページの打ち合わせ、マルシェ、橋の上で握手するふたりのイラストと、制作したLINEスタンプ"></div></div>
+ <div class="belt"><div class="track" id="track" role="img" aria-label="ホームページ制作、似顔絵、LINEスタンプ制作、マルシェ、名刺交換、握手の6つの場面を描いた線画アニメーション"><div class="pane"></div><div class="pane"></div></div></div>
  <button id="pause" aria-label="流れる絵を止める"></button>
 </div>
 <div class="words wrap">
@@ -289,25 +289,6 @@ const plant=(s=1)=>`<g transform="scale(${s})">`+el('M0-20C-22-34-20-52-13-58C-3
 const stool=(x,y)=>at(x,y,0,el('M0-24V-6M-11 0L0-6L11 0M0-6V3')+`<ellipse pathLength="1" cx="0" cy="-26" rx="15" ry="6" fill="${K}" stroke="${K}"/>`);
 const bell=(x,y,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">`+el('M0-7V-4','none',1.6)+el('M-3-4Q0-7 3-4C8 1 6 6 9 10Q5 8 3 11Q0 8-3 11Q-5 8-9 10C-6 6-8 1-3-4Z',W,1.6)+'</g>';
 
-const board=(x,y,z,g)=>{const[a,b]=pt(x,y,z);return `<g transform="matrix(.87 -.5 0 1 ${a} ${b})">${g}</g>`};
-const film=()=>ln([[30,20,0],[30,20,112]],4)+ln([[30,140,0],[30,140,112]],4)+poly([[30,14,38],[30,146,38],[30,146,120],[30,14,120]])+
- board(30,146,120,el('M22 44C4 30 10 14 22 24C34 14 40 30 22 44Z',Y)+ci(70,34,13)+el('M65 32v2M75 32v2M64 39q6 6 12 0')+el('M96 56q14-24 34 0M96 56h34','none',2.4,G)+el('M20 62h52'))+
- P(66,92,{f:-1,hair:'bob',top:L,leg:K,arm:[[14,2],[26,-10]]})+
- at(170,72,0,el('M0-52L-18 0M0-52L18 4M0-52V8','none',3)+el('M-16-74H12V-52H-16ZM-16-68L-28-73V-53L-16-58Z',K)+ci(4,-80,6))+P(200,96,{f:-1,hair:'short',top:Y,arm:[[9,14],[20,4]]})+at(70,196,0,plant(.85));
-const draw=()=>box(20,60,0,130,50,40,W,W,L)+poly([[60,68,41],[118,68,41],[118,102,41],[60,102,41]],K)+at(88,84,42,ci(0,-1,7,Y,1.2)+el('M-3-2v1M3-2v1M-3 2q3 2 6 0','none',1.2))+box(24,66,40,20,14,16,Y,Y,Y)+at(34,73,57,el('M-4 0L-7-16M0 0V-20M4 0L8-15','none',2.4))+
- stool(60,150)+P(60,150,{sit:1,f:1,hair:'bun',top:G,leg:K,arm:[[8,12],[22,0]]})+
- at(160,30,70,el('M-26-24H26V16H6L0 26L-6 16H-26Z',W)+el('M0 8C-18-4-12-18 0-10C12-18 18-4 0 8Z',G))+at(196,120,0,plant(1));
-const web=()=>box(26,14,0,118,40,40,W,W,L)+box(44,22,40,66,6,44,W,W,W)+poly([[48,28.300,76],[106,28.300,76],[106,28.300,81],[48,28.300,81]],G,1)+poly([[48,28.300,54],[106,28.300,54],[106,28.300,73],[48,28.300,73]],Y,1)+[48,69,90].map(x=>poly([[x,28.3,44],[x+16,28.3,44],[x+16,28.3,51],[x,28.3,51]],L,1)).join('')+
- stool(60,92)+P(60,92,{sit:1,hair:'bob',top:G,leg:K,arm:[[4,15],[20,12]]})+stool(150,92)+P(150,92,{f:-1,sit:1,glass:1,top:Y,leg:K,arm:[[5,18],[17,26]]})+box(84,150,0,60,40,18,W,L,L)+at(112,168,18,el('M-18-4L0-12L16-4L-2 5Z',W)+el('M-9-4L5-7')+el('M18-10H28L26-1H20Z',Y));
-const stall=()=>ln([[40,40,0],[40,40,120]],3)+ln([[40,170,0],[40,170,120]],3)+P(62,84,{hair:'bun',top:L,arm:[[6,16],[18,14]]})+P(62,140,{hair:'cap',top:Y,arm:[[6,16],[18,14]]})+box(76,34,0,30,142,42,W,W,L)+
- [50,76,102].map((y,i)=>box(82,y,42,16,16,10,[Y,G,K][i],[Y,G,K][i],W)).join('')+at(92,146,42,plant(.45))+ln([[112,40,0],[112,40,104]],3)+ln([[112,176,0],[112,176,104]],3)+
- [0,1,2,3,4,5].map(i=>poly([[34,34+i*24,132],[34,58+i*24,132],[120,58+i*24,104],[120,34+i*24,104]],i%2?W:G)+poly([[120,34+i*24,104],[120,58+i*24,104],[120,58+i*24,94],[120,34+i*24,94]],i%2?W:G)).join('')+
- P(176,84,{f:-1,hair:'bob',top:K,arm:[[10,14],[21,18]]})+at(190,102,0,man({f:-1,kid:.66,hair:'short',top:Y,leg:K,arm:[[8,4],[16,-10]]}));
-const shake=()=>el('M20 250Q200 90 380 250L352 250Q200 128 48 250Z',L,2)+el('M48 250Q200 128 352 250','none',2)+[70,115,160,200,240,285,330].map(x=>{const t=(x-20)/360,y=250*(1-t)**2+180*t*(1-t)+250*t*t;return el(`M${x} ${y}v-30`,'none',2.4)}).join('')+
- `<g transform="translate(166 172)">${man({hair:'bob',top:G,leg:K,arm:[[12,14],[29,15]]})}</g><g transform="translate(234 172)">${man({f:-1,hair:'short',top:Y,arm:[[12,14],[29,15]]})}</g>`+el('M200 62C184 50 188 36 200 44C212 36 216 50 200 62Z',G)+el('M20 220Q200 60 380 220','none',3)+el('M10 272q20-9 40 0t40 0t40 0M190 276q20-9 40 0t40 0t40 0M90 290q20-9 40 0t40 0','none',2,G);
-const SC=[film(),draw(),web(),stall(),shake()],ST=['s_ayu2','s_golf1','s_men3','s_ayu3','s_men1'];
-const strip=SC.map((s,i)=>`<svg viewBox="0 -32 400 336" aria-hidden="true">${s}</svg><img src="img/${ST[i]}.webp" alt="" width="150" height="150">`).join('');
-$('#track').innerHTML=strip+strip;
 const ar=(x,a,k)=>{const t=x/1280;return a*(1-t)**2+2*k*t*(1-t)+a*t*t};
 $('#arch').innerHTML=el('M-10 190Q640 34 1290 190V240H-10Z','#dbe9ea',2.6)+el('M130 240Q640 96 1150 240Z','#eaf1f1',2.6)+Array.from({length:14},(_,i)=>50+i*91).map(x=>el(`M${x} ${ar(x,190,34)}V${ar(x,136,-20)}`,'none',5)).join('')+el('M-10 136Q640-20 1290 136','none',7)+el('M-10 164Q640 8 1290 164','none',3);
 $('#bridge').innerHTML=el('M0 216H960','none',2)+el('M90 216Q480 20 870 216L820 216Q480 62 140 216Z',L,2.4)+[160,260,370,480,590,700,800].map(x=>{const t=(x-90)/780,y=216*(1-t)**2+40*t*(1-t)+216*t*t;return el(`M${x} ${y}v-34`,'none',2.6)}).join('')+
@@ -336,7 +317,7 @@ $('#tiles').innerHTML=DEP.map((x,i)=>`<button data-d="dep${i}"><img src="img/${x
 $('#newsList').innerHTML=NEWS.map((x,i)=>`<li><button data-d="n${i}"><time>${x[0]}</time>${x[1]}</button></li>`).join('');
 $('#faces').innerHTML=FACE.map(x=>`<img src="img/${x[0]}.webp" alt="似顔絵「${x[1]}」" width="230" height="230" loading="lazy">`).join('');
 $('#stamps').innerHTML=STAMP.map(x=>`<img src="img/${x}.webp" alt="LINEスタンプの作品" width="170" height="170" loading="lazy">`).join('');
-$('#anims').innerHTML=ANIM.map(x=>`<video src="img/an${x}.mp4#t=0.1" muted loop playsinline preload="metadata" width="170" height="170" aria-label="動くLINEスタンプの作品"></video>`).join('');
+$('#anims').innerHTML=ANIM.map(x=>`<video src="img/an${x}.mp4#t=0.1" data-w="img/an${x}.webp" muted loop playsinline preload="metadata" width="170" height="170" aria-label="動くLINEスタンプの作品"></video>`).join('');
 $('#hours').innerHTML=PRICE.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 
 /* ---------- 動き ---------- */
@@ -345,11 +326,17 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)
  if(b||e.target.closest('#nav a')){$('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}});
 $('#dx').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 $('#burger').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
-$('#pause').onclick=e=>{const s=$('#track').classList.toggle('stop');e.currentTarget.classList.toggle('off',s);e.currentTarget.setAttribute('aria-label',s?'流れる絵を動かす':'流れる絵を止める')};
+/* 流れる線画：ふだんは動画。低電力モードなどで再生できない時だけ、動く画像に切りかえる */
+const STILL='img/scenes.webp',MOVE='img/scenes-anim.webp',panes=$$('.pane');let asImg=false,off=false;
+panes.forEach(p=>{p.innerHTML=`<img src="${STILL}" alt="">`;if(still)return;
+ const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.src='img/scenes.mp4';v.onplaying=()=>v.classList.add('ok');p.append(v);
+ v.play().catch(e=>{if(e.name!=='AbortError'){asImg=true;v.remove();p.firstChild.src=off?STILL:MOVE}})});
+$('#pause').onclick=e=>{off=!off;$('#track').classList.toggle('stop',off);e.currentTarget.classList.toggle('off',off);e.currentTarget.setAttribute('aria-label',off?'流れる絵を動かす':'流れる絵を止める');
+ panes.forEach(p=>{const v=p.querySelector('video');if(v)off?v.pause():v.play().catch(()=>{});else if(asImg)p.firstChild.src=off?STILL:MOVE})};
 if(still)$('#pause').hidden=true;
 /* YouTubeは押すまで読み込まない（通信量の節約） */
 $$('.film').forEach(f=>f.querySelector('button').onclick=()=>{f.classList.add('on');f.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.y}?autoplay=1&playsinline=1" title="${f.querySelector('p').textContent}" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>`)});
-const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!still)e.target.play().catch(()=>{});else e.target.pause()}));$$('#anims video').forEach(v=>{seen.observe(v);if(still){v.controls=true}});
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!still)e.target.play().catch(er=>{if(er.name==='AbortError')return;const m=new Image(170,170);m.src=e.target.dataset.w;m.alt='動くLINEスタンプの作品';seen.unobserve(e.target);e.target.replaceWith(m)});else e.target.pause()}));$$('#anims video').forEach(v=>{seen.observe(v);if(still){v.controls=true}});
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#url').textContent);b.textContent='コピーしました'}catch{b.textContent='URLを長押ししてください'}setTimeout(()=>b.textContent='URLをコピー',2500)};
 const back=$('.back');addEventListener('scroll',()=>{back.classList.toggle('on',scrollY>500);back.classList.toggle('dark',$('#foot').getBoundingClientRect().top<innerHeight-60)},{passive:true});
 }
