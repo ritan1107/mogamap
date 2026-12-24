@@ -1,38 +1,83 @@
 [
   {
-    "name": "REPORT リアルタイム速報",
-    "address": "北海道 07:12 関東 🍚 **令和8年産 信州安曇野産 特別栽培米コシヒカリ5kg 好評発売中！** 【ID:8821】ComComファーム もっと見る",
+    "name": "NEW RESTAURANT 新規加盟店舗",
+    "address": "北海道 居酒屋・ダイニングバー 店舗 ログインで表示 通販 ログインで表示 2時間飲み放題プラン 3,500 円（税込） お店の",
     "phone": "",
     "description": "",
     "image": "",
-    "source_url": "https://u-word.com/teppan/store/storeDetail/128732",
+    "source_url": "https://u-word.com/teppan/store/searchResult",
+    "source": "U-WORD てっぱん"
+  },
+  {
+    "name": "背徳屋",
+    "address": "北海道 居酒屋・ダイニングバー 店舗 ログインで表示 通販 ログインで表示 2時間飲み放題プラン 3,500 円（税込） お店の",
+    "phone": "",
+    "description": "",
+    "image": "",
+    "source_url": "https://u-word.com/teppan/store/searchResult",
+    "source": "U-WORD てっぱん"
+  },
+  {
+    "name": "デザート&カクテルバー Re:Polka",
+    "address": "北海道 居酒屋・ダイニングバー 店舗 ログインで表示 通販 ログインで表示 2時間飲み放題プラン 3,500 円（税込） お店の",
+    "phone": "",
+    "description": "",
+    "image": "",
+    "source_url": "https://u-word.com/teppan/store/searchResult",
+    "source": "U-WORD てっぱん"
+  },
+  {
+    "name": "デザート&カクテルバー Re:Polka",
+    "address": "北海道 居酒屋・ダイニングバー 店舗 ログインで表示 通販 ログインで表示 2時間飲み放題プラン 3,500 円（税込）",
+    "phone": "",
+    "description": "",
+    "image": "",
+    "source_url": "https://u-word.com/teppan/store/searchResult",
+    "source": "U-WORD てっぱん"
+  },
+  {
+    "name": "EVENT CALENDAR イベントカレンダー",
+    "address": "北海道 12月30日",
+    "phone": "",
+    "description": "",
+    "image": "",
+    "source_url": "https://u-word.com/teppan/store/searchResult",
     "source": "U-WORD てっぱん"
   },
   {
     "name": "",
-    "address": "北海道 07:12 関東 🍚 **令和8年産 信州安曇野産 特別栽培米コシヒカリ5kg 好評発売中！** 【ID:8821】ComComファーム",
+    "address": "北海道 12月30日",
     "phone": "",
     "description": "",
     "image": "",
-    "source_url": "https://u-word.com/teppan/store/storeDetail/128732",
+    "source_url": "https://u-word.com/teppan/store/searchResult",
     "source": "U-WORD てっぱん"
   },
   {
-    "name": "07:23 北陸 🦀ズワイガニ脚 1kg✨ 7799円 フルポイント✨",
-    "address": "北海道松前産 港の掘り出し市",
+    "name": "ID70327みいと まるッと肉や@北海道",
+    "address": "北海道 鳥の手羽先味付けもしてあってそのまま焼くだけ! 美味しいかったです♥️ 投稿者：エステシャン✨みっちゃんのお日様シフォン🔅🔆 2026年12月24日 00:58",
     "phone": "",
     "description": "",
     "image": "",
-    "source_url": "https://u-word.com/teppan/store/storeDetail/135930",
+    "source_url": "https://u-word.com/teppan/store/searchResult",
     "source": "U-WORD てっぱん"
   },
   {
-    "name": "07:16",
-    "address": "北海道 【全国送料込】手羽中500gは13本〜14本！Xmasにも大人気の唯一無二の味🍗 ID70327みいと まるッと肉や@北海道",
+    "name": "北海道カニ市場",
+    "address": "北海道カニ市場 しっかりと蟹肉が入っていてカット済みで食べやすく美味しいかったです♥️ 投稿者：エステシャン✨みっちゃんのお日様シフォン🔅🔆 2026年12月24日 00:57",
     "phone": "",
     "description": "",
     "image": "",
-    "source_url": "https://u-word.com/teppan/store/storeDetail/130921",
+    "source_url": "https://u-word.com/teppan/store/searchResult",
+    "source": "U-WORD てっぱん"
+  },
+  {
+    "name": "",
+    "address": "北海道海鮮市場と銘打ち、9,999ポイントを取っているのにチリ産‥ AIで調べると価格¥1,500- これは詐欺？ 何故、認可が下りているのか疑問です。",
+    "phone": "",
+    "description": "",
+    "image": "",
+    "source_url": "https://u-word.com/teppan/store/searchResult",
     "source": "U-WORD てっぱん"
   }
 ]
